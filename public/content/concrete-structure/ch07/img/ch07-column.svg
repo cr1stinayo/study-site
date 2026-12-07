@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第7章 图解：偏心受压构件大小偏压截面应力与 N_u-M_u 相关曲线</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Large vs Small eccentric stress -->
+  <text x="20" y="54" font-size="12" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 大偏心受压 vs 小偏心受压破坏特征</text>
+
+  <!-- Large eccentric -->
+  <rect x="40" y="75" width="255" height="92" rx="4" fill="#ECFDF5" stroke="#4D7C0F"/>
+  <text x="50" y="95" font-size="11" font-weight="bold" fill="#4D7C0F" font-family="sans-serif">大偏心受压 (受拉破坏, x ≤ ξ_b h_0)</text>
+  <text x="50" y="114" font-size="10" fill="#13202C" font-family="sans-serif">• 破坏始于远侧受拉筋 A_s 先屈服 (σ_s = f_y)</text>
+  <text x="50" y="131" font-size="10" fill="#13202C" font-family="sans-serif">• 随后受压区混凝土压碎，近侧 A_s' 屈服 (x ≥ 2a_s')</text>
+  <text x="50" y="148" font-size="10" fill="#4D7C0F" font-family="sans-serif">• 延性破坏，判别充分条件: η_ns·e_i &gt; 0.3 h_0 或 x ≤ ξ_b h_0</text>
+
+  <!-- Small eccentric -->
+  <rect x="40" y="178" width="255" height="98" rx="4" fill="#FEEBC8" stroke="#B85D19"/>
+  <text x="50" y="198" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">小偏心受压 (受压破坏, x &gt; ξ_b h_0)</text>
+  <text x="50" y="217" font-size="10" fill="#13202C" font-family="sans-serif">• 近侧混凝土先压碎且 A_s' 屈服 (f_y')</text>
+  <text x="50" y="234" font-size="10" fill="#13202C" font-family="sans-serif">• 远侧钢筋 A_s 未屈服 (可能受拉未屈服或受压!)</text>
+  <text x="50" y="251" font-size="10" fill="#B85D19" font-family="sans-serif">• 脆性破坏，σ_s = f_y(β_1 - ξ)/(β_1 - ξ_b)</text>
+  <text x="50" y="267" font-size="10" fill="#4E6072" font-family="sans-serif">• 还需沿垂直弯矩方向验算轴压稳定!</text>
+
+  <text x="168" y="298" font-size="10.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">附加偏心距 e_a = max(20mm, h/30)  |  e_i = e_0 + e_a</text>
+
+  <!-- Divider -->
+  <line x1="316" y1="48" x2="316" y2="305" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Right: Nu - Mu interaction curve -->
+  <text x="336" y="54" font-size="12" font-weight="bold" fill="#0F766E" font-family="sans-serif">② 偏心受压截面 N_u - M_u 相关曲线</text>
+
+  <line x1="365" y1="252" x2="600" y2="252" stroke="#13202C" stroke-width="1.6"/>
+  <polygon points="600,248 608,252 600,256" fill="#13202C"/>
+  <line x1="365" y1="252" x2="365" y2="75" stroke="#13202C" stroke-width="1.6"/>
+  <polygon points="361,75 365,67 369,75" fill="#13202C"/>
+  <text x="598" y="268" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">弯矩 M_u</text>
+  <text x="358" y="84" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">轴力 N_u</text>
+
+  <!-- Interaction curve -->
+  <path d="M 365 90 Q 470 112 552 178 Q 505 232 435 252" fill="none" stroke="#1B4FD8" stroke-width="2.5"/>
+
+  <!-- Key points -->
+  <circle cx="365" cy="90" r="3.5" fill="#13202C"/>
+  <text x="373" y="92" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">A (纯轴压 N_u0)</text>
+
+  <circle cx="552" cy="178" r="4" fill="#DC2626"/>
+  <line x1="365" y1="252" x2="552" y2="178" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <text x="546" y="168" font-size="10.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">界限破坏 B (ξ=ξ_b)</text>
+  <text x="488" y="196" font-size="10" fill="#DC2626" font-family="sans-serif">M_u 最大!</text>
+
+  <circle cx="435" cy="252" r="3.5" fill="#4D7C0F"/>
+  <text x="435" y="268" font-size="10" font-weight="bold" fill="#4D7C0F" text-anchor="middle" font-family="sans-serif">C (纯弯 M_u0)</text>
+
+  <text x="460" y="132" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">AB段: 小偏压 (M 随 N 减而增)</text>
+  <text x="455" y="228" font-size="10.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">BC段: 大偏压 (M 随 N 增而增)</text>
+
+  <text x="480" y="298" font-size="10.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">小偏压时增大 N 反而降低受弯能力；大偏压时适度 N 提高 M_u</text>
+</svg>

@@ -26,5 +26,12 @@
     "color": "#4D7C0F",
     "icon": "🪨",
     "examDate": "2027-01-14"
+  },
+  {
+    "id": "concrete-structure",
+    "name": "混凝土结构原理",
+    "color": "#475569",
+    "icon": "🧱",
+    "examDate": "2027-01-16"
   }
 ]

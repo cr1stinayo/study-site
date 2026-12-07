@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第10章 图解：先张法与后张法预应力施工流程及损失对比</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Pretensioning -->
+  <text x="20" y="54" font-size="12.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 先张法 (靠钢筋与混凝土黏结力传递)</text>
+  <rect x="28" y="74" width="265" height="196" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+
+  <text x="42" y="96" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">施工顺序: 张拉钢筋 → 浇筑混凝土 → 放张</text>
+  <!-- Anchor abutment + beam -->
+  <rect x="44" y="114" width="14" height="54" fill="#94A3B8" stroke="#13202C"/>
+  <rect x="262" y="114" width="14" height="54" fill="#94A3B8" stroke="#13202C"/>
+  <rect x="85" y="122" width="150" height="38" fill="#DCE6FF" stroke="#1B4FD8" stroke-width="1.6"/>
+  <line x1="58" y1="141" x2="262" y2="141" stroke="#B85D19" stroke-width="2.2"/>
+  <text x="160" y="145" font-size="10" font-weight="bold" fill="#13202C" text-anchor="middle" font-family="sans-serif">靠黏结力 + 传递长度 l_tr</text>
+
+  <text x="42" y="192" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">第一批损失 (放张前/瞬时):</text>
+  <text x="48" y="210" font-size="10" fill="#13202C" font-family="sans-serif">σ_l1(锚固) + 0.5σ_l4(松弛) + σ_l3(温差) + σ_l4'(弹性压缩)</text>
+  <text x="42" y="232" font-size="10.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">第二批损失 (放张后长期):</text>
+  <text x="48" y="250" font-size="10" fill="#13202C" font-family="sans-serif">0.5σ_l4(剩余松弛) + σ_l5(混凝土收缩徐变)</text>
+
+  <text x="160" y="294" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">先张法无摩擦损失 σ_l2 = 0，适用工厂预制中小构件</text>
+
+  <!-- Divider -->
+  <line x1="316" y1="48" x2="316" y2="305" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Right: Post-tensioning -->
+  <text x="334" y="54" font-size="12.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">② 后张法 (靠端部锚具传递 + 孔道灌浆)</text>
+  <rect x="336" y="74" width="276" height="196" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+
+  <text x="350" y="96" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">施工顺序: 浇筑(留孔) → 穿筋张拉锚固 → 灌浆</text>
+  <rect x="366" y="120" width="216" height="42" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+  <!-- Curved duct -->
+  <path d="M 366 138 Q 474 158 582 138" fill="none" stroke="#B85D19" stroke-width="2.2"/>
+  <!-- End anchors -->
+  <rect x="356" y="130" width="10" height="16" fill="#475569" stroke="#13202C"/>
+  <rect x="582" y="130" width="10" height="16" fill="#475569" stroke="#13202C"/>
+  <text x="474" y="136" font-size="10" font-weight="bold" fill="#13202C" text-anchor="middle" font-family="sans-serif">孔道摩擦 σ_l2 + 端部局部承压</text>
+
+  <text x="350" y="192" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">第一批损失 (张拉锚固完毕):</text>
+  <text x="356" y="210" font-size="10" fill="#13202C" font-family="sans-serif">σ_l1(锚具内缩) + σ_l2(孔道摩擦) + 分批弹性压缩</text>
+  <text x="350" y="232" font-size="10.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">第二批损失 (锚固后长期):</text>
+  <text x="356" y="250" font-size="10" fill="#13202C" font-family="sans-serif">σ_l4(钢筋松弛) + σ_l5(收缩徐变) + σ_l6(螺旋筋挤压)</text>
+
+  <text x="474" y="294" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">后张法无温差损失 σ_l3 = 0，适用现场大跨桥梁/屋架</text>
+</svg>
