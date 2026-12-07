@@ -315,7 +315,12 @@
   {
     "id": "rc-ch04-019",
     "type": "calc",
-    "tags": ["第4章", "作业原题", "T形截面", "高频"],
+    "tags": [
+      "第4章",
+      "作业原题",
+      "T形截面",
+      "高频"
+    ],
     "outlineRef": "教材习题 3-7：第二类 T 形截面设计",
     "difficulty": 2,
     "source": "教材配套作业原题（GB 50010 规范解答）",
@@ -328,11 +333,11 @@
       },
       {
         "title": "② 分解翼缘与腹板弯矩并计算 A_s",
-        "content": "- 悬出翼缘承担弯矩：\n$$M_1 = \\alpha_1 f_c (b_f' - b) h_f' \\left(h_0 - \\frac{h_f'}{2}\\right) = 1.0 \\times 14.3 \\times (400 - 200) \\times 80 \\times (440 - 40) = 91.52\\text{ kN}\\cdot\\text{m}$$\n- 腹板承担弯矩：$M_2 = M - M_1 = 300.0 - 91.52 = 208.48\\text{ kN}\\cdot\\text{m}$。\n- 按宽为 $b = 200\\text{ mm}$ 腹板矩形算：\n$$\\alpha_s = \\frac{M_2}{\\alpha_1 f_c b h_0^2} = \\frac{208.48 \\times 10^6}{14.3 \\times 200 \\times 440^2} = 0.3765 \\le \\alpha_{s,\\max} = 0.384$$\n$$\\xi = 1 - \\sqrt{1 - 2 \\times 0.3765} = 0.5031 \\le 0.518, \\qquad x = \\xi h_0 = 0.5031 \\times 440 = 221.35\\text{ mm}$$\n- 总受拉钢筋面积：\n$$A_s = \\frac{\\alpha_1 f_c (b_f' - b) h_f' + \\alpha_1 f_c b x}{f_y} = \\frac{14.3 \\times 200 \\times 80 + 14.3 \\times 200 \\times 221.35}{360} = 2394.0\\text{ mm}^2$$\n- 最小配筋率校核：$A_{s,\\min} = 0.20\\% \\times 200 \\times 500 = 200\\text{ mm}^2 < 2394.0\\text{ mm}^2$。实配 **$5\\text{C}25$**（$2454\\text{ mm}^2$，分两排下 3 上 2）。"
+        "content": "- 悬出翼缘承担弯矩：\n$$M_1 = \\alpha_1 f_c (b_f' - b) h_f' \\left(h_0 - \\frac{h_f'}{2}\\right) = 1.0 \\times 14.3 \\times (400 - 200) \\times 80 \\times (440 - 40) = 91.52\\text{ kN}\\cdot\\text{m}$$\n- 腹板承担弯矩：$M_2 = M - M_1 = 300.0 - 91.52 = 208.48\\text{ kN}\\cdot\\text{m}$。\n- 按宽为 $b = 200\\text{ mm}$ 腹板矩形算：\n$$\\alpha_s = \\frac{M_2}{\\alpha_1 f_c b h_0^2} = \\frac{208.48 \\times 10^6}{14.3 \\times 200 \\times 440^2} = 0.3765 \\le \\alpha_{s,\\max} = 0.384$$\n$$\\xi = 1 - \\sqrt{1 - 2 \\times 0.3765} = 0.5031 \\le 0.518, \\qquad x = \\xi h_0 = 0.5031 \\times 440 = 221.35\\text{ mm}$$\n- 总受拉钢筋面积：\n$$A_s = \\frac{\\alpha_1 f_c (b_f' - b) h_f' + \\alpha_1 f_c b x}{f_y} = \\frac{14.3 \\times 200 \\times 80 + 14.3 \\times 200 \\times 221.35}{360} = 2394.0\\text{ mm}^2$$\n- 最小配筋率校核：$A_{s,\\min} = 0.20\\% \\times 200 \\times 500 = 200\\text{ mm}^2 < 2394.0\\text{ mm}^2$。可选下排 $3\\text{C}25$、上排 $3\\text{C}20$，实配 $A_s\\approx2415\\,\\text{mm}^2$。按所取 $h_0=440\\,\\text{mm}$ 回代，$x=(f_y A_s-\\alpha_1f_c(b_f'-b)h_f')/(\\alpha_1f_cb)\\approx224.0\\,\\text{mm}<\\xi_b h_0=227.9\\,\\text{mm}$，$M_u\\approx301.65\\,\\text{kN}\\cdot\\text{m}$。按给定保护层、箍筋和排距复核实际 $h_0$ 及钢筋净距。"
       }
     ],
-    "answer": "第二类 T 形截面，所需纵筋 $A_s = 2394.0\\text{ mm}^2$，实配 $5\\text{C}25$（$2454\\text{ mm}^2$，两排）。",
-    "explanation": "第二类 T 形截面是考试大题高频考点，注意 M_1 乘的是 (b_f' - b) 而不是 b_f'，腹板矩形宽度取 b，最终最小配筋率也是按 b×h 计算。"
+    "answer": "第二类 T 形截面。取 $h_0=440\\,\\text{mm}$ 时，所需纵筋 $A_s\\approx2394.0\\,\\text{mm}^2$。可选下排 $3\\text{C}25$、上排 $3\\text{C}20$，实配约 $2415\\,\\text{mm}^2$；按所取 $h_0$ 回代，$x\\approx224.0\\,\\text{mm}$，$M_u\\approx301.65\\,\\text{kN}\\cdot\\text{m}$。",
+    "explanation": "确定第二类 T 形截面后，先分开计算翼缘外伸部分和腹板的弯矩贡献。选好钢筋后，按实配面积和实际有效高度重新校核受压区高度、承载力与构造。"
   },
   {
     "id": "rc-ch04-020",

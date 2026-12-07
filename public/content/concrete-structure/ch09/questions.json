@@ -70,19 +70,26 @@
   {
     "id": "rc-ch09-005",
     "type": "multi",
-    "tags": ["第9章", "裂缝控制等级"],
+    "tags": [
+      "第9章",
+      "裂缝控制等级"
+    ],
     "outlineRef": "9.1 概述",
     "difficulty": 1,
     "source": "刘立新《混凝土结构原理》第4版 核心考点",
-    "stem": "依据我国 GB 50010 规范，关于结构构件裂缝控制等级的说法正确的有（ ）。",
+    "stem": "依据 GB/T 50010-2010（2024 年版），关于正截面裂缝控制等级的说法正确的有（ ）。",
     "options": [
       "A. 一级裂缝控制要求在荷载标准组合下边缘混凝土不出现拉应力",
-      "B. 二级裂缝控制允许标准组合下出现拉应力（不超过 $f_{tk}$），准永久组合下不出现拉应力",
+      "B. 二级裂缝控制按标准组合计算，受拉边缘混凝土拉应力不大于抗拉强度标准值",
       "C. 三级裂缝控制允许出现裂缝，但最大裂缝宽度不得超过限值 $w_{\\lim}$",
       "D. 普通钢筋混凝土受弯构件正常使用必须满足二级裂缝控制要求"
     ],
-    "answer": ["A", "B", "C"],
-    "explanation": "普通钢筋混凝土受弯构件带裂缝工作，按三级裂缝控制等级（限制 w_max ≤ w_lim）设计；一级和二级仅用于预应力混凝土构件。"
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "按第 3.4.4 条，一级和二级均按标准组合验算拉应力，一级限值为零，二级为混凝土抗拉强度标准值。三级控制最大裂缝宽度，普通钢筋混凝土构件采用准永久组合并考虑长期作用。"
   },
   {
     "id": "rc-ch09-006",
@@ -170,26 +177,29 @@
   {
     "id": "rc-ch09-012",
     "type": "calc",
-    "tags": ["第9章", "刚度与挠度计算"],
-    "outlineRef": "9.3.2–9.3.4 刚度与挠度验算",
+    "tags": [
+      "第9章",
+      "刚度与挠度计算"
+    ],
+    "outlineRef": "GB/T 50010 第 3.4.3、7.2.1～7.2.5 条",
     "difficulty": 3,
     "source": "AI按GB 50010规范编写",
-    "stem": "同上题简支梁（$b \\times h = 250\\text{ mm} \\times 500\\text{ mm},\\; h_0 = 460\\text{ mm},\\; A_s = 1520\\text{ mm}^2$），计算跨度 $l_0 = 6.0\\text{ m}$，C30 混凝土（$E_c = 3.0 \\times 10^4\\text{ N/mm}^2,\\; f_{tk} = 2.01\\text{ N/mm}^2$），$E_s = 2.0 \\times 10^5\\text{ N/mm}^2$。已知荷载标准组合跨中弯矩 $M_k = 120.0\\text{ kN}\\cdot\\text{m}$，准永久组合弯矩 $M_q = 90.0\\text{ kN}\\cdot\\text{m}$，无受压纵筋（长期影响系数 $\\theta = 2.0$）。试验算跨中挠度 $f$ 是否满足限值 $[f_{\\lim}] = l_0 / 250 = 24.0\\text{ mm}$。",
+    "stem": "某普通钢筋混凝土矩形简支梁承受全跨均布荷载，$b=250\\,\\text{mm}$，$h=500\\,\\text{mm}$，$h_0=460\\,\\text{mm}$，$A_s=1520\\,\\text{mm}^2$，跨度 $l_0=6.0\\,\\text{m}$。取 $E_c=3.0\\times10^4\\,\\text{N/mm}^2$，$E_s=2.0\\times10^5\\,\\text{N/mm}^2$，$f_{tk}=2.01\\,\\text{N/mm}^2$。已知准永久组合跨中弯矩 $M_q=90.0\\,\\text{kN}\\cdot\\text{m}$，标准组合弯矩 $M_k=120.0\\,\\text{kN}\\cdot\\text{m}$。无受压纵筋，取长期影响系数 $\\theta=2.0$。按 GB/T 50010-2010（2024 年版）验算最大挠度，限值取 $24.0\\,\\text{mm}$。",
     "steps": [
       {
-        "title": "① 计算标准组合下受拉筋应力与应变不均匀系数 ψ",
-        "content": "- $\\rho = \\dfrac{A_s}{b h_0} = \\dfrac{1520}{250 \\times 460} = 0.01322$，$\\alpha_E = \\dfrac{E_s}{E_c} = \\dfrac{2.0 \\times 10^5}{3.0 \\times 10^4} = 6.67$；\n- 标准组合应力：$\\sigma_{sk} = \\dfrac{M_k}{0.87 h_0 A_s} = \\dfrac{120 \\times 10^6}{0.87 \\times 460 \\times 1520} = 197.27\\text{ N/mm}^2$；\n- $\\psi = 1.1 - 0.65 \\dfrac{2.01}{0.0243 \\times 197.27} = 1.1 - 0.272 = 0.828 \\in [0.2, 1.0]$。"
+        "title": "① 按准永久组合求受拉钢筋应力",
+        "content": "$\\sigma_{sq}=M_q/(0.87h_0 A_s)=147.95\\,\\text{N/mm}^2$。有效受拉配筋率 $\\rho_{te}=A_s/(0.5bh)=0.02432$，所以 $\\psi=1.1-0.65f_{tk}/(\\rho_{te}\\sigma_{sq})=0.737$。"
       },
       {
-        "title": "② 计算短期刚度 B_s 与长期刚度 B",
-        "content": "矩形截面 $\\gamma_f' = 0$：\n$$B_s = \\frac{E_s A_s h_0^2}{1.15 \\psi + 0.2 + 6 \\alpha_E \\rho} = \\frac{2.0 \\times 10^5 \\times 1520 \\times 460^2}{1.15 \\times 0.828 + 0.2 + 6 \\times 6.67 \\times 0.01322} = \\frac{6.433 \\times 10^{13}}{1.681} = 3.828 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$$\n考虑荷载长期效应（$\\theta = 2.0$）：\n$$B = \\frac{M_k}{M_q(\\theta - 1) + M_k} B_s = \\frac{120}{90 \\times (2.0 - 1) + 120} \\times 3.828 \\times 10^{13} = \\frac{120}{210} \\times 3.828 \\times 10^{13} = 2.187 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$$"
+        "title": "② 求短期和长期刚度",
+        "content": "矩形截面取 $\\rho=A_s/(bh_0)=0.01322$，$\\alpha_E=E_s/E_c=6.667$。\n\n$$B_s=\\frac{E_s A_s h_0^2}{1.15\\psi+0.2+6\\alpha_E\\rho}\\approx4.081\\times10^{13}\\,\\text{N}\\cdot\\text{mm}^2,\\qquad B=B_s/\\theta\\approx2.041\\times10^{13}\\,\\text{N}\\cdot\\text{mm}^2.$$ "
       },
       {
-        "title": "③ 计算跨中挠度 f 并判定",
-        "content": "按结构力学简支梁均布荷载跨中挠度公式（注意单位统一为 $\\text{N}$ 和 $\\text{mm}$）：\n$$f = \\frac{5}{48} \\frac{M_k l_0^2}{B} = \\frac{5}{48} \\times \\frac{120 \\times 10^6 \\times 6000^2}{2.187 \\times 10^{13}} = 20.57\\text{ mm}$$\n因为 $f = 20.57\\text{ mm} \\le [f_{\\lim}] = 24.0\\text{ mm}$，所以**挠度验算满足要求**。"
+        "title": "③ 验算挠度",
+        "content": "全跨均布荷载下，跨中挠度 $f=5M_q l_0^2/(48B)\\approx16.54\\,\\text{mm}\\le24.0\\,\\text{mm}$，满足题设限值。"
       }
     ],
-    "answer": "$B_s = 3.828\\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$，$B = 2.187\\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$，跨中挠度 $f = 20.57\\text{ mm} \\le 24.0\\text{ mm}$，满足要求。",
-    "explanation": "注意挠度计算全过程必须统一用 N 和 mm（M_k 乘 10^6，l_0 用 6000 mm），且 B_s 分母中的配筋率是 ρ = A_s / (b h_0)，与算 ψ 时用的 ρ_te = A_s / (0.5 b h) 不同！"
+    "answer": "$B_s\\approx4.081\\times10^{13}\\,\\text{N}\\cdot\\text{mm}^2$，$B\\approx2.041\\times10^{13}\\,\\text{N}\\cdot\\text{mm}^2$，$f\\approx16.54\\,\\text{mm}$，满足题设挠度限值。",
+    "explanation": "普通钢筋混凝土梁采用准永久组合验算挠度。应变不均匀系数用有效受拉配筋率，短期刚度公式另用按截面有效高度计算的配筋率。"
   }
 ]

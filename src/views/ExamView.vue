@@ -9,6 +9,7 @@ import ImageLightbox from '../components/ImageLightbox.vue'
 const route = useRoute()
 const router = useRouter()
 const courseId = computed(() => route.params.courseId)
+const isFoundationPractice = computed(() => courseId.value !== 'advanced-math')
 
 const loading = ref(true)
 const course = ref(null)
@@ -99,12 +100,12 @@ function buildPaper() {
     const extras = extraNeeded > 0 ? pickRandom(src.filter((q) => !used.has(q.id)), extraNeeded).map((q) => ({ ...q, points: 5 })) : []
     selected = [...lims, ...derivs, ...ints, ...apps, ...extras]
   } else {
-    // Structural Mechanics: proportional mix of concept objective + calc analysis
+    // Foundation practice across the three courses without a dedicated paper template.
     const singles = pickRandom(byType('single'), 8).map((q) => ({ ...q, points: 3 }))
     const judges = pickRandom(byType('judge'), 5).map((q) => ({ ...q, points: 2 }))
     const blanks = pickRandom(byType('blank'), 5).map((q) => ({ ...q, points: 4 }))
-    const shorts = pickRandom(byType('short'), 2).map((q) => ({ ...q, points: 8 }))
-    const calcs = pickRandom(byType('calc'), 3).map((q) => ({ ...q, points: 16 }))
+    const shorts = pickRandom(byType('short'), 2).map((q) => ({ ...q, points: 5 }))
+    const calcs = pickRandom(byType('calc'), 3).map((q) => ({ ...q, points: 12 }))
     selected = [...singles, ...judges, ...blanks, ...shorts, ...calcs]
   }
 
@@ -139,7 +140,12 @@ function submitExam() {
     if (['single', 'multi', 'judge', 'blank'].includes(item.type)) {
       const ok = isObjAnsweredCorrect(item)
       item.selfScore = ok ? item.points : 0
-      recordAnswer(item.id, ok ? 'correct' : 'wrong', item.courseId, item.chapterId)
+      const answered = Array.isArray(item.userAnswer)
+        ? item.userAnswer.some((value) => String(value).trim() !== '')
+        : item.userAnswer !== null && String(item.userAnswer).trim() !== ''
+      if (!isFoundationPractice.value || answered) {
+        recordAnswer(item.id, ok ? 'correct' : 'wrong', item.courseId, item.chapterId)
+      }
     } else {
       item.selfScore = null
     }
@@ -169,6 +175,7 @@ const weakChapters = computed(() => {
 })
 
 function setSubjectiveScore(item, ratio) {
+  if (isFoundationPractice.value && item.selfScore !== null) return
   item.selfScore = Math.round(item.points * ratio)
   const status = ratio >= 0.8 ? 'correct' : ratio >= 0.4 ? 'vague' : 'wrong'
   recordAnswer(item.id, status, item.courseId, item.chapterId)
@@ -198,7 +205,7 @@ function optionKey(opt, idx) {
   <div class="stack-md">
     <header class="topbar">
       <button type="button" class="topbar-back" @click="router.back()">‹ 返回</button>
-      <h1 class="topbar-title">{{ course?.name || '模拟考试' }} · 模拟卷</h1>
+      <h1 class="topbar-title">{{ course?.name || '限时练习' }} · {{ isFoundationPractice ? '基础自测' : '模拟卷' }}</h1>
       <span v-if="phase === 'running'" class="tag tag-accent tabular">{{ formatTimer(secondsLeft) }}</span>
     </header>
 
@@ -206,12 +213,14 @@ function optionKey(opt, idx) {
 
     <!-- Ready -->
     <section v-else-if="phase === 'ready' && course" class="card stack-md">
-      <h2 style="margin: 0; font-size: 18px;">考前全真模拟组卷</h2>
+      <h2 style="margin: 0; font-size: 18px;">{{ isFoundationPractice ? '基础知识自测' : '考前全真模拟组卷' }}</h2>
       <div class="small muted">
-        {{ course.examInfo || '按本课程重点章节与题型结构随机抽题，限时 120 分钟。交卷后客观题自动判分，计算与简答题对照分步解析自评给分，并生成薄弱章节诊断。' }}
+        {{ isFoundationPractice
+          ? '从站内题库抽题，限时 120 分钟。客观题自动判分，计算和简答题对照解析自评。交卷后可按章节查看薄弱点。'
+          : course.examInfo }}
       </div>
       <button type="button" class="btn btn-primary btn-block" @click="buildPaper">
-        生成模拟试卷并开始计时
+        {{ isFoundationPractice ? '生成自测并开始计时' : '生成模拟试卷并开始计时' }}
       </button>
     </section>
 
@@ -386,7 +395,7 @@ function optionKey(opt, idx) {
           />
         </div>
 
-        <div v-if="!['single', 'multi', 'judge', 'blank'].includes(item.type)" class="row" style="gap: 6px; padding-top: 4px;">
+        <div v-if="!['single', 'multi', 'judge', 'blank'].includes(item.type) && (!isFoundationPractice || item.selfScore === null)" class="row" style="gap: 6px; padding-top: 4px;">
           <button type="button" class="btn btn-danger btn-sm" style="flex: 1;" @click="setSubjectiveScore(item, 0)">
             不会 (0分)
           </button>

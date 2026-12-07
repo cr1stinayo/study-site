@@ -177,7 +177,7 @@ function startTodayReview() {
         class="shortcut-card"
         @click="router.push(`/exam/${nearestExam?.id || courseCards[0].id}`)"
       >
-        <div class="shortcut-title">模拟考试测验</div>
+        <div class="shortcut-title">限时练习</div>
         <span aria-hidden="true">›</span>
       </button>
     </section>

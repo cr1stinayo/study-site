@@ -73,7 +73,7 @@ function priorityStars(p = 2) {
             class="btn btn-secondary"
             @click="router.push(`/exam/${courseId}`)"
           >
-            模拟考试
+            {{ courseId === 'advanced-math' ? '模拟考试' : '基础自测' }}
           </button>
         </div>
       </section>

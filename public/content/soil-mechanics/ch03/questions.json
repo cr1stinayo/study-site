@@ -200,23 +200,28 @@
   {
     "id": "soil-ch03-014",
     "type": "calc",
-    "tags": ["第3章", "临界水力梯度", "流网计算", "高频"],
+    "tags": [
+      "第3章",
+      "临界水力梯度",
+      "流网计算",
+      "高频"
+    ],
     "outlineRef": "3.4–3.5 流网与流土安全系数",
     "difficulty": 2,
-    "source": "AI按刘忠玉《土力学》目录编写（可对照教材例题微调）",
+    "source": "流网原理·独立练习",
     "image": "img/ch03-seepage.svg",
-    "stem": "某基坑采用板桩围护，坑底为均质饱和粉砂层，测得土粒相对密度 $d_s = 2.70$，孔隙比 $e = 0.80$，渗透系数 $k = 2.0 \\times 10^{-3}\\text{ cm/s}$。坑内外水头差 $\\Delta H = 4.0\\text{ m}$，由流网分析知流槽数 $N_f = 4$、势降段数 $N_d = 10$，坑底出口处最长渗透路径等效平均梯度按全路径 $L = 10.0\\text{ m}$ 计算（即 $i = \\Delta H / L$）。试求：（1）粉砂层的临界水力梯度 $i_{\\text{cr}}$ 与流土安全系数 $F_s$；（2）每延米板桩基坑每天的渗水量 $q$（$\\text{m}^3/(\\text{d}\\cdot\\text{m})$）。",
+    "stem": "某基坑坑底为均质饱和粉砂，土粒相对密度 $d_s=2.70$，孔隙比 $e=0.80$，渗透系数 $k=2.0\\times 10^{-3}\\,\\text{cm/s}$。坑内外水头差 $\\Delta H=4.0\\,\\text{m}$，流槽数 $N_f=4$，势降段数 $N_d=10$。沿出口处流线最后一个网格长度 $\\Delta l=0.60\\,\\text{m}$。求临界水力梯度、出口流土安全系数，以及每延米每天的渗水量。",
     "steps": [
       {
-        "title": "① 计算临界水力梯度 i_cr 与流土安全系数 F_s",
-        "content": "临界水力梯度：\n$$i_{\\text{cr}} = \\frac{d_s - 1}{1 + e} = \\frac{2.70 - 1}{1 + 0.80} = \\frac{1.70}{1.80} = 0.944$$\n实际水力梯度：\n$$i = \\frac{\\Delta H}{L} = \\frac{4.0}{10.0} = 0.40$$\n流土抗渗安全系数：\n$$F_s = \\frac{i_{\\text{cr}}}{i} = \\frac{0.944}{0.40} = 2.36$$"
+        "title": "① 计算出口梯度和流土安全系数",
+        "content": "$i_{\\mathrm{cr}}=(d_s-1)/(1+e)=0.9444$。最后一个网格的水头降为 $4.0/10=0.40\\,\\text{m}$，出口梯度 $i_{\\mathrm{exit}}=0.40/0.60=0.667$，所以 $F_s=i_{\\mathrm{cr}}/i_{\\mathrm{exit}}\\approx 1.42$。"
       },
       {
-        "title": "② 由流网计算单宽日渗水量 q",
-        "content": "先将渗透系数换算为 $\\text{m/s}$：$k = 2.0 \\times 10^{-3}\\text{ cm/s} = 2.0 \\times 10^{-5}\\text{ m/s}$。\n单宽每秒渗流量：\n$$q = k \\cdot \\Delta H \\cdot \\frac{N_f}{N_d} = 2.0 \\times 10^{-5} \\times 4.0 \\times \\frac{4}{10} = 3.20 \\times 10^{-5}\\text{ m}^3/(\\text{s}\\cdot\\text{m})$$\n换算为每天（$1\\text{ d} = 86400\\text{ s}$）每延米渗水量：\n$$q_d = 3.20 \\times 10^{-5} \\times 86400 = 2.765\\text{ m}^3/(\\text{d}\\cdot\\text{m})$$"
+        "title": "② 计算单宽渗水量",
+        "content": "将 $k$ 换成 $2.0\\times10^{-5}\\,\\text{m/s}$。单宽流量 $q=k\\Delta H N_f/N_d=3.20\\times10^{-5}\\,\\text{m}^3/(\\text{s}\\cdot\\text{m})$，每天为 $2.765\\,\\text{m}^3/(\\text{d}\\cdot\\text{m})$。"
       }
     ],
-    "answer": "（1）$i_{\\text{cr}} = 0.944$，$F_s = 2.36$；（2）每延米每日渗水量 $2.765\\text{ m}^3/(\\text{d}\\cdot\\text{m})$。",
-    "explanation": "流网计算中最易失分的是单位换算：k 常以 cm/s 给出，而 ΔH 为 m、时间要求天，务必先统一为 m/s 再乘以 86400。"
+    "answer": "$i_{\\mathrm{cr}}\\approx0.944$，$F_s\\approx 1.42$，每天每延米渗水量约 $2.765\\,\\text{m}^3/(\\text{d}\\cdot\\text{m})$。",
+    "explanation": "出口流土用最后一个网格的局部坡降。渗流量公式使用整体水头差，并按势降段数和流槽数计算。"
   }
 ]

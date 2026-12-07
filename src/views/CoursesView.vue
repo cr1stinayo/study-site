@@ -80,7 +80,7 @@ const items = computed(() =>
             进入章节学习
           </router-link>
           <router-link :to="`/exam/${c.id}`" class="btn btn-secondary btn-sm">
-            模拟考试
+            {{ c.id === 'advanced-math' ? '模拟考试' : '基础自测' }}
           </router-link>
         </div>
       </div>

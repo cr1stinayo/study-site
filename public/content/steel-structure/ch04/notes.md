@@ -150,10 +150,10 @@ $$F_{1\max} = \sqrt{F_{M1x}^2 + \left(\frac{V}{n} + F_{M1y}\right)^2} \le N_{\mi
 
 #### 情景 B：螺栓群拉剪联合作用（兼受剪力 $V$ 与拉力 $N$ 或弯矩 $M$ 引起的拉力）
 1. **求单个螺栓所受剪力与拉力**：
-   - 剪力均分：$N_v = \dfrac{V}{n}$（且普通/承压型需满足 $N_v \le N_c^b$）；
+   - 剪力均分：$N_v = \dfrac{V}{n}$（孔壁验算按下列螺栓类型分别取限值）；
    - 最大拉力：轴心拉力均分；若存在端板平面外弯矩 $M$，摩擦型常绕形心轴转动，$N_{t1} = \dfrac{N}{n} + \dfrac{M y_1}{\sum y_i^2}$。
 2. **按螺栓类型代入联合验算公式**：
-   - **普通螺栓（或承压型高强螺栓）**：先算 $N_t^b = \dfrac{\pi d_e^2}{4} f_t^b$，验算：
+   - **普通螺栓**：先算 $N_t^b = \dfrac{\pi d_e^2}{4} f_t^b$，验算：
 
 $$\sqrt{\left(\frac{N_v}{N_v^b}\right)^2 + \left(\frac{N_t}{N_t^b}\right)^2} \le 1.0, \qquad N_v \le N_c^b, \quad N_t \le N_t^b$$
 
