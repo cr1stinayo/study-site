@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第3章 图解：一维渗流渗透力与二维流网特征</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: 1D upward seepage & critical gradient -->
+  <text x="20" y="54" font-size="12.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">① 向上渗流与流土临界水力梯度</text>
+
+  <!-- U-tube / soil column -->
+  <rect x="65" y="135" width="90" height="105" fill="#ECFDF5" stroke="#13202C" stroke-width="1.8"/>
+  <!-- Water above soil -->
+  <rect x="65" y="105" width="90" height="30" fill="#DCE6FF" stroke="#13202C" stroke-width="1.5"/>
+  <line x1="65" y1="105" x2="155" y2="105" stroke="#1B4FD8" stroke-width="2"/>
+  <text x="110" y="124" font-size="10.5" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">溢出水面</text>
+
+  <!-- Piezometer tube on right showing Δh -->
+  <polyline points="155,240 195,240 195,70 212,70 212,240 155,240" fill="none" stroke="#13202C" stroke-width="1.4"/>
+  <rect x="196" y="82" width="15" height="158" fill="#DCE6FF"/>
+  <line x1="155" y1="105" x2="225" y2="105" stroke="#64748B" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="185" y1="82" x2="225" y2="82" stroke="#1B4FD8" stroke-width="1.4"/>
+  <line x1="220" y1="82" x2="220" y2="105" stroke="#B85D19" stroke-width="1.5"/>
+  <text x="226" y="98" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">Δh</text>
+
+  <!-- Thickness L -->
+  <line x1="50" y1="135" x2="50" y2="240" stroke="#13202C" stroke-width="1.2"/>
+  <line x1="45" y1="135" x2="55" y2="135" stroke="#13202C" stroke-width="1"/>
+  <line x1="45" y1="240" x2="55" y2="240" stroke="#13202C" stroke-width="1"/>
+  <text x="42" y="191" font-size="11" font-weight="bold" fill="#13202C" text-anchor="end" font-family="sans-serif">L</text>
+
+  <!-- Forces inside soil -->
+  <line x1="95" y1="215" x2="95" y2="165" stroke="#B85D19" stroke-width="2.2"/>
+  <polygon points="90,165 95,155 100,165" fill="#B85D19"/>
+  <text x="88" y="185" font-size="11" font-weight="bold" fill="#B85D19" text-anchor="end" font-family="sans-serif">j=γ_w·i</text>
+
+  <line x1="125" y1="165" x2="125" y2="215" stroke="#4D7C0F" stroke-width="2.2"/>
+  <polygon points="120,215 125,225 130,215" fill="#4D7C0F"/>
+  <text x="132" y="195" font-size="11" font-weight="bold" fill="#4D7C0F" font-family="sans-serif">γ'</text>
+
+  <text x="150" y="266" font-size="11" fill="#13202C" text-anchor="middle" font-family="sans-serif">水力梯度 i = Δh / L</text>
+  <text x="150" y="284" font-size="11" font-weight="bold" fill="#B85D19" text-anchor="middle" font-family="sans-serif">流土临界: j = γ' ⇒ i_cr = γ'/γ_w = (d_s-1)/(1+e)</text>
+
+  <!-- Divider -->
+  <line x1="305" y1="48" x2="305" y2="305" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Right: 2D Flow Net under sheet pile -->
+  <text x="322" y="54" font-size="12.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 板桩墙二维渗流流网 (正交曲边正方形)</text>
+
+  <!-- Upstream & downstream ground -->
+  <rect x="330" y="125" width="280" height="125" fill="#F8FAFC" stroke="#13202C" stroke-width="1.4"/>
+  <!-- Impervious bottom -->
+  <line x1="330" y1="250" x2="610" y2="250" stroke="#13202C" stroke-width="2.8"/>
+  <text x="470" y="264" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">不透水层顶面 (流线)</text>
+
+  <!-- Upstream water -->
+  <rect x="330" y="88" width="138" height="37" fill="#DCE6FF"/>
+  <line x1="330" y1="88" x2="468" y2="88" stroke="#1B4FD8" stroke-width="2"/>
+  <text x="395" y="110" font-size="10.5" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">上游水头 H_1</text>
+
+  <!-- Downstream ground & tailwater -->
+  <line x1="474" y1="125" x2="610" y2="125" stroke="#1B4FD8" stroke-width="2"/>
+  <text x="545" y="118" font-size="10.5" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">下游溢出面 H_2</text>
+
+  <!-- Sheet pile -->
+  <rect x="466" y="75" width="8" height="125" fill="#4E6072" stroke="#13202C" stroke-width="1.5"/>
+
+  <!-- Flow lines (solid blue) -->
+  <path d="M 435 125 Q 435 212 470 212 Q 505 212 505 125" fill="none" stroke="#1B4FD8" stroke-width="1.6"/>
+  <path d="M 395 125 Q 395 228 470 228 Q 545 228 545 125" fill="none" stroke="#1B4FD8" stroke-width="1.6"/>
+  <path d="M 355 125 Q 355 242 470 242 Q 585 242 585 125" fill="none" stroke="#1B4FD8" stroke-width="1.6"/>
+
+  <!-- Equipotential lines (dashed orange) -->
+  <line x1="470" y1="200" x2="470" y2="250" stroke="#B85D19" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <path d="M 466 175 Q 405 180 345 205" fill="none" stroke="#B85D19" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <path d="M 466 150 Q 390 155 335 168" fill="none" stroke="#B85D19" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <path d="M 474 175 Q 535 180 595 205" fill="none" stroke="#B85D19" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <path d="M 474 150 Q 550 155 605 168" fill="none" stroke="#B85D19" stroke-width="1.3" stroke-dasharray="4 2"/>
+
+  <text x="470" y="284" font-size="11" fill="#13202C" text-anchor="middle" font-family="sans-serif">单宽渗流量 q = k · ΔH · (N_f / N_d)</text>
+  <text x="470" y="301" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">实线: 流线(流道数 N_f)  |  虚线: 等势线(势降段 N_d)</text>
+</svg>

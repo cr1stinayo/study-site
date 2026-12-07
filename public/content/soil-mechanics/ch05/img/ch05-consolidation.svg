@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第5章 图解：e-lg p 压缩曲线判别固结状态与单/双面排水路径</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: e-lg p curve & Casagrande -->
+  <text x="20" y="54" font-size="12.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① e - lg p 半对数压缩曲线与先期固结压力 p_c</text>
+
+  <line x1="55" y1="245" x2="295" y2="245" stroke="#13202C" stroke-width="1.6"/>
+  <line x1="55" y1="245" x2="55" y2="75" stroke="#13202C" stroke-width="1.6"/>
+  <text x="282" y="262" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">lg p (kPa)</text>
+  <text x="45" y="86" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">e</text>
+
+  <!-- Curve -->
+  <path d="M 75 95 Q 155 102 180 125 T 275 232" fill="none" stroke="#1B4FD8" stroke-width="2.4"/>
+  <!-- Rebound slope Cs -->
+  <line x1="75" y1="95" x2="180" y2="112" stroke="#4D7C0F" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="122" y="92" font-size="10.5" font-weight="bold" fill="#4D7C0F" font-family="sans-serif">再压缩斜率 C_s</text>
+  <!-- Compression index Cc -->
+  <text x="228" y="165" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">处女线斜率 C_c</text>
+  <!-- pc -->
+  <circle cx="176" cy="122" r="3.5" fill="#B85D19"/>
+  <line x1="176" y1="122" x2="176" y2="245" stroke="#B85D19" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="176" y="262" font-size="11" font-weight="bold" fill="#B85D19" text-anchor="middle" font-family="sans-serif">p_c</text>
+
+  <text x="175" y="284" font-size="10.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">OCR = p_c / p_1:  =1 正常固结 | &gt;1 超固结 | &lt;1 欠固结</text>
+  <text x="175" y="301" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">a_1-2 ≥ 0.5 MPa^-1 高压缩性  |  &lt; 0.1 低压缩性</text>
+
+  <!-- Divider -->
+  <line x1="318" y1="48" x2="318" y2="305" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Right: Single vs Double drainage -->
+  <text x="336" y="54" font-size="12.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">② 太沙基一维固结：单面 vs 双面排水</text>
+
+  <!-- Double drainage -->
+  <text x="355" y="84" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">双面排水 (砂垫层底)</text>
+  <rect x="350" y="96" width="110" height="20" fill="#FEF3C7" stroke="#13202C" stroke-width="1.2"/>
+  <text x="405" y="110" font-size="9.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">透水层 (砂土)</text>
+  <rect x="350" y="116" width="110" height="80" fill="#ECFDF5" stroke="#13202C" stroke-width="1.6"/>
+  <text x="405" y="160" font-size="10.5" fill="#4D7C0F" text-anchor="middle" font-family="sans-serif">饱和黏土 (厚 2H)</text>
+  <rect x="350" y="196" width="110" height="20" fill="#FEF3C7" stroke="#13202C" stroke-width="1.2"/>
+  <text x="405" y="210" font-size="9.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">透水层 (砂土)</text>
+  <!-- Arrows -->
+  <line x1="375" y1="145" x2="375" y2="122" stroke="#1B4FD8" stroke-width="1.8"/>
+  <polygon points="371,124 375,117 379,124" fill="#1B4FD8"/>
+  <line x1="375" y1="168" x2="375" y2="190" stroke="#1B4FD8" stroke-width="1.8"/>
+  <polygon points="371,188 375,195 379,188" fill="#1B4FD8"/>
+  <text x="405" y="236" font-size="10.5" font-weight="bold" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">最大排水距离 H = 层厚/2</text>
+
+  <!-- Single drainage -->
+  <text x="505" y="84" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">单面排水 (基岩底)</text>
+  <rect x="495" y="96" width="115" height="20" fill="#FEF3C7" stroke="#13202C" stroke-width="1.2"/>
+  <text x="552" y="110" font-size="9.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">透水层 (顶面)</text>
+  <rect x="495" y="116" width="115" height="80" fill="#ECFDF5" stroke="#13202C" stroke-width="1.6"/>
+  <text x="552" y="160" font-size="10.5" fill="#4D7C0F" text-anchor="middle" font-family="sans-serif">饱和黏土 (厚 H)</text>
+  <rect x="495" y="196" width="115" height="20" fill="#E2E8F0" stroke="#13202C" stroke-width="1.6"/>
+  <text x="552" y="210" font-size="9.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">不透水层 (基岩)</text>
+  <line x1="520" y1="185" x2="520" y2="122" stroke="#B85D19" stroke-width="1.8"/>
+  <polygon points="516,124 520,117 524,124" fill="#B85D19"/>
+  <text x="552" y="236" font-size="10.5" font-weight="bold" fill="#B85D19" text-anchor="middle" font-family="sans-serif">最大排水距离 H = 全层厚</text>
+
+  <rect x="342" y="254" width="275" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="480" y="274" font-size="11" font-weight="bold" fill="#13202C" text-anchor="middle" font-family="sans-serif">T_v = C_v · t / H²   (相同 U_t 下 t ∝ H²)</text>
+  <text x="480" y="292" font-size="10.5" fill="#B85D19" text-anchor="middle" font-family="sans-serif">同层厚时：单面排水固结时间 = 4 × 双面排水时间</text>
+</svg>

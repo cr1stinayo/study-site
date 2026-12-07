@@ -19,5 +19,12 @@
     "color": "#0F766E",
     "icon": "∫",
     "examDate": "2027-01-07"
+  },
+  {
+    "id": "soil-mechanics",
+    "name": "土力学",
+    "color": "#4D7C0F",
+    "icon": "🪨",
+    "examDate": "2027-01-14"
   }
 ]

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第6章 图解：莫尔-库仑极限平衡条件与三轴 UU / CU / CD 强度包线</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Mohr-Coulomb Limit Equilibrium -->
+  <text x="20" y="54" font-size="12" font-weight="bold" fill="#B85D19" font-family="sans-serif">① 莫尔应力圆与极限平衡破裂角</text>
+
+  <line x1="40" y1="235" x2="310" y2="235" stroke="#13202C" stroke-width="1.6"/>
+  <line x1="55" y1="250" x2="55" y2="72" stroke="#13202C" stroke-width="1.6"/>
+  <text x="305" y="250" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">σ</text>
+  <text x="46" y="82" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">τ</text>
+
+  <!-- Mohr circle: center (195, 235), R = 64 -> sigma3=131, sigma1=259 -->
+  <path d="M 131 235 A 64 64 0 0 1 259 235" fill="#FEEBC8" fill-opacity="0.4" stroke="#1B4FD8" stroke-width="2.2"/>
+  <circle cx="195" cy="235" r="2.8" fill="#1B4FD8"/>
+  <text x="131" y="250" font-size="10.5" font-weight="bold" fill="#13202C" text-anchor="middle" font-family="sans-serif">σ_3</text>
+  <text x="259" y="250" font-size="10.5" font-weight="bold" fill="#13202C" text-anchor="middle" font-family="sans-serif">σ_1</text>
+
+  <!-- Tangent line with φ=25°: sin25=0.4226, cos25=0.9063. Tangent point: x=195-64*0.4226=168, y=235-64*0.9063=177.
+       Line slope dy/dx = -tan25 = -0.4663 (in SVG y-down). At x=55: y = 177 - 0.4663*(55-168) = 229.7? Wait: y goes down!
+       For upward line in normal coords, in SVG y decreases as x increases:
+       y(x) = 177 - 0.4663 * (x - 168). At x=55: y = 177 - 0.4663*(-113) = 229.7 (c > 0!). Wait: circle has center (195,235), x=55 gives y=229.7 which is slightly above axis (c=5.3). Let's use φ=22°, sin22=0.3746, cos22=0.9272, tan22=0.404.
+       Tangent point: x = 195 - 64*0.3746 = 171, y = 235 - 64*0.9272 = 175.7.
+       At x=55: y = 175.7 + 0.404*(171-55) = 222.5 (c = 12.5 px above axis!). At x=290: y = 175.7 - 0.404*(290-171) = 127.6! -->
+  <line x1="55" y1="222.5" x2="290" y2="127.6" stroke="#B85D19" stroke-width="2.2"/>
+  <circle cx="171" cy="175.7" r="3.4" fill="#B85D19"/>
+  <!-- Radius to tangent point -->
+  <line x1="195" y1="235" x2="171" y2="175.7" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <!-- Angle 2α_f from σ1-axis to radius -->
+  <path d="M 218 235 A 23 23 0 0 0 186 214" fill="none" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="206" y="213" font-size="10.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">2α_f=90°+φ</text>
+  <text x="59" y="220" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">c</text>
+  <text x="225" y="142" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">τ_f = c + σ·tanφ</text>
+
+  <text x="172" y="282" font-size="10.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">α_f = 45° + φ/2 (破裂面与大主应力面夹角)</text>
+  <text x="172" y="300" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">σ_1 = σ_3·tan²(45°+φ/2) + 2c·tan(45°+φ/2)</text>
+
+  <!-- Divider -->
+  <line x1="322" y1="48" x2="322" y2="305" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Right: UU / CU / CD comparison -->
+  <text x="340" y="54" font-size="12" font-weight="bold" fill="#4D7C0F" font-family="sans-serif">② 饱和黏性土三轴试验强度包线对比</text>
+
+  <line x1="355" y1="245" x2="610" y2="245" stroke="#13202C" stroke-width="1.6"/>
+  <line x1="365" y1="255" x2="365" y2="75" stroke="#13202C" stroke-width="1.6"/>
+  <text x="605" y="260" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">σ (或 σ')</text>
+  <text x="357" y="84" font-size="11" fill="#13202C" text-anchor="end" font-family="sans-serif">τ</text>
+
+  <!-- UU line: horizontal φ_u = 0 -->
+  <line x1="365" y1="195" x2="590" y2="195" stroke="#B85D19" stroke-width="2.2"/>
+  <text x="505" y="187" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">UU (φ_u = 0, τ_f = c_u)</text>
+
+  <!-- CU total stress line -->
+  <line x1="365" y1="222" x2="585" y2="138" stroke="#1B4FD8" stroke-width="2.2"/>
+  <text x="480" y="152" font-size="10.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">CU 总应力 (c_cu, φ_cu)</text>
+
+  <!-- CD / Effective stress line -->
+  <line x1="365" y1="230" x2="570" y2="95" stroke="#4D7C0F" stroke-width="2.4"/>
+  <text x="445" y="108" font-size="10.5" font-weight="bold" fill="#4D7C0F" font-family="sans-serif">CD / 有效应力 (c', φ')</text>
+
+  <text x="480" y="282" font-size="10.5" fill="#13202C" text-anchor="middle" font-family="sans-serif">同一土样有效应力指标近似: φ' ≈ φ_d &gt; φ_cu &gt; φ_u=0</text>
+  <text x="480" y="300" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">无侧限抗压强度 q_u = 2 c_u (相当于 σ_3 = 0 的 UU)</text>
+</svg>
