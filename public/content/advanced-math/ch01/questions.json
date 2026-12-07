@@ -1,0 +1,874 @@
+[
+  {
+    "id": "am-2024a-05",
+    "type": "calc",
+    "tags": [
+      "定积分定义",
+      "和式极限",
+      "数列极限"
+    ],
+    "outlineRef": "一-5 (6分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "求极限 $I = \\lim_{n \\to \\infty} \\left( \\dfrac{n+1}{n^2+1} + \\dfrac{n+2}{n^2+4} + \\cdots + \\dfrac{n+n}{n^2+n^2} \\right)$。",
+    "steps": [
+      {
+        "title": "① 改写和式并提取区间步长（3分）",
+        "content": "将通项写成 $\\dfrac{i}{n}$ 的函数并提取出 $\\dfrac{1}{n}$：\n\n$$I = \\lim_{n \\to \\infty} \\sum_{i=1}^n \\dfrac{n+i}{n^2+i^2} = \\lim_{n \\to \\infty} \\sum_{i=1}^n \\dfrac{n\\left(1+\\dfrac{i}{n}\\right)}{n^2\\left[1+\\left(\\dfrac{i}{n}\\right)^2\\right]} = \\lim_{n \\to \\infty} \\sum_{i=1}^n \\dfrac{1+\\dfrac{i}{n}}{1+\\left(\\dfrac{i}{n}\\right)^2} \\cdot \\dfrac{1}{n}$$"
+      },
+      {
+        "title": "② 转化为定积分表达式（4分）",
+        "content": "由定积分的定义，上式即为被积函数 $\\dfrac{1+x}{1+x^2}$ 在 $[0,1]$ 上的定积分：\n\n$$I = \\int_0^1 \\dfrac{1+x}{1+x^2}\\,dx$$"
+      },
+      {
+        "title": "③ 拆项积分并代入上下限（6分）",
+        "content": "拆项并求原函数：\n\n$$I = \\int_0^1 \\left(\\dfrac{1}{1+x^2} + \\dfrac{x}{1+x^2}\\right)dx = \\left[\\arctan x + \\dfrac{1}{2}\\ln(1+x^2)\\right]\\Bigg|_{x=0}^{x=1} = \\dfrac{\\pi}{4} + \\dfrac{1}{2}\\ln 2$$"
+      }
+    ],
+    "answer": "$\\dfrac{\\pi}{4} + \\dfrac{1}{2}\\ln 2$",
+    "explanation": "与一-2对比：当和式各项分子分母次数差为 $1$ 且项数为 $n$、通项能写成 $f\\left(\\frac{i}{n}\\right)\\cdot\\frac{1}{n}$ 时，果断用定积分定义（不要盲目用夹逼，因为放缩后两端极限不同）；积分 $\\int \\frac{x}{1+x^2}dx = \\frac{1}{2}\\ln(1+x^2)$ 勿漏系数 $\\frac{1}{2}$。"
+  },
+  {
+    "id": "am-2024a-04",
+    "type": "calc",
+    "tags": [
+      "变限积分",
+      "洛必达法则",
+      "导数定义"
+    ],
+    "outlineRef": "一-4 (6分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "设 $f(x)$ 在 $x=0$ 处可导，且 $f(0)=0$，$f'(0)=1$，求极限 $\\lim_{x \\to 0} \\dfrac{\\displaystyle\\int_0^x t f(x^2 - t^2)\\,dt}{x^4}$。",
+    "steps": [
+      {
+        "title": "① 换元消去被积函数中的外层变量（2分）",
+        "content": "被积函数含有变量 $x$，不可直接对变限积分求导。令 $u = x^2 - t^2$，则 $du = -2t\\,dt$，当 $t=0$ 时 $u=x^2$，当 $t=x$ 时 $u=0$：\n\n$$\\int_0^x t f(x^2-t^2)\\,dt = \\dfrac{1}{2}\\int_0^{x^2} f(u)\\,du$$"
+      },
+      {
+        "title": "② 应用洛必达法则对变限积分求导（4分）",
+        "content": "分子分母均趋于 $0$（$\\dfrac{0}{0}$ 型），对上下同时求导：\n\n$$\\lim_{x \\to 0} \\dfrac{\\dfrac{1}{2}\\int_0^{x^2} f(u)\\,du}{x^4} = \\lim_{x \\to 0} \\dfrac{\\dfrac{1}{2}f(x^2)\\cdot 2x}{4x^3}$$"
+      },
+      {
+        "title": "③ 凑导数定义求出最终极限（6分）",
+        "content": "注意题设仅知 $f(x)$ 在 $x=0$ 处可导（未必在邻域内可导），不能继续用洛必达法则，应改用导数定义：\n\n$$\\text{原式} = \\dfrac{1}{4}\\lim_{x \\to 0} \\dfrac{f(x^2)}{x^2} = \\dfrac{1}{4}\\lim_{x \\to 0} \\dfrac{f(0+x^2)-f(0)}{x^2} = \\dfrac{1}{4}f'(0) = \\dfrac{1}{4}$$"
+      }
+    ],
+    "answer": "$\\dfrac{1}{4}$",
+    "explanation": "本题有两大高频扣分点：（1）积分号内含求导变量 $x$，必须先作变量替换 $u=x^2-t^2$ 把 $x$ 移到积分限上；（2）题目只给“在 $x=0$ 处可导”，第一次洛必达后必须停下并用 $f'(0)$ 的定义，若二次洛必达会因条件不足而扣分。"
+  },
+  {
+    "id": "am-2024a-03",
+    "type": "calc",
+    "tags": [
+      "重要极限",
+      "1^∞型",
+      "倒代换"
+    ],
+    "outlineRef": "一-3 (6分)",
+    "difficulty": 1,
+    "source": "2024级A1(A卷)真题",
+    "stem": "求极限 $\\lim_{x \\to \\infty} \\left(1 + \\dfrac{1}{x} + \\dfrac{1}{x^2}\\right)^x$。",
+    "steps": [
+      {
+        "title": "① 作倒代换化为0处极限（2分）",
+        "content": "令 $t = \\dfrac{1}{x}$，当 $x \\to \\infty$ 时 $t \\to 0$，原式化为 $1^\\infty$ 型未定式：\n\n$$\\lim_{x \\to \\infty} \\left(1 + \\dfrac{1}{x} + \\dfrac{1}{x^2}\\right)^x = \\lim_{t \\to 0} (1 + t + t^2)^{\\frac{1}{t}}$$"
+      },
+      {
+        "title": "② 配凑第二重要极限标准形式（4分）",
+        "content": "将底数写作 $1 + (t+t^2)$，指数配凑倒数：\n\n$$\\text{原式} = \\lim_{t \\to 0} \\left\\{ \\left[1 + (t+t^2)\\right]^{\\frac{1}{t+t^2}} \\right\\}^{\\frac{t+t^2}{t}}$$"
+      },
+      {
+        "title": "③ 计算指数部分极限得结果（6分）",
+        "content": "由第二重要极限及指数函数连续性：\n\n$$\\text{原式} = e^{\\lim_{t \\to 0} \\frac{t+t^2}{t}} = e^{\\lim_{t \\to 0}(1+t)} = e$$"
+      }
+    ],
+    "answer": "$e$",
+    "explanation": "遇到 $1^\\infty$ 型极限可直接套公式 $\\lim (1+\\alpha)^\\beta = e^{\\lim \\alpha\\beta}$ 检查答案：此处 $\\alpha = \\frac{1}{x}+\\frac{1}{x^2}$，$\\beta = x$，乘积极限为 $1$，故结果为 $e^1=e$；答题纸上建议按标准配凑步骤写全。"
+  },
+  {
+    "id": "am-2024a-02",
+    "type": "calc",
+    "tags": [
+      "数列极限",
+      "夹逼准则",
+      "放缩法"
+    ],
+    "outlineRef": "一-2 (6分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "求极限 $\\lim_{n \\to \\infty} \\left( \\dfrac{n^2+n+1}{2n^3-1} + \\dfrac{n^2+n+2}{2n^3-4} + \\dfrac{n^2+n+3}{2n^3-9} + \\cdots + \\dfrac{n^2+n+n}{2n^3-n^2} \\right)$。",
+    "steps": [
+      {
+        "title": "① 对和式各项进行上下放缩（3分）",
+        "content": "记 $x_n = \\dfrac{n^2+n+1}{2n^3-1} + \\dfrac{n^2+n+2}{2n^3-4} + \\cdots + \\dfrac{n^2+n+n}{2n^3-n^2}$（$n=1,2,\\dots$）。各项分子最小为 $n^2+n+1$、最大为 $n^2+n+n$；分母最大为 $2n^3-1$、最小为 $2n^3-n^2$，共 $n$ 项，故：\n\n$$n\\left(\\dfrac{n^2+n+1}{2n^3-1}\\right) \\le x_n \\le n\\left(\\dfrac{n^2+n+n}{2n^3-n^2}\\right)$$"
+      },
+      {
+        "title": "② 分别求左右两端数列极限（5分）",
+        "content": "分别计算放缩后的两端的极限：\n\n$$\\lim_{n \\to \\infty} n\\left(\\dfrac{n^2+n+1}{2n^3-1}\\right) = \\lim_{n \\to \\infty} \\dfrac{n^3+n^2+n}{2n^3-1} = \\dfrac{1}{2}$$\n\n$$\\lim_{n \\to \\infty} n\\left(\\dfrac{n^2+n+n}{2n^3-n^2}\\right) = \\lim_{n \\to \\infty} \\dfrac{n^3+n^2+n^2}{2n^3-n^2} = \\dfrac{1}{2}$$"
+      },
+      {
+        "title": "③ 由夹逼准则得出结论（6分）",
+        "content": "因为左右两端极限均为 $\\dfrac{1}{2}$，由夹逼准则知：\n\n$$\\lim_{n \\to \\infty} x_n = \\dfrac{1}{2}$$"
+      }
+    ],
+    "answer": "$\\dfrac{1}{2}$",
+    "explanation": "分母和分子均随 $i$ 变化时，先判断是夹逼准则还是定积分定义：分母主项为 $2n^3$（次数比分子高 $1$ 次），放缩掉低次项后两端极限相等，属于典型的夹逼准则题型；注意共有 $n$ 项，放缩时不要漏乘前面的 $n$。"
+  },
+  {
+    "id": "am-2024a-01",
+    "type": "calc",
+    "tags": [
+      "极限",
+      "无穷小与有界函数",
+      "拆分求极限"
+    ],
+    "outlineRef": "一-1 (6分)",
+    "difficulty": 1,
+    "source": "2024级A1(A卷)真题",
+    "stem": "求极限 $\\lim_{x \\to \\infty} \\dfrac{x + \\cos x + \\sin 2x}{x}$。",
+    "steps": [
+      {
+        "title": "① 拆项化简极限式（4分）",
+        "content": "将分子逐项除以 $x$ 进行拆分：\n\n$$\\lim_{x \\to \\infty} \\dfrac{x + \\cos x + \\sin 2x}{x} = 1 + \\lim_{x \\to \\infty} \\dfrac{1}{x}(\\cos x + \\sin 2x)$$"
+      },
+      {
+        "title": "② 利用有界函数乘无穷小求极限（6分）",
+        "content": "当 $x \\to \\infty$ 时，$\\dfrac{1}{x} \\to 0$ 为无穷小，而 $|\\cos x + \\sin 2x| \\le 2$ 为有界函数，两者乘积的极限为 $0$：\n\n$$\\text{原式} = 1 + 0 = 1$$"
+      }
+    ],
+    "answer": "$1$",
+    "explanation": "当 $x \\to \\infty$ 时 $\\cos x$、$\\sin 2x$ 极限不存在但有界，切勿直接对分子分母用洛必达法则；拆项后利用“无穷小 $\\times$ 有界函数 $=$ 无穷小”即可秒杀（$x \\to \\infty$ 处 $\\cos x$ 震荡无极限，洛必达会失效）。"
+  },
+  {
+    "id": "am-2023b-05",
+    "type": "calc",
+    "tags": [
+      "n项连乘极限",
+      "定积分定义",
+      "取对数"
+    ],
+    "outlineRef": "一-5 (6分)",
+    "difficulty": 3,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求 $I = \\lim\\limits_{n \\to \\infty}\\dfrac{\\sqrt[n]{(n+1)(n+2)\\cdots(n+n)}}{n}$。",
+    "steps": [
+      {
+        "title": "① 取对数将连乘化为和式",
+        "content": "记 $x_n = \\dfrac{\\sqrt[n]{(n+1)(n+2)\\cdots(n+n)}}{n}$，两边取自然对数得：\n\n$$\\ln x_n = \\ln\\sqrt[n]{\\left(1+\\frac{1}{n}\\right)\\left(1+\\frac{2}{n}\\right)\\cdots\\left(1+\\frac{n}{n}\\right)} = \\sum_{i=1}^{n}\\ln\\left(1+\\frac{i}{n}\\right)\\cdot\\frac{1}{n}$$"
+      },
+      {
+        "title": "② 利用定积分定义求对数极限",
+        "content": "将和式极限转化为 $[0,1]$ 上的定积分并用分部积分计算：\n\n$$\\lim_{n \\to \\infty}\\ln x_n = \\lim_{n \\to \\infty}\\sum_{i=1}^{n}\\ln\\left(1+\\frac{i}{n}\\right)\\cdot\\frac{1}{n} = \\int_0^1 \\ln(1+x)\\,dx = \\Big[(1+x)\\ln(1+x)-x\\Big]\\Big|_0^1 = 2\\ln 2 - 1$$"
+      },
+      {
+        "title": "③ 还原指数得出原极限",
+        "content": "由指数函数连续性得：\n\n$$I = \\lim_{n \\to \\infty}x_n = \\lim_{n \\to \\infty}e^{\\ln x_n} = e^{\\lim\\limits_{n \\to \\infty}\\ln x_n} = e^{2\\ln 2 - 1} = \\frac{4}{e}$$"
+      }
+    ],
+    "answer": "$\\dfrac{4}{e}$",
+    "explanation": "把分母的 $n$ 写进 $n$ 次根号里变成 $n^n$，再取 $\\ln$ 化为 $\\frac{1}{n}\\sum f(\\frac{i}{n})$，这是定积分定义求极限的压轴经典题型。"
+  },
+  {
+    "id": "am-2023b-04",
+    "type": "calc",
+    "tags": [
+      "无穷极限",
+      "左右极限分类",
+      "待定参数"
+    ],
+    "outlineRef": "一-4 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "已知 $\\lim\\limits_{x \\to \\infty}\\dfrac{ax-2|x|}{bx+3|x|}\\arctan x = \\dfrac{\\pi}{2}$，求常数 $a,b$ 的值。",
+    "steps": [
+      {
+        "title": "① 分别求 $x \\to -\\infty$ 与 $x \\to +\\infty$ 时的极限",
+        "content": "令 $f(x) = \\dfrac{ax-2|x|}{bx+3|x|}\\arctan x$。当 $x \\to -\\infty$ 时 $|x|=-x,\\; \\arctan x \\to -\\frac{\\pi}{2}$；当 $x \\to +\\infty$ 时 $|x|=x,\\; \\arctan x \\to \\frac{\\pi}{2}$，因此：\n\n$$\\lim_{x \\to -\\infty}f(x) = \\lim_{x \\to -\\infty}\\frac{ax-2(-x)}{bx+3(-x)}\\arctan x = \\frac{a+2}{b-3}\\left(-\\frac{\\pi}{2}\\right)$$\n\n$$\\lim_{x \\to +\\infty}f(x) = \\lim_{x \\to +\\infty}\\frac{ax-2x}{bx+3x}\\arctan x = \\frac{a-2}{b+3}\\cdot\\frac{\\pi}{2}$$"
+      },
+      {
+        "title": "② 联立方程组求解参数",
+        "content": "因 $\\lim\\limits_{x \\to \\infty}f(x) = \\frac{\\pi}{2}$，故 $\\lim\\limits_{x \\to -\\infty}f(x) = \\lim\\limits_{x \\to +\\infty}f(x) = \\frac{\\pi}{2}$，即：\n\n$$\\frac{a+2}{b-3}\\left(-\\frac{\\pi}{2}\\right) = \\frac{a-2}{b+3}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{2}$$\n\n从而得方程组 $\\begin{cases}a+2 = 3-b,\\\\ a-2 = b+3,\\end{cases}$ 解得 $\\begin{cases}a = 3,\\\\ b = -2.\\end{cases}$"
+      }
+    ],
+    "answer": "$a=3,\\; b=-2$",
+    "explanation": "见到 $x \\to \\infty$ 与 $|x|$、$\\arctan x$ 或 $e^x$ 同现，必须拆成 $x \\to -\\infty$ 和 $x \\to +\\infty$ 两条路径，两者极限相等且等于 $\\frac{\\pi}{2}$ 才能保证双侧极限存在。"
+  },
+  {
+    "id": "am-2023b-03",
+    "type": "calc",
+    "tags": [
+      "变限积分极限",
+      "洛必达法则",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-3 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求极限 $\\lim\\limits_{x \\to 0}\\dfrac{e^{x^2}\\displaystyle\\int_0^x \\sin t^2\\,dt}{\\ln(1+x^3)}$。",
+    "steps": [
+      {
+        "title": "① 等价无穷小替换与分离非零因子",
+        "content": "当 $x \\to 0$ 时，$\\ln(1+x^3) \\sim x^3$，且乘法因子 $e^{x^2} \\to 1 \\ne 0$，可先代入极限值：\n\n$$\\lim_{x \\to 0}\\frac{e^{x^2}\\int_0^x \\sin t^2\\,dt}{\\ln(1+x^3)} = \\lim_{x \\to 0}\\frac{e^{x^2}\\int_0^x \\sin t^2\\,dt}{x^3} = \\lim_{x \\to 0}\\frac{\\int_0^x \\sin t^2\\,dt}{x^3}$$"
+      },
+      {
+        "title": "② 洛必达法则结合变限积分求导",
+        "content": "上式为 $\\frac{0}{0}$ 型未定式，分子分母同时求导得：\n\n$$\\lim_{x \\to 0}\\frac{\\int_0^x \\sin t^2\\,dt}{x^3} = \\lim_{x \\to 0}\\frac{\\sin x^2}{3x^2} = \\frac{1}{3}$$"
+      }
+    ],
+    "answer": "$\\dfrac{1}{3}$",
+    "explanation": "变限积分求极限的黄金套路：先用等价无穷小简化分母、分离极限非零的乘积因子（甩包袱），再对其余 $\\frac{0}{0}$ 型用一次洛必达法则即可。"
+  },
+  {
+    "id": "am-2023b-02",
+    "type": "calc",
+    "tags": [
+      "数列极限",
+      "夹逼准则",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-2 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求 $\\lim\\limits_{n \\to \\infty}\\left(\\sin\\dfrac{\\pi}{\\sqrt{n^2+1}}+\\sin\\dfrac{\\pi}{\\sqrt{n^2+2}}+\\cdots+\\sin\\dfrac{\\pi}{\\sqrt{n^2+n}}\\right)$。",
+    "steps": [
+      {
+        "title": "① 构造夹逼不等式",
+        "content": "设 $a_n = \\sin\\dfrac{\\pi}{\\sqrt{n^2+1}}+\\sin\\dfrac{\\pi}{\\sqrt{n^2+2}}+\\cdots+\\sin\\dfrac{\\pi}{\\sqrt{n^2+n}}$（$n=1,2,\\cdots$）。由 $\\sin x$ 在 $(0,\\frac{\\pi}{2})$ 上单调递增，显然有：\n\n$$n\\sin\\frac{\\pi}{\\sqrt{n^2+n}} \\le a_n \\le n\\sin\\frac{\\pi}{\\sqrt{n^2+1}}$$"
+      },
+      {
+        "title": "② 求左右两端数列极限",
+        "content": "当 $n \\to \\infty$ 时，利用等价无穷小 $\\sin u \\sim u$（$u \\to 0$）：\n\n$$\\lim_{n \\to \\infty}n\\sin\\frac{\\pi}{\\sqrt{n^2+n}} = \\lim_{n \\to \\infty}n\\cdot\\frac{\\pi}{\\sqrt{n^2+n}} = \\lim_{n \\to \\infty}\\frac{\\pi}{\\sqrt{1+\\frac{1}{n}}} = \\pi$$\n\n同理可得 $\\lim\\limits_{n \\to \\infty}n\\sin\\dfrac{\\pi}{\\sqrt{n^2+1}} = \\pi$。"
+      },
+      {
+        "title": "③ 由两边夹原理得结论",
+        "content": "由两边夹原理（夹逼准则）可知：\n\n$$\\lim_{n \\to \\infty}\\left(\\sin\\frac{\\pi}{\\sqrt{n^2+1}}+\\sin\\frac{\\pi}{\\sqrt{n^2+2}}+\\cdots+\\sin\\frac{\\pi}{\\sqrt{n^2+n}}\\right) = \\pi$$"
+      }
+    ],
+    "answer": "$\\pi$",
+    "explanation": "分母为 $\\sqrt{n^2+k}$ 导致通项无法直接裂项或凑定积分时，优先用最小项和最大项放缩，再配合 $\\sin u \\sim u$ 求极限。"
+  },
+  {
+    "id": "am-2023b-01",
+    "type": "calc",
+    "tags": [
+      "1^∞型极限",
+      "第二重要极限",
+      "三角极限"
+    ],
+    "outlineRef": "一-1 (6分)",
+    "difficulty": 1,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求极限 $\\lim\\limits_{x \\to 0}\\left(\\dfrac{1+x}{1-x}\\right)^{\\cot x}$。",
+    "steps": [
+      {
+        "title": "① 化为第二重要极限结构",
+        "content": "该极限为 $1^\\infty$ 型未定式，将底数改写为 $1+u(x)$ 形式：\n\n$$\\lim_{x \\to 0}\\left(\\frac{1+x}{1-x}\\right)^{\\cot x} = \\lim_{x \\to 0}\\left[\\left(1+\\frac{2x}{1-x}\\right)^{\\frac{1-x}{2x}}\\right]^{\\frac{2x}{1-x}\\cdot\\cot x}$$"
+      },
+      {
+        "title": "② 计算指数部分极限",
+        "content": "利用重要极限 $\\lim\\limits_{x \\to 0}\\dfrac{\\sin x}{x}=1$ 求指数的极限：\n\n$$\\lim_{x \\to 0}\\frac{2x}{1-x}\\cdot\\cot x = \\lim_{x \\to 0}\\frac{2x}{1-x}\\cdot\\frac{\\cos x}{\\sin x} = \\lim_{x \\to 0}\\frac{2x}{\\sin x}\\cdot\\lim_{x \\to 0}\\frac{\\cos x}{1-x} = 2\\times 1 = 2$$"
+      },
+      {
+        "title": "③ 得出最终极限",
+        "content": "因此原极限为：\n\n$$e^{\\lim\\limits_{x \\to 0}\\frac{2x}{1-x}\\cdot\\cot x} = e^2$$"
+      }
+    ],
+    "answer": "$e^2$",
+    "explanation": "重修高频基础题：遇到 $1^\\infty$ 型幂指函数极限，直接配凑 $e^{\\lim(u-1)v}$ 最稳妥，拆出 $\\frac{x}{\\sin x}$ 即可避免对 $\\cot x$ 误求导。"
+  },
+  {
+    "id": "am-2023a-05",
+    "type": "calc",
+    "tags": [
+      "定积分定义",
+      "和式极限",
+      "数列极限"
+    ],
+    "outlineRef": "一-5 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(A卷)真题",
+    "stem": "求 $I = \\lim_{n \\to \\infty} \\left(\\dfrac{1}{\\sqrt{n^2+4\\times 1^2}} + \\dfrac{1}{\\sqrt{n^2+4\\times 2^2}} + \\dfrac{1}{\\sqrt{n^2+4\\times 3^2}} + \\cdots + \\dfrac{1}{\\sqrt{n^2+4n^2}}\\right)$。",
+    "steps": [
+      {
+        "title": "① 提取 1/n 改写为黎曼和形式（2分）",
+        "content": "将通项分子分母同除以 $n$：\n\n$$I = \\lim_{n \\to \\infty} \\sum_{i=1}^n \\dfrac{1}{\\sqrt{n^2+4i^2}} = \\lim_{n \\to \\infty} \\sum_{i=1}^n \\dfrac{1}{\\sqrt{1+4\\left(\\frac{i}{n}\\right)^2}} \\cdot \\dfrac{1}{n}$$"
+      },
+      {
+        "title": "② 转化为定积分（4分）",
+        "content": "令 $\\Delta x = \\dfrac{2}{n}$、$x_i = \\dfrac{2i}{n}$（区间 $[0,2]$），或直接以 $[0,1]$ 为区间转化定积分：\n\n$$I = \\dfrac{1}{2}\\lim_{n \\to \\infty} \\sum_{i=1}^n \\dfrac{1}{\\sqrt{1+\\left(\\frac{2i}{n}\\right)^2}} \\cdot \\dfrac{2}{n} = \\dfrac{1}{2}\\int_0^2 \\dfrac{1}{\\sqrt{1+x^2}}\\,dx$$"
+      },
+      {
+        "title": "③ 套用基本积分公式求值（6分）",
+        "content": "利用 $\\int \\dfrac{1}{\\sqrt{1+x^2}}\\,dx = \\ln\\left(x + \\sqrt{1+x^2}\\right) + C$：\n\n$$I = \\left.\\dfrac{1}{2}\\ln\\left(x + \\sqrt{1+x^2}\\right)\\right|_0^2 = \\dfrac{1}{2}\\ln(2 + \\sqrt{5})$$"
+      }
+    ],
+    "answer": "$\\dfrac{1}{2}\\ln(2+\\sqrt{5})$",
+    "explanation": "直接写 $\\int_0^1 \\frac{1}{\\sqrt{1+4x^2}}\\,dx$ 再凑微分 $d(2x)$ 也完全等价！务必要背熟 $\\int \\frac{1}{\\sqrt{x^2+a^2}}dx = \\ln(x+\\sqrt{x^2+a^2})+C$，考场上不用再现推三角代换。"
+  },
+  {
+    "id": "am-2023a-04",
+    "type": "calc",
+    "tags": [
+      "变限积分极限",
+      "洛必达法则",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-4 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(A卷)真题",
+    "stem": "求极限 $\\lim_{x \\to 0} \\dfrac{x^2 - \\displaystyle\\int_0^{x^2} \\cos t^2\\,dt}{\\sin^{10} x}$。",
+    "steps": [
+      {
+        "title": "① 等价无穷小替换分母（2分）",
+        "content": "当 $x \\to 0$ 时，$\\sin x \\sim x$，故 $\\sin^{10} x \\sim x^{10}$：\n\n$$\\lim_{x \\to 0} \\dfrac{x^2 - \\int_0^{x^2} \\cos t^2\\,dt}{\\sin^{10} x} = \\lim_{x \\to 0} \\dfrac{x^2 - \\int_0^{x^2} \\cos t^2\\,dt}{x^{10}}$$"
+      },
+      {
+        "title": "② 应用洛必达法则对变限积分求导（4分）",
+        "content": "此式为 $\\dfrac{0}{0}$ 型未定式，分子分母同时关于 $x$ 求导（注意上限 $x^2$ 需乘链式导数 $2x$）：\n\n$$\\text{原式} = \\lim_{x \\to 0} \\dfrac{2x - 2x\\cos x^4}{10x^9}$$"
+      },
+      {
+        "title": "③ 化简并再次使用等价无穷小（6分）",
+        "content": "约去公因子 $2x$，并利用 $1 - \\cos u \\sim \\dfrac{1}{2}u^2$（$u = x^4 \\to 0$）：\n\n$$\\text{原式} = \\dfrac{1}{5}\\lim_{x \\to 0} \\dfrac{1 - \\cos x^4}{x^8} = \\dfrac{1}{5}\\lim_{x \\to 0} \\dfrac{\\frac{1}{2}(x^4)^2}{x^8} = \\dfrac{1}{10}$$"
+      }
+    ],
+    "answer": "$\\dfrac{1}{10}$",
+    "explanation": "对 $\\int_0^{x^2} \\cos t^2\\,dt$ 求导时容易犯两个错误：一是漏乘上限导数 $(x^2)'=2x$，二是把被积函数中的 $t^2$ 错代成 $x^2$ 而不是 $(x^2)^2=x^4$。先用 $\\sin^{10}x \\sim x^{10}$ 替换分母可避免十次求导的噩梦。"
+  },
+  {
+    "id": "am-2023a-03",
+    "type": "calc",
+    "tags": [
+      "极限反求参数",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-3 (6分)",
+    "difficulty": 1,
+    "source": "2023级A1(A卷)真题",
+    "stem": "若 $\\lim_{x \\to 0} \\dfrac{\\sin x}{e^x - a}(\\cos x - b) = 5$，求常数 $a,\\,b$ 的值。",
+    "steps": [
+      {
+        "title": "① 由分式极限存在性求参数 a（3分）",
+        "content": "由于 $\\lim_{x \\to 0} \\sin x(\\cos x - b) = 0$，且原分式极限存在并等于 $5 \\ne 0$，故分母的极限必为 $0$：\n\n$$\\lim_{x \\to 0}(e^x - a) = 1 - a = 0 \\implies a = 1$$"
+      },
+      {
+        "title": "② 等价无穷小替换求参数 b（6分）",
+        "content": "将 $a=1$ 代入原式，当 $x \\to 0$ 时利用等价无穷小 $\\sin x \\sim x$、$e^x - 1 \\sim x$：\n\n$$5 = \\lim_{x \\to 0} \\dfrac{\\sin x}{e^x - 1}(\\cos x - b) = \\lim_{x \\to 0} \\dfrac{x}{x}(\\cos x - b) = \\lim_{x \\to 0}(\\cos x - b) = 1 - b \\implies b = -4$$"
+      }
+    ],
+    "answer": "$a = 1,\\; b = -4$",
+    "explanation": "极限反求参数题的黄金法则：若分子极限为 $0$ 且总极限不为 $0$（本题为 $5$），则分母极限必为 $0$，先由此定出分母中的参数 $a$，再用等价无穷小或洛必达求另一个参数 $b$。"
+  },
+  {
+    "id": "am-2023a-02",
+    "type": "calc",
+    "tags": [
+      "数列极限",
+      "夹逼准则",
+      "放缩法"
+    ],
+    "outlineRef": "一-2 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(A卷)真题",
+    "stem": "求 $\\lim_{n \\to \\infty} \\left(\\dfrac{1}{\\sqrt{n^4+1}} + \\dfrac{2}{\\sqrt{n^4+2^2}} + \\cdots + \\dfrac{n}{\\sqrt{n^4+n^2}}\\right)$。",
+    "steps": [
+      {
+        "title": "① 放缩分母确定上下界（3分）",
+        "content": "设 $a_n = \\dfrac{1}{\\sqrt{n^4+1}} + \\dfrac{2}{\\sqrt{n^4+2^2}} + \\cdots + \\dfrac{n}{\\sqrt{n^4+n^2}}$（$n=1,2,\\dots$）。将各项分母统一放缩为最大分母 $\\sqrt{n^4+n^2}$ 与最小分母 $\\sqrt{n^4+1}$，得：\n\n$$\\dfrac{1}{\\sqrt{n^4+n^2}}(1+2+\\cdots+n) \\le a_n \\le \\dfrac{1}{\\sqrt{n^4+1}}(1+2+\\cdots+n)$$\n\n利用等差数列求和公式即得：\n\n$$\\dfrac{n(n+1)}{2\\sqrt{n^4+n^2}} \\le a_n \\le \\dfrac{n(n+1)}{2\\sqrt{n^4+1}}$$"
+      },
+      {
+        "title": "② 求两端极限并由夹逼准则得结论（6分）",
+        "content": "分子分母同除以 $n^2$ 求两侧极限：\n\n$$\\lim_{n \\to \\infty} \\dfrac{n(n+1)}{2\\sqrt{n^4+n^2}} = \\lim_{n \\to \\infty} \\dfrac{1+\\frac{1}{n}}{2\\sqrt{1+\\frac{1}{n^2}}} = \\dfrac{1}{2}, \\qquad \\lim_{n \\to \\infty} \\dfrac{n(n+1)}{2\\sqrt{n^4+1}} = \\lim_{n \\to \\infty} \\dfrac{1+\\frac{1}{n}}{2\\sqrt{1+\\frac{1}{n^4}}} = \\dfrac{1}{2}$$\n\n由夹逼准则（两边夹原理）知 $\\lim_{n \\to \\infty} a_n = \\dfrac{1}{2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{1}{2}$",
+    "explanation": "分子是等差数列 $1+2+\\cdots+n = \\frac{n(n+1)}{2}$，把分母统一放成最大/最小后再求和是夹逼准则的招牌技巧；注意分母是 $\\sqrt{n^4+k^2}$，主项次数为 $n^2$，正好与分子的 $n^2$ 同阶。"
+  },
+  {
+    "id": "am-2023a-01",
+    "type": "calc",
+    "tags": [
+      "重要极限",
+      "1^∞型",
+      "三角恒等变换"
+    ],
+    "outlineRef": "一-1 (6分)",
+    "difficulty": 1,
+    "source": "2023级A1(A卷)真题",
+    "stem": "求极限 $\\lim_{x \\to 0} \\left(\\dfrac{\\cos^2 x}{\\cos 2x}\\right)^{\\frac{1}{x^2}}$。",
+    "steps": [
+      {
+        "title": "① 化为底数 1+α 的标准形式（3分）",
+        "content": "将底数取倒数并利用 $\\cos 2x = \\cos^2 x - \\sin^2 x$ 拆项：\n\n$$\\lim_{x \\to 0} \\left(\\dfrac{\\cos^2 x}{\\cos 2x}\\right)^{\\frac{1}{x^2}} = \\lim_{x \\to 0} \\left(\\dfrac{\\cos 2x}{\\cos^2 x}\\right)^{-\\frac{1}{x^2}} = \\lim_{x \\to 0} \\left(\\dfrac{\\cos^2 x - \\sin^2 x}{\\cos^2 x}\\right)^{-\\frac{1}{x^2}} = \\lim_{x \\to 0} \\left[1 + (-\\tan^2 x)\\right]^{-\\frac{1}{x^2}}$$"
+      },
+      {
+        "title": "② 配凑第二重要极限求值（6分）",
+        "content": "配凑指数倒数并结合等价无穷小 $\\tan x \\sim x$（$x \\to 0$）：\n\n$$\\text{原式} = \\lim_{x \\to 0} \\left\\{\\left[1 + (-\\tan^2 x)\\right]^{-\\frac{1}{\\tan^2 x}}\\right\\}^{\\frac{\\tan^2 x}{x^2}} = e^1 = e$$"
+      }
+    ],
+    "answer": "$e$",
+    "explanation": "也可用对数恒等式或直接套 $1^\\infty$ 型公式 $\\lim (1+\\alpha)^\\beta = e^{\\lim \\alpha\\beta}$：先求 $\\frac{\\cos^2 x}{\\cos 2x}-1 = \\frac{\\sin^2 x}{\\cos 2x} \\sim x^2$，乘以 $\\frac{1}{x^2}$ 极限为 $1$，秒得 $e^1=e$。"
+  },
+  {
+    "id": "am-2022b-06",
+    "type": "calc",
+    "tags": [
+      "数列极限",
+      "定积分定义"
+    ],
+    "outlineRef": "一-6 (4分)",
+    "difficulty": 1,
+    "source": "2022级A1(B卷)真题",
+    "stem": "计算极限 $I=\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{1}{n+1}+\\dfrac{1}{n+2}+\\cdots+\\dfrac{1}{n+n}\\right)$。",
+    "steps": [
+      {
+        "title": "① 改写为定积分黎曼和",
+        "content": "将通项提出 $\\dfrac{1}{n}$，得 $I=\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\dfrac{1}{n+i}=\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\dfrac{1}{1+\\dfrac{i}{n}}\\cdot\\dfrac{1}{n}$。"
+      },
+      {
+        "title": "② 化为定积分并计算",
+        "content": "由定积分定义得 $I=\\int_0^1\\dfrac{1}{1+x}\\,dx=\\left.\\ln(1+x)\\right|_0^1=\\ln 2$。"
+      }
+    ],
+    "answer": "$\\ln 2$",
+    "explanation": "形如 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n}\\sum\\limits_{i=1}^n f\\left(\\dfrac{i}{n}\\right)$ 的极限直接转化为 $\\int_0^1 f(x)\\,dx$。"
+  },
+  {
+    "id": "am-2022b-05",
+    "type": "calc",
+    "tags": [
+      "洛必达法则",
+      "变限积分求导",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-5 (4分)",
+    "difficulty": 2,
+    "source": "2022级A1(B卷)真题",
+    "stem": "计算极限 $\\lim\\limits_{x\\to 0}\\dfrac{\\int_{\\cos x}^{1}e^{-t^2}\\,dt}{x^2}$。",
+    "steps": [
+      {
+        "title": "① 应用洛必达法则与变限积分求导",
+        "content": "原式为 $\\dfrac{0}{0}$ 型未定式，分子对 $x$ 求导注意下限求导带负号，得 $\\lim\\limits_{x\\to 0}\\dfrac{\\int_{\\cos x}^{1}e^{-t^2}\\,dt}{x^2}=\\lim\\limits_{x\\to 0}\\dfrac{-e^{-\\cos^2 x}(-\\sin x)}{2x}$。"
+      },
+      {
+        "title": "② 等价无穷小替换求值",
+        "content": "当 $x\\to 0$ 时 $\\sin x\\sim x$，故原式 $=\\lim\\limits_{x\\to 0}\\dfrac{e^{-\\cos^2 x}\\cdot x}{2x}=\\lim\\limits_{x\\to 0}\\dfrac{e^{-\\cos^2 x}}{2}=\\dfrac{1}{2e}$。"
+      }
+    ],
+    "answer": "$\\dfrac{1}{2e}$",
+    "explanation": "变下限积分 $\\int_{g(x)}^a f(t)\\,dt$ 的导数为 $-f(g(x))g'(x)$，切勿漏掉负号或复合导数因子。"
+  },
+  {
+    "id": "am-2022b-04",
+    "type": "calc",
+    "tags": [
+      "极限反求参数",
+      "因式分解"
+    ],
+    "outlineRef": "一-4 (4分)",
+    "difficulty": 1,
+    "source": "2022级A1(B卷)真题",
+    "stem": "已知 $\\lim\\limits_{x\\to 3}\\dfrac{(x+a)(x-3)}{x^2+bx+6}=4$，求常数 $a,b$ 的值。",
+    "steps": [
+      {
+        "title": "① 利用极限存在性确定 $b$",
+        "content": "因 $\\lim\\limits_{x\\to 3}(x+a)(x-3)=0$ 且分式极限为非零常数 $4$，故分母极限必为 $0$，即 $\\lim\\limits_{x\\to 3}(x^2+bx+6)=15+3b=0$，解得 $b=-5$。"
+      },
+      {
+        "title": "② 约去零因子求出 $a$",
+        "content": "将 $b=-5$ 代入原式，有 $4=\\lim\\limits_{x\\to 3}\\dfrac{(x+a)(x-3)}{x^2-5x+6}=\\lim\\limits_{x\\to 3}\\dfrac{(x+a)(x-3)}{(x-2)(x-3)}=\\lim\\limits_{x\\to 3}\\dfrac{x+a}{x-2}=3+a$，解得 $a=1$。"
+      }
+    ],
+    "answer": "$a=1,\\ b=-5$",
+    "explanation": "已知分式极限为非零值且分子趋于 $0$，则分母极限必为 $0$；先定出使分母含 $(x-3)$ 因子的参数，再约分求另一参数。"
+  },
+  {
+    "id": "am-2022b-03",
+    "type": "calc",
+    "tags": [
+      "数列极限",
+      "夹逼准则"
+    ],
+    "outlineRef": "一-3 (4分)",
+    "difficulty": 2,
+    "source": "2022级A1(B卷)真题",
+    "stem": "求 $\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{n^2+n+1}{2n^3+1}+\\dfrac{n^2+n+2}{2n^3+4}+\\cdots+\\dfrac{n^2+n+n}{2n^3+n^2}\\right)$。",
+    "steps": [
+      {
+        "title": "① 放缩构造上下界不等式",
+        "content": "设 $a_n=\\dfrac{n^2+n+1}{2n^3+1}+\\dfrac{n^2+n+2}{2n^3+4}+\\cdots+\\dfrac{n^2+n+n}{2n^3+n^2}\\ (n=1,2,\\cdots)$。显然有 $n\\left(\\dfrac{n^2+n+1}{2n^3+n^2}\\right)\\le a_n\\le n\\left(\\dfrac{n^2+n+n}{2n^3+1}\\right)$，即 $\\dfrac{n^3+n^2+n}{2n^3+n^2}\\le a_n\\le\\dfrac{n^3+2n^2}{2n^3+1}$。"
+      },
+      {
+        "title": "② 求上下界极限并应用夹逼准则",
+        "content": "因 $\\lim\\limits_{n\\to\\infty}\\dfrac{n^3+n^2+n}{2n^3+n^2}=\\lim\\limits_{n\\to\\infty}\\dfrac{n^3+2n^2}{2n^3+1}=\\dfrac{1}{2}$，故由两边夹原理知原极限 $=\\dfrac{1}{2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{1}{2}$",
+    "explanation": "数列求和极限中分母随项数变化且无法化为定积分和式时，常用“最小分子/最大分母×项数”与“最大分子/最小分母×项数”进行夹逼。"
+  },
+  {
+    "id": "am-2022b-02",
+    "type": "calc",
+    "tags": [
+      "极限计算",
+      "第二重要极限"
+    ],
+    "outlineRef": "一-2 (4分)",
+    "difficulty": 1,
+    "source": "2022级A1(B卷)真题",
+    "stem": "计算极限 $\\lim\\limits_{x\\to 1}(3x-2)^{\\frac{1}{1-x}}$。",
+    "steps": [
+      {
+        "title": "① 变形凑第二重要极限结构",
+        "content": "原式为 $1^\\infty$ 型未定式，改写为 $\\lim\\limits_{x\\to 1}(3x-2)^{\\frac{1}{1-x}}=\\lim\\limits_{x\\to 1}\\left\\{[1+(3x-3)]^{\\frac{1}{3x-3}}\\right\\}^{\\frac{3x-3}{1-x}}$。"
+      },
+      {
+        "title": "② 化简指数并得出结果",
+        "content": "因 $\\dfrac{3x-3}{1-x}=-3$，结合 $\\lim\\limits_{u\\to 0}(1+u)^{\\frac{1}{u}}=e$，得原式 $=\\lim\\limits_{x\\to 1}\\left\\{[1+(3x-3)]^{\\frac{1}{3x-3}}\\right\\}^{-3}=e^{-3}$。"
+      }
+    ],
+    "answer": "$e^{-3}$",
+    "explanation": "$1^\\infty$ 型极限可直接利用 $\\lim u^v=e^{\\lim(u-1)v}$ 计算，快速算出 $(3x-3)\\cdot\\dfrac{1}{1-x}=-3$ 即可。"
+  },
+  {
+    "id": "am-2022b-01",
+    "type": "calc",
+    "tags": [
+      "极限计算",
+      "无穷小与有界函数"
+    ],
+    "outlineRef": "一-1 (4分)",
+    "difficulty": 1,
+    "source": "2022级A1(B卷)真题",
+    "stem": "计算极限 $\\lim\\limits_{x\\to\\infty}\\dfrac{x-\\sin x}{x+\\sin x}$。",
+    "steps": [
+      {
+        "title": "① 分子分母同除最高阶无穷大",
+        "content": "分子分母同除以 $x$，得 $\\lim\\limits_{x\\to\\infty}\\dfrac{x-\\sin x}{x+\\sin x}=\\lim\\limits_{x\\to\\infty}\\dfrac{1-\\dfrac{1}{x}\\sin x}{1+\\dfrac{1}{x}\\sin x}$。"
+      },
+      {
+        "title": "② 利用有界函数乘无穷小求极限",
+        "content": "当 $x\\to\\infty$ 时，$\\dfrac{1}{x}\\to 0$ 且 $|\\sin x|\\le 1$ 有界，故 $\\lim\\limits_{x\\to\\infty}\\dfrac{1}{x}\\sin x=0$，原式 $=\\dfrac{1-0}{1+0}=1$。"
+      }
+    ],
+    "answer": "$1$",
+    "explanation": "含振荡三角函数的 $\\dfrac{\\infty}{\\infty}$ 型极限不能直接用洛必达法则，应分子分母同除 $x$ 后利用“无穷小×有界函数=无穷小”。"
+  },
+  {
+    "id": "am-2022a-06",
+    "type": "calc",
+    "tags": [
+      "数列极限",
+      "定积分定义",
+      "黎曼和"
+    ],
+    "outlineRef": "一-6 (4分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求 $I = \\lim\\limits_{n \\to \\infty}\\left(\\dfrac{n+1}{n^2+1}+\\dfrac{n+2}{n^2+4}+\\cdots+\\dfrac{n+n}{n^2+n^2}\\right)$。",
+    "steps": [
+      {
+        "title": "① 凑出 $\\frac{1}{n}$ 转化为定积分",
+        "content": "将通项分子分母同除以 $n^2$，化为 $[0,1]$ 上的定积分定义和式：\n\n$$I = \\lim_{n \\to \\infty}\\sum_{i=1}^{n}\\frac{n+i}{n^2+i^2} = \\lim_{n \\to \\infty}\\sum_{i=1}^{n}\\frac{1+\\frac{i}{n}}{1+\\left(\\frac{i}{n}\\right)^2}\\cdot\\frac{1}{n} = \\int_0^1\\frac{1+x}{1+x^2}\\,dx$$"
+      },
+      {
+        "title": "② 拆项计算定积分",
+        "content": "将 $\\dfrac{1+x}{1+x^2}$ 拆成 $\\dfrac{1}{1+x^2}+\\dfrac{x}{1+x^2}$ 积分：\n\n$$I = \\left[\\arctan x + \\frac{1}{2}\\ln(1+x^2)\\right]\\Big|_0^1 = \\frac{\\pi}{4}+\\frac{1}{2}\\ln 2$$"
+      }
+    ],
+    "answer": "$\\dfrac{\\pi}{4}+\\dfrac{1}{2}\\ln 2$",
+    "explanation": "看到 $n^2+1,n^2+4,\\cdots,n^2+n^2$（即 $n^2+i^2$）不要盲目夹逼（放缩两端极限不等），应立刻提取 $\\frac{1}{n}$ 转化为定积分 $\\int_0^1\\frac{1+x}{1+x^2}\\,dx$。"
+  },
+  {
+    "id": "am-2022a-05",
+    "type": "calc",
+    "tags": [
+      "函数连续性",
+      "根式有理化",
+      "待定参数"
+    ],
+    "outlineRef": "一-5 (4分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "设 $f(x)=\\begin{cases}\\dfrac{(a+b)x+b}{\\sqrt{3x+1}-\\sqrt{x+3}}, & x\\ne 1,\\\\ 4, & x=1\\end{cases}$ 在 $x=1$ 处连续，求常数 $a,b$ 的值。",
+    "steps": [
+      {
+        "title": "① 由连续性定出参数关系",
+        "content": "因 $f(x)$ 在 $x=1$ 处连续，故 $\\lim\\limits_{x \\to 1}f(x)=f(1)=4$，即：\n\n$$\\lim_{x \\to 1}\\frac{(a+b)x+b}{\\sqrt{3x+1}-\\sqrt{x+3}} = 4$$\n\n又因分母 $\\lim\\limits_{x \\to 1}(\\sqrt{3x+1}-\\sqrt{x+3})=2-2=0$，极限存在且为有限数，故分子极限必为 $0$：\n\n$$\\lim_{x \\to 1}[(a+b)x+b] = a+2b = 0 \\implies a=-2b$$"
+      },
+      {
+        "title": "② 根式有理化求极限并解出 $a,b$",
+        "content": "将 $a=-2b$ 代回分子，得 $(a+b)x+b = b(1-x)$，分母有理化：\n\n$$4 = \\lim_{x \\to 1}\\frac{b(1-x)}{\\sqrt{3x+1}-\\sqrt{x+3}} = \\lim_{x \\to 1}\\frac{b(1-x)(\\sqrt{3x+1}+\\sqrt{x+3})}{2(x-1)} = -\\frac{b}{2}\\lim_{x \\to 1}(\\sqrt{3x+1}+\\sqrt{x+3}) = -2b$$\n\n解得 $b=-2$，从而 $a=-2b=4$。"
+      }
+    ],
+    "answer": "$a=4,\\; b=-2$",
+    "explanation": "分段函数连续性求参数两步走：先由分母趋于 $0$ 推出分子趋于 $0$ 得到线性关系，消元后再用有理化（或洛必达）算出另一个参数。"
+  },
+  {
+    "id": "am-2022a-04",
+    "type": "calc",
+    "tags": [
+      "变限积分极限",
+      "洛必达法则",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-4 (4分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求极限 $\\lim\\limits_{x \\to 0}\\dfrac{\\displaystyle\\int_0^{\\sin 2x}(e^{t^2}-1)\\,dt}{x^2\\sin x}$。",
+    "steps": [
+      {
+        "title": "① 分母等价无穷小替换",
+        "content": "当 $x \\to 0$ 时，$\\sin x \\sim x$，故：\n\n$$\\lim_{x \\to 0}\\frac{\\int_0^{\\sin 2x}(e^{t^2}-1)\\,dt}{x^2\\sin x} = \\lim_{x \\to 0}\\frac{\\int_0^{\\sin 2x}(e^{t^2}-1)\\,dt}{x^3}$$"
+      },
+      {
+        "title": "② 洛必达法则与等价无穷小求解",
+        "content": "对 $\\frac{0}{0}$ 型应用洛必达法则（变上限 $\\sin 2x$ 求导需乘以 $2\\cos 2x$）：\n\n$$\\lim_{x \\to 0}\\frac{(e^{\\sin^2 2x}-1)\\cdot 2\\cos 2x}{3x^2} = \\frac{2}{3}\\lim_{x \\to 0}\\frac{\\sin^2 2x}{x^2} = \\frac{2}{3}\\lim_{x \\to 0}\\frac{(2x)^2}{x^2} = \\frac{8}{3}$$"
+      }
+    ],
+    "answer": "$\\dfrac{8}{3}$",
+    "explanation": "上限为复合函数 $\\sin 2x$ 时，变上限求导务必乘以上限的导数 $(\\sin 2x)'=2\\cos 2x$，最容易漏乘 $2$！"
+  },
+  {
+    "id": "am-2022a-03",
+    "type": "calc",
+    "tags": [
+      "数列极限",
+      "夹逼准则",
+      "分式放缩"
+    ],
+    "outlineRef": "一-3 (4分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求 $\\lim\\limits_{n \\to \\infty}\\left(\\dfrac{n^2+n+1}{2n^3-1}+\\dfrac{n^2+n+2}{2n^3-4}+\\cdots+\\dfrac{n^2+n+n}{2n^3-n^2}\\right)$。",
+    "steps": [
+      {
+        "title": "① 放缩构造夹逼不等式",
+        "content": "设 $a_n = \\dfrac{n^2+n+1}{2n^3-1}+\\dfrac{n^2+n+2}{2n^3-4}+\\cdots+\\dfrac{n^2+n+n}{2n^3-n^2}$（$n=1,2,\\cdots$）。各项分子逐项增大、分母逐项减小，故第 $1$ 项最小、第 $n$ 项最大，共 $n$ 项：\n\n$$n\\left(\\frac{n^2+n+1}{2n^3-1}\\right) \\le a_n \\le \\left(\\frac{n^2+n+n}{2n^3-n^2}\\right)n$$\n\n即 $\\dfrac{n^3+n^2+n}{2n^3-1} \\le a_n \\le \\dfrac{n^3+2n^2}{2n^3-n^2}$。"
+      },
+      {
+        "title": "② 求左右两端极限并得出结论",
+        "content": "分别求上下界极限：\n\n$$\\lim_{n \\to \\infty}\\frac{n^3+n^2+n}{2n^3-1} = \\lim_{n \\to \\infty}\\frac{n^3+2n^2}{2n^3-n^2} = \\frac{1}{2}$$\n\n由两边夹原理知，原极限等于 $\\dfrac{1}{2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{1}{2}$",
+    "explanation": "数列 $n$ 项和极限先看分母变化幅度：这里分母从 $2n^3-1$ 变到 $2n^3-n^2$，相对于 $2n^3$ 均为高阶无穷小，所以直接用最大项、最小项夹逼即可。"
+  },
+  {
+    "id": "am-2022a-02",
+    "type": "calc",
+    "tags": [
+      "1^∞型极限",
+      "第二重要极限",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-2 (4分)",
+    "difficulty": 1,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求极限 $\\lim\\limits_{x \\to 0}(x+e^{2x})^{\\frac{1}{x}}$。",
+    "steps": [
+      {
+        "title": "① 化为第二重要极限形式",
+        "content": "当 $x \\to 0$ 时，$x+e^{2x} \\to 1$，$\\frac{1}{x} \\to \\infty$，属 $1^\\infty$ 型未定式，改写为：\n\n$$\\lim_{x \\to 0}(x+e^{2x})^{\\frac{1}{x}} = \\lim_{x \\to 0}\\left\\{\\big[1+(x+e^{2x}-1)\\big]^{\\frac{1}{x+e^{2x}-1}}\\right\\}^{\\frac{x+e^{2x}-1}{x}}$$"
+      },
+      {
+        "title": "② 计算指数部分极限",
+        "content": "利用重要极限 $\\lim\\limits_{x \\to 0}\\dfrac{e^{2x}-1}{x}=2$ 求指数极限：\n\n$$\\lim_{x \\to 0}\\frac{x+e^{2x}-1}{x} = \\lim_{x \\to 0}\\frac{x}{x} + \\lim_{x \\to 0}\\frac{e^{2x}-1}{x} = 1 + 2 = 3$$\n\n因此原极限等于 $e^3$。"
+      }
+    ],
+    "answer": "$e^3$",
+    "explanation": "$1^\\infty$ 型直接套公式 $e^{\\lim (u-1)v}$；拆出 $\\frac{e^{2x}-1}{x} \\to 2$ 后心算即可出 $e^{1+2}=e^3$。"
+  },
+  {
+    "id": "am-2022a-01",
+    "type": "calc",
+    "tags": [
+      "无穷极限",
+      "抓大头",
+      "无穷小乘有界"
+    ],
+    "outlineRef": "一-1 (4分)",
+    "difficulty": 1,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求极限 $\\lim\\limits_{x \\to \\infty}\\dfrac{x+3\\sin x}{4x-\\cos x}$。",
+    "steps": [
+      {
+        "title": "① 分子分母同除以 $x$",
+        "content": "当 $x \\to \\infty$ 时，分子分母同除以最高次幂 $x$：\n\n$$\\lim_{x \\to \\infty}\\frac{x+3\\sin x}{4x-\\cos x} = \\lim_{x \\to \\infty}\\frac{1+3\\cdot\\dfrac{1}{x}\\sin x}{4-\\dfrac{1}{x}\\cos x}$$"
+      },
+      {
+        "title": "② 利用无穷小乘有界函数性质",
+        "content": "因 $\\lim\\limits_{x \\to \\infty}\\dfrac{1}{x}=0$ 且 $|\\sin x|\\le 1,\\; |\\cos x|\\le 1$ 有界，故 $\\dfrac{1}{x}\\sin x \\to 0,\\; \\dfrac{1}{x}\\cos x \\to 0$，得：\n\n$$\\frac{1+0}{4-0} = \\frac{1}{4}$$"
+      }
+    ],
+    "answer": "$\\dfrac{1}{4}$",
+    "explanation": "重修送分题！千万别对 $x+3\\sin x$ 用洛必达法则（因 $\\cos x$ 震荡极限不存在），必须上下同除 $x$ 再用“无穷小$\\times$有界=无穷小”。"
+  },
+  {
+    "id": "am-2021b-03",
+    "type": "calc",
+    "tags": [
+      "极限计算",
+      "拆项法",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-3 (5分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "求 $\\lim\\limits_{x\\to 0}\\dfrac{\\tan x\\sec x-x}{x^3}$。",
+    "steps": [
+      {
+        "title": "① 化切为弦并消去非零极限因子",
+        "content": "$\\lim\\limits_{x\\to 0}\\dfrac{\\tan x\\sec x-x}{x^3}=\\lim\\limits_{x\\to 0}\\dfrac{\\sin x-x\\cos^2 x}{x^3\\cos^2 x}=\\lim\\limits_{x\\to 0}\\dfrac{\\sin x-x\\cos^2 x}{x^3}$。"
+      },
+      {
+        "title": "② 分子拆项为两个收敛极限之和",
+        "content": "原式 $=\\lim\\limits_{x\\to 0}\\dfrac{\\sin x-x+x\\sin^2 x}{x^3}=\\lim\\limits_{x\\to 0}\\dfrac{\\sin x-x}{x^3}+\\lim\\limits_{x\\to 0}\\dfrac{x\\sin^2 x}{x^3}$。"
+      },
+      {
+        "title": "③ 分别计算后相加",
+        "content": "由洛必达法则与等价无穷小替换得 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin x-x}{x^3}=\\lim\\limits_{x\\to 0}\\dfrac{\\cos x-1}{3x^2}=\\lim\\limits_{x\\to 0}\\dfrac{-\\frac{1}{2}x^2}{3x^2}=-\\dfrac{1}{6}$，且 $\\lim\\limits_{x\\to 0}\\dfrac{x\\sin^2 x}{x^3}=\\lim\\limits_{x\\to 0}\\left(\\dfrac{\\sin x}{x}\\right)^2=1$，故原式 $=-\\dfrac{1}{6}+1=\\dfrac{5}{6}$。"
+      }
+    ],
+    "answer": "$\\dfrac{5}{6}$",
+    "explanation": "通分化弦后把 $\\cos^2 x$ 替换为 $1-\\sin^2 x$ 即可拆出熟悉的 $\\dfrac{\\sin x-x}{x^3}=-\\dfrac{1}{6}$，避免连续多次对乘积求导。"
+  },
+  {
+    "id": "am-2021b-02",
+    "type": "calc",
+    "tags": [
+      "1的无穷次方型极限",
+      "洛必达法则"
+    ],
+    "outlineRef": "一-2 (5分)",
+    "difficulty": 1,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "求 $\\lim\\limits_{x\\to 0}(x+2^x)^{\\frac{2}{x}}$。",
+    "steps": [
+      {
+        "title": "① 识别 $1^\\infty$ 型并化为指数形式",
+        "content": "当 $x\\to 0$ 时，$x+2^x\\to 1$，$\\dfrac{2}{x}\\to\\infty$，原式 $=\\lim\\limits_{x\\to 0}\\left\\{[1+(x+2^x-1)]^{\\frac{1}{x+2^x-1}}\\right\\}^{2\\frac{x+2^x-1}{x}}=e^{\\lim\\limits_{x\\to 0}2\\frac{x+2^x-1}{x}}$。"
+      },
+      {
+        "title": "② 洛必达法则求指数极限",
+        "content": "因 $\\lim\\limits_{x\\to 0}2\\dfrac{x+2^x-1}{x}=2\\lim\\limits_{x\\to 0}\\dfrac{1+2^x\\ln 2}{1}=2(1+\\ln 2)$，故原极限 $=e^{2(1+\\ln 2)}=4e^2$。"
+      }
+    ],
+    "answer": "$4e^2$",
+    "explanation": "$1^\\infty$ 型幂指函数求极限可化为 $e^{\\lim(u-1)v}$ 或取对数 $e^{\\lim v\\ln u}$，最后注意把 $e^{2\\ln 2}$ 化简为 $4$。"
+  },
+  {
+    "id": "am-2021b-01",
+    "type": "calc",
+    "tags": [
+      "极限计算",
+      "左右极限"
+    ],
+    "outlineRef": "一-1 (5分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "求 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{\\pi+e^{\\frac{1}{x}}}{1+e^{\\frac{4}{x}}}+\\arctan\\dfrac{1}{x}\\right)$。",
+    "steps": [
+      {
+        "title": "① 计算 $x\\to 0^-$ 时的左极限",
+        "content": "当 $x\\to 0^-$ 时，$e^{\\frac{1}{x}}\\to 0$，$e^{\\frac{4}{x}}\\to 0$，$\\arctan\\dfrac{1}{x}\\to -\\dfrac{\\pi}{2}$，故 $\\lim\\limits_{x\\to 0^-}\\left(\\dfrac{\\pi+e^{\\frac{1}{x}}}{1+e^{\\frac{4}{x}}}+\\arctan\\dfrac{1}{x}\\right)=\\dfrac{\\pi+0}{1+0}-\\dfrac{\\pi}{2}=\\dfrac{\\pi}{2}$。"
+      },
+      {
+        "title": "② 计算 $x\\to 0^+$ 时的右极限",
+        "content": "当 $x\\to 0^+$ 时，分子分母同除 $e^{\\frac{4}{x}}$，利用 $e^{-\\frac{3}{x}}\\to 0$、$e^{-\\frac{4}{x}}\\to 0$ 与 $\\arctan\\dfrac{1}{x}\\to\\dfrac{\\pi}{2}$，得右极限 $=\\lim\\limits_{x\\to 0^+}\\left(\\dfrac{\\pi e^{-\\frac{4}{x}}+e^{-\\frac{3}{x}}}{e^{-\\frac{4}{x}}+1}+\\arctan\\dfrac{1}{x}\\right)=\\dfrac{0+0}{0+1}+\\dfrac{\\pi}{2}=\\dfrac{\\pi}{2}$。"
+      },
+      {
+        "title": "③ 由左右极限相等得出结论",
+        "content": "因左右极限存在且均等于 $\\dfrac{\\pi}{2}$，所以原极限 $=\\dfrac{\\pi}{2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{\\pi}{2}$",
+    "explanation": "含有 $e^{\\frac{k}{x}}$ 与 $\\arctan\\dfrac{1}{x}$ 在 $x\\to 0$ 处的极限必须讨论左右极限；$x\\to 0^+$ 时分子分母同除最高阶无穷大 $e^{\\frac{4}{x}}$ 即可化为有界定式。"
+  },
+  {
+    "id": "am-2021a-03",
+    "type": "calc",
+    "tags": [
+      "1的无穷次方型极限",
+      "洛必达法则",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-3 (6分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "求 $\\lim\\limits_{x\\to 0}\\left[\\dfrac{\\ln(1+x)}{x}\\right]^{\\frac{1}{e^x-1}}$。",
+    "steps": [
+      {
+        "title": "① 化为指数形式（或凑第二重要极限）",
+        "content": "原式为 $1^\\infty$ 型未定式，改写为 $\\lim\\limits_{x\\to 0}\\left\\{\\left[1+\\dfrac{\\ln(1+x)-x}{x}\\right]^{\\frac{x}{\\ln(1+x)-x}}\\right\\}^{\\frac{\\ln(1+x)-x}{x(e^x-1)}}=e^{\\lim\\limits_{x\\to 0}\\frac{\\ln(1+x)-x}{x(e^x-1)}}$。"
+      },
+      {
+        "title": "② 等价替换与洛必达法则求指数极限",
+        "content": "因 $e^x-1\\sim x\\ (x\\to 0)$，故 $\\lim\\limits_{x\\to 0}\\dfrac{\\ln(1+x)-x}{x(e^x-1)}=\\lim\\limits_{x\\to 0}\\dfrac{\\ln(1+x)-x}{x^2}=\\lim\\limits_{x\\to 0}\\dfrac{\\frac{1}{1+x}-1}{2x}=-\\lim\\limits_{x\\to 0}\\dfrac{1}{2(1+x)}=-\\dfrac{1}{2}$。"
+      },
+      {
+        "title": "③ 得出最终极限值",
+        "content": "所以原极限 $=e^{-\\frac{1}{2}}=\\dfrac{1}{\\sqrt{e}}$。"
+      }
+    ],
+    "answer": "$\\dfrac{1}{\\sqrt{e}}$",
+    "explanation": "$1^\\infty$ 型极限标准流程：先写为 $e^{\\lim(u-1)v}$，分母中的 $e^x-1$ 立即替换为 $x$，再用洛必达或泰勒展开 $\\ln(1+x)=x-\\dfrac{x^2}{2}+o(x^2)$ 即可。"
+  },
+  {
+    "id": "am-2021a-02",
+    "type": "calc",
+    "tags": [
+      "极限计算",
+      "泰勒展开",
+      "等价无穷小"
+    ],
+    "outlineRef": "一-2 (6分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "求 $\\lim\\limits_{x\\to 0}\\dfrac{\\sqrt{1+x^2}+\\sqrt{1-x^2}-2}{x^2\\sin^2 x}$。",
+    "steps": [
+      {
+        "title": "① 分母作等价无穷小替换",
+        "content": "当 $x\\to 0$ 时，$\\sin x\\sim x$，故原式 $=\\lim\\limits_{x\\to 0}\\dfrac{\\sqrt{1+x^2}+\\sqrt{1-x^2}-2}{x^4}$。"
+      },
+      {
+        "title": "② 分子利用泰勒展开式化简",
+        "content": "利用 $(1+u)^{\\frac{1}{2}}=1+\\dfrac{1}{2}u-\\dfrac{1}{8}u^2+o(u^2)$，得 $\\sqrt{1+x^2}=1+\\dfrac{1}{2}x^2-\\dfrac{1}{8}x^4+o(x^4)$，$\\sqrt{1-x^2}=1-\\dfrac{1}{2}x^2-\\dfrac{1}{8}x^4+o(x^4)$，分子相加减 $2$ 得 $-\\dfrac{1}{4}x^4+o(x^4)$。"
+      },
+      {
+        "title": "③ 计算比值极限",
+        "content": "原式 $=\\lim\\limits_{x\\to 0}\\dfrac{-\\frac{1}{4}x^4+o(x^4)}{x^4}=-\\dfrac{1}{4}$。（亦可用洛必达法则一次后结合等价替换 $(1+u)^\\mu-1\\sim\\mu u$ 求解。）"
+      }
+    ],
+    "answer": "$-\\dfrac{1}{4}$",
+    "explanation": "分母为 $x^4$ 时，若用 $(1\\pm x^2)^{\\frac{1}{2}}-1\\sim\\pm\\dfrac{1}{2}x^2$ 会导致加减相互抵消为 $0$，此时必须泰勒展开到 $x^4$ 项或先求一次导再拆项等价替换。"
+  },
+  {
+    "id": "am-2021a-01",
+    "type": "calc",
+    "tags": [
+      "极限计算",
+      "左右极限"
+    ],
+    "outlineRef": "一-1 (6分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "求 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{|\\sin x|}{x}\\arctan\\dfrac{1}{x}+\\dfrac{x}{1+e^{\\frac{1}{x}}}\\right)$。",
+    "steps": [
+      {
+        "title": "① 计算 $x\\to 0^-$ 时的左极限",
+        "content": "当 $x\\to 0^-$ 时，$\\dfrac{|\\sin x|}{x}=\\dfrac{-\\sin x}{x}\\to -1$，$\\arctan\\dfrac{1}{x}\\to -\\dfrac{\\pi}{2}$，$e^{\\frac{1}{x}}\\to 0$，故 $\\lim\\limits_{x\\to 0^-}\\left(\\dfrac{|\\sin x|}{x}\\arctan\\dfrac{1}{x}+\\dfrac{x}{1+e^{\\frac{1}{x}}}\\right)=(-1)\\times\\left(-\\dfrac{\\pi}{2}\\right)+\\dfrac{0}{1}=\\dfrac{\\pi}{2}$。"
+      },
+      {
+        "title": "② 计算 $x\\to 0^+$ 时的右极限",
+        "content": "当 $x\\to 0^+$ 时，$\\dfrac{|\\sin x|}{x}=\\dfrac{\\sin x}{x}\\to 1$，$\\arctan\\dfrac{1}{x}\\to\\dfrac{\\pi}{2}$，且 $\\lim\\limits_{x\\to 0^+}\\dfrac{x}{1+e^{\\frac{1}{x}}}=\\lim\\limits_{x\\to 0^+}\\dfrac{xe^{-\\frac{1}{x}}}{1+e^{-\\frac{1}{x}}}=0$，故右极限 $=1\\times\\dfrac{\\pi}{2}+0=\\dfrac{\\pi}{2}$。"
+      },
+      {
+        "title": "③ 由左右极限相等得出结论",
+        "content": "因左右极限存在且均等于 $\\dfrac{\\pi}{2}$，所以 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{|\\sin x|}{x}\\arctan\\dfrac{1}{x}+\\dfrac{x}{1+e^{\\frac{1}{x}}}\\right)=\\dfrac{\\pi}{2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{\\pi}{2}$",
+    "explanation": "含有 $|x|$、$|\\sin x|$、$e^{\\frac{1}{x}}$ 或 $\\arctan\\dfrac{1}{x}$ 在 $x\\to 0$ 处的极限，必须分 $x\\to 0^-$ 与 $x\\to 0^+$ 分别求极限后再判断是否存在与相等。"
+  }
+]

@@ -1,0 +1,307 @@
+[
+  {
+    "id": "am-2024a-11",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "拆项抵消"
+    ],
+    "outlineRef": "三-2 (5分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "计算不定积分 $I = \\displaystyle\\int e^{\\sin x}\\dfrac{x\\cos^3 x - \\sin x}{\\cos^2 x}\\,dx$。",
+    "steps": [
+      {
+        "title": "① 拆分被积函数并凑微分（3分）",
+        "content": "将分式拆成两项，各自凑成微分形式：\n\n$$I = \\int x e^{\\sin x}\\cos x\\,dx - \\int e^{\\sin x}\\sec x\\tan x\\,dx = \\int x\\,d\\left(e^{\\sin x}\\right) - \\int e^{\\sin x}\\,d(\\sec x)$$"
+      },
+      {
+        "title": "② 分部积分并使剩余积分相互抵消（5分）",
+        "content": "分别对两项使用分部积分公式，其中 $\\int \\sec x\\,d(e^{\\sin x}) = \\int \\sec x\\cdot e^{\\sin x}\\cos x\\,dx = \\int e^{\\sin x}\\,dx$：\n\n$$I = \\left[x e^{\\sin x} - \\int e^{\\sin x}\\,dx\\right] - \\left[\\sec x\\,e^{\\sin x} - \\int e^{\\sin x}\\,dx\\right] = x e^{\\sin x} - \\sec x\\,e^{\\sin x} + C$$"
+      }
+    ],
+    "answer": "$x e^{\\sin x} - \\sec x\\,e^{\\sin x} + C$",
+    "explanation": "这是“不可积函数相互抵消”的经典套路！看到 $\\int e^{\\sin x}\\,dx$（无法用初等函数表示）时千万不要硬求，把另一项也凑微分做分部，正负两个 $\\int e^{\\sin x}\\,dx$ 刚好完全抵消。"
+  },
+  {
+    "id": "am-2024a-10",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "根式换元法",
+      "有理分式积分"
+    ],
+    "outlineRef": "三-1 (5分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "计算不定积分 $\\displaystyle\\int \\dfrac{1}{x}\\sqrt{\\dfrac{1+x}{x}}\\,dx$。",
+    "steps": [
+      {
+        "title": "① 作根式代换消去根号（1分）",
+        "content": "令 $t = \\sqrt{\\dfrac{1+x}{x}}$，平方得 $t^2 = 1 + \\dfrac{1}{x}$，解出 $x$ 并求微分：\n\n$$x = \\dfrac{1}{t^2-1}, \\quad dx = \\dfrac{-2t\\,dt}{(t^2-1)^2}$$"
+      },
+      {
+        "title": "② 代入被积式并拆项化简（3分）",
+        "content": "将 $x$、$dx$ 与根式代入原积分：\n\n$$\\int \\dfrac{1}{x}\\sqrt{\\dfrac{1+x}{x}}\\,dx = \\int (t^2-1)\\cdot t\\cdot \\dfrac{-2t}{(t^2-1)^2}\\,dt = -2\\int \\dfrac{t^2}{t^2-1}\\,dt = -2\\int \\left(1 + \\dfrac{1}{t^2-1}\\right)dt$$"
+      },
+      {
+        "title": "③ 积分并回代原变量（5分）",
+        "content": "逐项积分并利用 $t^2 - 1 = \\dfrac{1}{x}$ 化简回代：\n\n$$\\text{原式} = -2t - 2\\cdot\\dfrac{1}{2}\\ln\\left|\\dfrac{t-1}{t+1}\\right| + C = -2t + 2\\ln|t+1| - \\ln|t^2-1| + C$$\n\n$$= -2\\sqrt{\\dfrac{1+x}{x}} + 2\\ln\\left(\\sqrt{\\dfrac{1+x}{x}}+1\\right) + \\ln|x| + C$$"
+      }
+    ],
+    "answer": "$-2\\sqrt{\\dfrac{1+x}{x}} + 2\\ln\\left(\\sqrt{\\dfrac{1+x}{x}}+1\\right) + \\ln|x| + C$",
+    "explanation": "根式换元后利用 $\\int \\frac{1}{t^2-1}dt = \\frac{1}{2}\\ln\\left|\\frac{t-1}{t+1}\\right|+C$ 时，注意 $-\\ln\\left|\\frac{t-1}{t+1}\\right| = \\ln\\left|\\frac{t+1}{t-1}\\right| = 2\\ln|t+1| - \\ln|t^2-1|$（原卷参考答案最后一行误把 $+2\\ln$ 印成了 $-2\\ln$，答题时也可直接保留 $-\\ln\\left|\\frac{t-1}{t+1}\\right|$ 形式回代，既省事又不容易写错符号）。"
+  },
+  {
+    "id": "am-2023b-11",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "有理函数裂项"
+    ],
+    "outlineRef": "三-2 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求不定积分 $\\displaystyle\\int\\dfrac{\\ln x}{(1-x)^2}\\,dx$。",
+    "steps": [
+      {
+        "title": "① 凑微分后应用分部积分",
+        "content": "将 $\\dfrac{1}{(1-x)^2}\\,dx$ 凑为 $d\\left(\\dfrac{1}{1-x}\\right)$ 后分部积分：\n\n$$\\int\\frac{\\ln x}{(1-x)^2}\\,dx = \\int\\ln x\\,d\\left(\\frac{1}{1-x}\\right) = \\frac{\\ln x}{1-x} - \\int\\frac{1}{1-x}\\,d(\\ln x) = \\frac{\\ln x}{1-x} + \\int\\frac{1}{x(x-1)}\\,dx$$"
+      },
+      {
+        "title": "② 有理函数裂项完成积分",
+        "content": "对剩余部分裂项求积分：\n\n$$\\frac{\\ln x}{1-x} + \\int\\left(\\frac{1}{x-1}-\\frac{1}{x}\\right)dx = \\frac{\\ln x}{1-x} + \\ln|x-1| - \\ln|x| + C$$"
+      }
+    ],
+    "answer": "$\\dfrac{\\ln x}{1-x} + \\ln|x-1| - \\ln|x| + C$",
+    "explanation": "见到 $\\ln x$ 乘以幂函数或分式，按“反对幂指三”原则把 $\\ln x$ 留作 $u$，将 $\\frac{1}{(1-x)^2}\\,dx$ 凑进 $dv$，即可消去对数。"
+  },
+  {
+    "id": "am-2023b-10",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "根式换元",
+      "第二类换元法"
+    ],
+    "outlineRef": "三-1 (6分)",
+    "difficulty": 1,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求 $\\displaystyle\\int\\dfrac{1}{1+\\sqrt{x-1}}\\,dx$。",
+    "steps": [
+      {
+        "title": "① 根式整体换元",
+        "content": "令 $t = 1+\\sqrt{x-1}$，则 $\\sqrt{x-1}=t-1$，即 $x = 1+(t-1)^2$，从而 $dx = 2(t-1)\\,dt$。"
+      },
+      {
+        "title": "② 化为有理分式积分并回代",
+        "content": "代入原积分并拆项：\n\n$$\\int\\frac{1}{1+\\sqrt{x-1}}\\,dx = 2\\int\\frac{t-1}{t}\\,dt = 2\\left(\\int dt - \\int\\frac{1}{t}\\,dt\\right) = 2t - 2\\ln|t| + C$$\n\n回代 $t=1+\\sqrt{x-1}$ 得：$2(1+\\sqrt{x-1}) - 2\\ln|1+\\sqrt{x-1}| + C$。"
+      }
+    ],
+    "answer": "$2(1+\\sqrt{x-1}) - 2\\ln|1+\\sqrt{x-1}| + C$",
+    "explanation": "直接设分母整体 $t = 1+\\sqrt{x-1}$ 比设 $t = \\sqrt{x-1}$ 更简练；别忘记不定积分结果必须加常数 $+C$ 并回代为 $x$。"
+  },
+  {
+    "id": "am-2023a-11",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "分部积分"
+    ],
+    "outlineRef": "三-2 (6分)",
+    "difficulty": 1,
+    "source": "2023级A1(A卷)真题",
+    "stem": "求不定积分 $\\displaystyle\\int \\sqrt{x}\\ln x\\,dx$。",
+    "steps": [
+      {
+        "title": "① 将幂函数凑入微分号（2分）",
+        "content": "遵循“反对幂指三”选 $u = \\ln x$，把 $\\sqrt{x} = x^{\\frac{1}{2}}$ 凑进微分号：\n\n$$\\int \\sqrt{x}\\ln x\\,dx = \\dfrac{2}{3}\\int \\ln x\\,d\\left(x^{\\frac{3}{2}}\\right)$$"
+      },
+      {
+        "title": "② 分部积分并化简结果（6分）",
+        "content": "应用分部积分公式：\n\n$$\\text{原式} = \\dfrac{2}{3}\\left[x^{\\frac{3}{2}}\\ln x - \\int x^{\\frac{3}{2}}\\cdot x^{-1}\\,dx\\right] = \\dfrac{2}{3}x^{\\frac{3}{2}}\\ln x - \\dfrac{2}{3}\\cdot\\dfrac{2}{3}x^{\\frac{3}{2}} + C = \\dfrac{2}{3}\\sqrt{x^3}\\left(\\ln x - \\dfrac{2}{3}\\right) + C$$"
+      }
+    ],
+    "answer": "$\\dfrac{2}{3}\\sqrt{x^3}\\left(\\ln x - \\dfrac{2}{3}\\right) + C$",
+    "explanation": "对数函数乘幂函数是分部积分最基础的送分题，牢记凑幂函数进 $d(\\cdot)$、保留 $\\ln x$ 求导；展开括号时勿漏乘外面的系数 $\\frac{2}{3}$。"
+  },
+  {
+    "id": "am-2023a-10",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "根式换元法",
+      "凑微分"
+    ],
+    "outlineRef": "三-1 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(A卷)真题",
+    "stem": "计算不定积分 $\\displaystyle\\int \\dfrac{x^3}{\\sqrt{1+x^2}}\\,dx$。",
+    "steps": [
+      {
+        "title": "① 根式代换消去根号（3分）",
+        "content": "令 $t = \\sqrt{1+x^2}$，则 $t^2 - 1 = x^2$，两边微分得 $2t\\,dt = 2x\\,dx \\implies x\\,dx = t\\,dt$。拆出一个 $x$ 凑成 $x\\,dx$：\n\n$$\\int \\dfrac{x^3}{\\sqrt{1+x^2}}\\,dx = \\int \\dfrac{x^2}{\\sqrt{1+x^2}}\\cdot x\\,dx = \\int \\dfrac{t^2-1}{t}\\cdot t\\,dt = \\int (t^2-1)\\,dt$$"
+      },
+      {
+        "title": "② 积分并回代原变量（6分）",
+        "content": "直接对多项式积分后将 $t = \\sqrt{1+x^2}$ 回代：\n\n$$\\text{原式} = \\dfrac{1}{3}t^3 - t + C = \\dfrac{1}{3}\\left(\\sqrt{1+x^2}\\right)^3 - \\sqrt{1+x^2} + C$$"
+      }
+    ],
+    "answer": "$\\dfrac{1}{3}\\left(\\sqrt{1+x^2}\\right)^3 - \\sqrt{1+x^2} + C$",
+    "explanation": "被积函数分子有奇次幂 $x^3$ 时，拆出 $x\\,dx = \\frac{1}{2}d(1+x^2)$ 配合根式代换 $t=\\sqrt{1+x^2}$ 最快、最不容易算错（官方还给出三角代换 $x=\\tan t$ 与分部积分两种解法，但根式代换只需两行且不用回代反三角函数）。"
+  },
+  {
+    "id": "am-2022b-12",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "分部积分法"
+    ],
+    "outlineRef": "三-2 (6分)",
+    "difficulty": 1,
+    "source": "2022级A1(B卷)真题",
+    "stem": "求不定积分 $\\int x\\ln x\\,dx$。",
+    "steps": [
+      {
+        "title": "① 凑微分确定 $u$ 与 $dv$",
+        "content": "将 $x$ 凑入微分，得 $\\int x\\ln x\\,dx=\\int\\ln x\\,d\\left(\\dfrac{x^2}{2}\\right)$。"
+      },
+      {
+        "title": "② 应用分部积分公式完成计算",
+        "content": "原式 $=\\dfrac{x^2}{2}\\ln x-\\int\\dfrac{x}{2}\\,dx=\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$。"
+      }
+    ],
+    "answer": "$\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$",
+    "explanation": "幂函数与对数函数乘积积分，按“反对幂指三”原则将幂函数凑入微分号内。"
+  },
+  {
+    "id": "am-2022b-11",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "无理代换"
+    ],
+    "outlineRef": "三-1 (6分)",
+    "difficulty": 1,
+    "source": "2022级A1(B卷)真题",
+    "stem": "计算不定积分 $\\int\\dfrac{1}{2+\\sqrt{x-1}}\\,dx$。",
+    "steps": [
+      {
+        "title": "① 根式代换消去根号",
+        "content": "令 $t=\\sqrt{x-1}$，则 $x=t^2+1$，$dx=2t\\,dt$。"
+      },
+      {
+        "title": "② 拆分假分式积分并回代",
+        "content": "$\\int\\dfrac{1}{2+\\sqrt{x-1}}\\,dx=\\int\\dfrac{2t}{2+t}\\,dt=2\\int\\left(1-\\dfrac{2}{2+t}\\right)dt=2t-4\\ln|2+t|+C=2\\sqrt{x-1}-4\\ln(2+\\sqrt{x-1})+C$。"
+      }
+    ],
+    "answer": "$2\\sqrt{x-1}-4\\ln(2+\\sqrt{x-1})+C$",
+    "explanation": "含单个简单根式 $\\sqrt{x-1}$ 的积分直接令 $t=\\sqrt{x-1}$ 或 $t=2+\\sqrt{x-1}$，将假分式拆项积分即可，最后勿忘 $+C$。"
+  },
+  {
+    "id": "am-2022a-12",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "分部积分法",
+      "幂乘对数"
+    ],
+    "outlineRef": "三-2 (6分)",
+    "difficulty": 1,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求不定积分 $\\displaystyle\\int x^2\\ln x\\,dx$。",
+    "steps": [
+      {
+        "title": "① 凑微分并应用分部积分",
+        "content": "将 $x^2\\,dx$ 凑为 $d\\left(\\dfrac{x^3}{3}\\right)$，保留 $\\ln x$ 求导：\n\n$$\\int x^2\\ln x\\,dx = \\int\\ln x\\,d\\left(\\frac{x^3}{3}\\right) = \\frac{x^3}{3}\\ln x - \\int\\frac{x^3}{3}\\cdot\\frac{1}{x}\\,dx$$"
+      },
+      {
+        "title": "② 完成剩余积分",
+        "content": "化简后积分得：\n\n$$\\frac{x^3}{3}\\ln x - \\int\\frac{x^2}{3}\\,dx = \\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$$"
+      }
+    ],
+    "answer": "$\\dfrac{x^3}{3}\\ln x - \\dfrac{x^3}{9} + C$",
+    "explanation": "重修必拿分基础题：幂函数乘 $\\ln x$ 用一次分部积分即可（把幂函数凑进 $dv$），别漏常数 $+C$。"
+  },
+  {
+    "id": "am-2022a-11",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "根式换元",
+      "有理函数裂项"
+    ],
+    "outlineRef": "三-1 (6分)",
+    "difficulty": 3,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求 $\\displaystyle\\int\\dfrac{1}{3-x}\\sqrt{\\dfrac{5-x}{x-1}}\\,dx$。",
+    "steps": [
+      {
+        "title": "① 根式整体换元",
+        "content": "令 $t = \\sqrt{\\dfrac{5-x}{x-1}}$，两边平方解出 $x$：\n\n$$t^2 = \\frac{5-x}{x-1} \\implies x = \\frac{t^2+5}{t^2+1},\\qquad dx = \\frac{-8t}{(t^2+1)^2}\\,dt$$\n\n且 $3-x = 3-\\dfrac{t^2+5}{t^2+1} = \\dfrac{2(t^2-1)}{t^2+1}$。"
+      },
+      {
+        "title": "② 化为有理函数并裂项积分",
+        "content": "代入原积分化简并裂项：\n\n$$\\int\\frac{1}{3-x}\\sqrt{\\frac{5-x}{x-1}}\\,dx = -4\\int\\frac{t^2}{t^4-1}\\,dt = -2\\int\\left(\\frac{1}{t^2+1}+\\frac{1}{t^2-1}\\right)dt = -2\\left(\\arctan t + \\frac{1}{2}\\ln\\left|\\frac{t-1}{t+1}\\right|\\right) + C$$"
+      },
+      {
+        "title": "③ 回代原变量 $x$",
+        "content": "将 $t = \\sqrt{\\dfrac{5-x}{x-1}}$ 回代，上下同乘 $\\sqrt{x-1}$ 整理得：\n\n$$-2\\arctan\\sqrt{\\frac{5-x}{x-1}} - \\ln\\left|\\frac{\\sqrt{5-x}-\\sqrt{x-1}}{\\sqrt{5-x}+\\sqrt{x-1}}\\right| + C$$"
+      }
+    ],
+    "answer": "$-2\\arctan\\sqrt{\\dfrac{5-x}{x-1}} - \\ln\\left|\\dfrac{\\sqrt{5-x}-\\sqrt{x-1}}{\\sqrt{5-x}+\\sqrt{x-1}}\\right| + C$",
+    "explanation": "遇到分式根号 $\\sqrt{\\frac{ax+b}{cx+d}}$ 必用整体代换 $t=\\sqrt{\\frac{ax+b}{cx+d}}$，化成 $t^4-1$ 型有理分式后拆成 $\\frac{1}{2}(\\frac{1}{t^2-1}+\\frac{1}{t^2+1})$，注意代换前不要漏负号。"
+  },
+  {
+    "id": "am-2021b-09",
+    "type": "calc",
+    "tags": [
+      "原函数求解",
+      "三角恒等变形",
+      "不定积分"
+    ],
+    "outlineRef": "二-3 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "设 $f'(\\sin^2 x)=\\cos 2x+\\tan^2 x$，求 $f(x)\\ (0<x<1)$。",
+    "steps": [
+      {
+        "title": "① 恒等变形反解 $f'(x)$",
+        "content": "将右端化为 $\\sin^2 x$ 的表达式：$f'(\\sin^2 x)=1-2\\sin^2 x+\\dfrac{\\sin^2 x}{1-\\sin^2 x}$，于是 $f'(x)=1-2x+\\dfrac{x}{1-x}=\\dfrac{1}{1-x}-2x\\ (0<x<1)$。"
+      },
+      {
+        "title": "② 积分求原函数 $f(x)$",
+        "content": "$f(x)=\\int\\left(-2x+\\dfrac{1}{1-x}\\right)dx=-x^2-\\ln|1-x|+C=-x^2-\\ln(1-x)+C$。"
+      }
+    ],
+    "answer": "$f(x)=-x^2-\\ln(1-x)+C$（或 $-x^2-\\ln|1-x|+C$）",
+    "explanation": "已知复合导数 $f'(g(x))$ 求 $f(x)$，先用恒等变形把右侧全化成 $g(x)$ 的函数从而得到 $f'(x)$，再积分并加常数 $C$。"
+  },
+  {
+    "id": "am-2021a-07",
+    "type": "calc",
+    "tags": [
+      "不定积分",
+      "三角降幂",
+      "分部积分法"
+    ],
+    "outlineRef": "二-2 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "求 $\\int x\\sin^2 x\\,dx$。",
+    "steps": [
+      {
+        "title": "① 利用半角公式降幂拆项",
+        "content": "由 $\\sin^2 x=\\dfrac{1-\\cos 2x}{2}$，得 $\\int x\\sin^2 x\\,dx=\\int x\\dfrac{1-\\cos 2x}{2}\\,dx=\\dfrac{1}{2}\\int x\\,dx-\\dfrac{1}{2}\\int x\\cos 2x\\,dx$。"
+      },
+      {
+        "title": "② 应用分部积分法计算余项",
+        "content": "原式 $=\\dfrac{1}{4}x^2-\\dfrac{1}{4}\\int x\\,d(\\sin 2x)=\\dfrac{1}{4}x^2-\\dfrac{1}{4}\\left[x\\sin 2x-\\int\\sin 2x\\,dx\\right]=\\dfrac{x^2}{4}-\\dfrac{1}{4}x\\sin 2x-\\dfrac{1}{8}\\cos 2x+C$。"
+      }
+    ],
+    "answer": "$\\dfrac{x^2}{4}-\\dfrac{1}{4}x\\sin 2x-\\dfrac{1}{8}\\cos 2x+C$",
+    "explanation": "遇到 $x\\sin^2 x$ 或 $x\\cos^2 x$ 积分，先用二倍角降幂拆出一次三角函数，再按“幂三”分部积分把 $x$ 降次消去。"
+  }
+]

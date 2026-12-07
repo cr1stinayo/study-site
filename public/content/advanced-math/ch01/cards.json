@@ -1,0 +1,12 @@
+[
+  { "id": "am-ch01-c01", "front": "$1^\\infty$ 型极限 $\\lim [u(x)]^{v(x)}$ 的万能秒杀公式？", "back": "当 $u\\to 1, v\\to \\infty$ 时：\n$$\\lim [u(x)]^{v(x)} = e^{\\lim [u(x)-1]\\cdot v(x)}$$", "tags": ["重要极限", "必背"] },
+  { "id": "am-ch01-c02", "front": "$x\\to 0^-$ 与 $x\\to 0^+$ 时，$e^{1/x}$ 和 $\\arctan\\frac{1}{x}$ 的极限分别是多少？", "back": "- $x\\to 0^-$：$e^{1/x}\\to 0$，$\\arctan\\frac{1}{x}\\to -\\dfrac{\\pi}{2}$；\n- $x\\to 0^+$：$e^{1/x}\\to +\\infty$，$\\arctan\\frac{1}{x}\\to +\\dfrac{\\pi}{2}$。", "tags": ["左右极限", "高频"] },
+  { "id": "am-ch01-c03", "front": "$x\\to 0$ 时常用的 8 个等价无穷小代换？", "back": "$\\sin x \\sim \\tan x \\sim \\arcsin x \\sim \\arctan x \\sim \\ln(1+x) \\sim e^x-1 \\sim x$；\n$1-\\cos x \\sim \\dfrac{1}{2}x^2$；$(1+x)^\\alpha-1 \\sim \\alpha x$；$a^x-1 \\sim x\\ln a$。", "tags": ["等价无穷小", "必背"] },
+  { "id": "am-ch01-c04", "front": "两个高阶等价无穷小：$x - \\sin x \\sim ?$ 和 $\\tan x - \\sin x \\sim ?$（$x\\to 0$）", "back": "$x - \\sin x \\sim \\dfrac{1}{6}x^3$；\n$\\tan x - \\sin x \\sim \\dfrac{1}{2}x^3$。", "tags": ["等价无穷小"] },
+  { "id": "am-ch01-c05", "front": "利用定积分定义求数列和极限的标准变换公式？", "back": "$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{i=1}^n f\\!\\left(\\frac{i}{n}\\right) = \\int_0^1 f(x)\\,\\mathrm{d}x$$", "tags": ["定积分定义", "高频"] },
+  { "id": "am-ch01-c06", "front": "有界函数与无穷小的乘积极限结论？", "back": "**无穷小与有界函数的乘积仍是无穷小**（极限为 $0$）。例如 $\\lim\\limits_{x\\to\\infty}\\dfrac{\\cos x}{x}=0$、$\\lim\\limits_{x\\to 0}x\\sin\\dfrac{1}{x}=0$。", "tags": ["极限性质"] },
+  { "id": "am-ch01-c07", "front": "使用洛必达法则求 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$ 极限前，必须检查的三个条件？", "back": "① 属于 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$ 型；② 分子分母在去心邻域可导且分母导数不为 $0$；③ 求导后比值的极限**存在（或为 $\\infty$）**。", "tags": ["洛必达法则"] },
+  { "id": "am-ch01-c08", "front": "第一类间断点与第二类间断点的判别标准？", "back": "- **第一类**：左右极限**都存在**（相等为**可去**，不等为**跳跃**）；\n- **第二类**：左右极限**至少有一个不存在**（如无穷、振荡间断点）。", "tags": ["间断点"] },
+  { "id": "am-ch01-c09", "front": "闭区间 $[a,b]$ 上连续函数的零点定理（证明根的存在性常用）？", "back": "若 $f(x)$ 在 $[a,b]$ 上连续，且 $f(a)\\cdot f(b) < 0$，则至少存在一点 $\\xi\\in(a,b)$ 使 $f(\\xi)=0$。", "tags": ["连续性"] },
+  { "id": "am-ch01-c10", "front": "求极限时，何时能用等价无穷小替换，何时绝对不能？", "back": "**乘除因子**可以直接替换；**加减两项**一般不能直接替换（需先提取公因式或用泰勒展开保留高阶项）。", "tags": ["避坑"] }
+]

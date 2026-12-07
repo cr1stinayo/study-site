@@ -1,0 +1,12 @@
+[
+  { "id": "am-ch04-c01", "front": "两个最常考的分式积分公式：$\\int \\dfrac{1}{x^2+a^2}\\mathrm{d}x$ 和 $\\int \\dfrac{1}{x^2-a^2}\\mathrm{d}x$？", "back": "$$\\int\\frac{1}{x^2+a^2}\\mathrm{d}x = \\frac{1}{a}\\arctan\\frac{x}{a}+C$$\n$$\\int\\frac{1}{x^2-a^2}\\mathrm{d}x = \\frac{1}{2a}\\ln\\left|\\frac{x-a}{x+a}\\right|+C$$", "tags": ["基本积分表", "必背"] },
+  { "id": "am-ch04-c02", "front": "两个根式积分公式：$\\int \\dfrac{1}{\\sqrt{a^2-x^2}}\\mathrm{d}x$ 和 $\\int \\dfrac{1}{\\sqrt{x^2\\pm a^2}}\\mathrm{d}x$？", "back": "$$\\int\\frac{\\mathrm{d}x}{\\sqrt{a^2-x^2}}=\\arcsin\\frac{x}{a}+C$$\n$$\\int\\frac{\\mathrm{d}x}{\\sqrt{x^2\\pm a^2}}=\\ln\\left|x+\\sqrt{x^2\\pm a^2}\\right|+C$$", "tags": ["基本积分表", "必背"] },
+  { "id": "am-ch04-c03", "front": "分部积分选择 $u$ 和 $\\mathrm{d}v$ 的口诀“反对幂三指”怎么用？", "back": "越靠**左**（反三角、对数）优先留作 $u$（求导降阶或消去）；越靠**右**（三角、指数）优先凑进 $\\mathrm{d}v$（积分不增阶）。", "tags": ["分部积分", "必背"] },
+  { "id": "am-ch04-c04", "front": "$\\int \\ln x\\,\\mathrm{d}x$ 和 $\\int \\arctan x\\,\\mathrm{d}x$ 的直接结果？", "back": "$$\\int\\ln x\\,\\mathrm{d}x = x\\ln x - x + C$$\n$$\\int\\arctan x\\,\\mathrm{d}x = x\\arctan x - \\frac{1}{2}\\ln(1+x^2) + C$$", "tags": ["分部积分", "高频"] },
+  { "id": "am-ch04-c05", "front": "$\\int \\sec x\\,\\mathrm{d}x$ 和 $\\int \\sec^2 x\\,\\mathrm{d}x$ 的原函数？", "back": "$\\int\\sec x\\,\\mathrm{d}x = \\ln|\\sec x + \\tan x| + C$；\n$\\int\\sec^2 x\\,\\mathrm{d}x = \\tan x + C$。", "tags": ["三角积分"] },
+  { "id": "am-ch04-c06", "front": "遇到带 $\\sqrt{a^2-x^2}$、$\\sqrt{x^2+a^2}$、$\\sqrt{x^2-a^2}$ 分别作什么三角代换？", "back": "$\\sqrt{a^2-x^2} \\to x=a\\sin t$；\n$\\sqrt{x^2+a^2} \\to x=a\\tan t$；\n$\\sqrt{x^2-a^2} \\to x=a\\sec t$。", "tags": ["换元法"] },
+  { "id": "am-ch04-c07", "front": "遇到被积函数拆成两项且含有 $e^{g(x)}$ 等复合因子（如 2024A 卷三-2）怎么算？", "back": "**拆项后只对其中的一项分部积分**！求出的剩余积分往往刚好与另一项正负相消，切忌两项同时硬积。", "tags": ["技巧", "高频"] },
+  { "id": "am-ch04-c08", "front": "计算不定积分最后交卷前必须检查哪两件事？", "back": "① 有没有写常数 **$+C$**；② 第二换元法求完后有没有把新变量 $t$ **回代成原变量 $x$**。", "tags": ["避坑"] },
+  { "id": "am-ch04-c09", "front": "$\\int \\sin^2 x\\,\\mathrm{d}x$ 和 $\\int \\cos^2 x\\,\\mathrm{d}x$ 用什么公式降幂？", "back": "二倍角降幂：$\\sin^2 x = \\dfrac{1-\\cos 2x}{2}$，\\;$\\cos^2 x = \\dfrac{1+\\cos 2x}{2}$。", "tags": ["三角积分"] },
+  { "id": "am-ch04-c10", "front": "假分式（分子次数 $\\ge$ 分母次数）求积分的第一步固定操作？", "back": "先做**多项式除法（或凑分子拆项）**化为“整式 + 真分式”，再对真分式因式分解并部分分式拆分。", "tags": ["有理函数"] }
+]

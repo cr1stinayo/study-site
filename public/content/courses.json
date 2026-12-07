@@ -12,5 +12,12 @@
     "color": "#B85D19",
     "icon": "🏗️",
     "examDate": "2027-01-10"
+  },
+  {
+    "id": "advanced-math",
+    "name": "高等数学（上）",
+    "color": "#0F766E",
+    "icon": "∫",
+    "examDate": "2027-01-07"
   }
 ]

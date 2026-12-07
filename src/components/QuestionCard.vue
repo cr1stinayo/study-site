@@ -416,6 +416,9 @@ function handleStar() {
 .q-stem {
   font-size: 16px;
   font-weight: 500;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .q-img-wrap {

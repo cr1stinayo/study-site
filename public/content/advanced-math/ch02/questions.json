@@ -1,0 +1,614 @@
+[
+  {
+    "id": "am-2024a-09",
+    "type": "calc",
+    "tags": [
+      "高阶导数",
+      "部分分式分解",
+      "有理函数"
+    ],
+    "outlineRef": "二-4 (5分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "设 $y = \\dfrac{x^2+x+1}{x^2-5x+6}$，求 $y^{(10)}$。",
+    "steps": [
+      {
+        "title": "① 化为真分式并作部分分式分解（1分）",
+        "content": "先多项式除法分离出整式部分，再将分母分解为 $(x-2)(x-3)$ 裂项：\n\n$$y = 1 + \\dfrac{6x-5}{(x-2)(x-3)} = 1 - \\dfrac{7}{x-2} + \\dfrac{13}{x-3} = 1 - 7(x-2)^{-1} + 13(x-3)^{-1}$$"
+      },
+      {
+        "title": "② 计算前两阶导数归纳规律（3分）",
+        "content": "常数 $1$ 求导为 $0$，逐次求幂函数导数：\n\n$$y' = -7\\times(-1)(x-2)^{-2} + 13\\times(-1)(x-3)^{-2}$$\n\n$$y'' = -7\\times(-1)(-2)(x-2)^{-3} + 13\\times(-1)(-2)(x-3)^{-3}$$"
+      },
+      {
+        "title": "③ 归纳写出十阶导数（5分）",
+        "content": "由一般规律 $\\left[(x-a)^{-1}\\right]^{(n)} = \\dfrac{(-1)^n n!}{(x-a)^{n+1}}$，当 $n=10$ 时 $(-1)^{10}=1$：\n\n$$y^{(10)} = -7\\times(-1)\\cdots(-10)(x-2)^{-11} + 13\\times(-1)\\cdots(-10)(x-3)^{-11} = 10!\\left[-\\dfrac{7}{(x-2)^{11}} + \\dfrac{13}{(x-3)^{11}}\\right]$$"
+      }
+    ],
+    "answer": "$10!\\left[-\\dfrac{7}{(x-2)^{11}} + \\dfrac{13}{(x-3)^{11}}\\right]$",
+    "explanation": "遇到有理分式求 $n$ 阶导数，标准套路是“假分式化真分式 $\\to$ 分母因式分解裂项 $\\to$ 套用 $\\left(\\frac{1}{x-a}\\right)^{(n)} = \\frac{(-1)^n n!}{(x-a)^{n+1}}$”。这里 $(-1)^{10}=+1$，$10!$ 保留阶乘形式即可。"
+  },
+  {
+    "id": "am-2024a-08",
+    "type": "calc",
+    "tags": [
+      "参数方程求导",
+      "二阶导数"
+    ],
+    "outlineRef": "二-3 (5分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "设函数 $y = y(x)$ 由参数方程 $\\begin{cases} x = t + e^t, \\\\ y = \\sin t \\end{cases}$ 确定，求 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}$。",
+    "steps": [
+      {
+        "title": "① 求参数方程的一阶导数（2分）",
+        "content": "利用参数方程一阶求导公式：\n\n$$\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt} = \\dfrac{\\cos t}{1 + e^t}$$"
+      },
+      {
+        "title": "② 求参数方程的二阶导数（4分）",
+        "content": "利用链式法则再对 $x$ 求导，切记乘以 $\\dfrac{dt}{dx} = \\dfrac{1}{x'(t)}$：\n\n$$\\dfrac{d^2y}{dx^2} = \\dfrac{d}{dt}\\left(\\dfrac{\\cos t}{1+e^t}\\right)\\cdot\\dfrac{dt}{dx} = \\dfrac{-\\sin t(1+e^t) - e^t\\cos t}{(1+e^t)^2}\\cdot\\dfrac{1}{1+e^t} = \\dfrac{-\\sin t(1+e^t) - e^t\\cos t}{(1+e^t)^3}$$"
+      },
+      {
+        "title": "③ 代入参数值求出结果（5分）",
+        "content": "将 $t=0$ 代入二阶导数表达式：\n\n$$\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0} = \\dfrac{0 - 1\\cdot 1}{(1+1)^3} = -\\dfrac{1}{8}$$"
+      }
+    ],
+    "answer": "$-\\dfrac{1}{8}$",
+    "explanation": "参数方程求二阶导数的头号易错点是漏乘 $\\dfrac{1}{x'(t)}$（即只算了 $\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)$，分母只有 $(1+e^t)^2$ 而非 $(1+e^t)^3$）。记住口诀：每次对 $x$ 求导都要除以 $x'(t)$。"
+  },
+  {
+    "id": "am-2024a-07",
+    "type": "calc",
+    "tags": [
+      "隐函数求导",
+      "二阶导数"
+    ],
+    "outlineRef": "二-2 (5分)",
+    "difficulty": 2,
+    "source": "2024级A1(A卷)真题",
+    "stem": "设 $y = y(x)$ 是由 $xy + e^y = e$ 确定的隐函数，求 $y''(0)$。",
+    "steps": [
+      {
+        "title": "① 方程两边求导并求一阶导数值（3分）",
+        "content": "将 $xy + e^y = e$ ① 两边关于 $x$ 求导得：\n\n$$y + xy' + e^y y' = 0 \\quad \\text{②}$$\n\n当 $x=0$ 时，代入①得 $e^y = e \\Rightarrow y = 1$；再将 $x=0,\\, y=1$ 代入②得 $1 + e\\cdot y'(0) = 0$，解得 $y'(0) = -e^{-1}$。"
+      },
+      {
+        "title": "② 再次对一阶导方程求导（4分）",
+        "content": "将②式两边继续关于 $x$ 求导（注意 $e^y y'$ 用乘积法则）：\n\n$$y' + (y' + xy'') + (e^y y'\\cdot y' + e^y y'') = 0 \\quad \\text{③}$$"
+      },
+      {
+        "title": "③ 代入数值解出二阶导数（5分）",
+        "content": "将 $x=0,\\, y=1,\\, y'(0) = -e^{-1}$ 代入③式：\n\n$$2(-e^{-1}) + 0 + e(-e^{-1})^2 + e\\,y''(0) = 0 \\implies -e^{-1} + e\\,y''(0) = 0 \\implies y''(0) = e^{-2}$$"
+      }
+    ],
+    "answer": "$e^{-2}$",
+    "explanation": "求隐函数某一点处的二阶导数 $y''(0)$，先在②式直接代入 $x=0$ 算出 $y(0)$ 和 $y'(0)$，再在③式直接代值解 $y''(0)$，比先把 $y'$ 解出来再求分式导数简单得多且不易算错；对 $e^y y'$ 求导时切勿漏掉 $(e^y)' = e^y y'$ 中的 $y'$。"
+  },
+  {
+    "id": "am-2024a-06",
+    "type": "calc",
+    "tags": [
+      "复合函数求导",
+      "对数化简",
+      "微分计算"
+    ],
+    "outlineRef": "二-1 (5分)",
+    "difficulty": 1,
+    "source": "2024级A1(A卷)真题",
+    "stem": "设 $y = \\arctan e^x - \\ln\\sqrt{\\dfrac{e^{2x}}{e^{2x}+1}}$，求 $\\left.dy\\right|_{x=1}$。",
+    "steps": [
+      {
+        "title": "① 利用对数性质先化简原函数（1分）",
+        "content": "先拆开根号与分式对数，降低求导难度：\n\n$$y = \\arctan e^x - \\dfrac{1}{2}\\ln\\dfrac{e^{2x}}{e^{2x}+1} = \\arctan e^x - \\dfrac{1}{2}\\ln e^{2x} + \\dfrac{1}{2}\\ln(e^{2x}+1) = \\arctan e^x - x + \\dfrac{1}{2}\\ln(e^{2x}+1)$$"
+      },
+      {
+        "title": "② 求导数并合并通分（3分）",
+        "content": "按复合函数求导法则逐项求导：\n\n$$y' = \\dfrac{1}{1+(e^x)^2}(e^x)' - 1 + \\dfrac{1}{2}\\cdot\\dfrac{1}{e^{2x}+1}(e^{2x}+1)' = \\dfrac{e^x}{1+e^{2x}} - 1 + \\dfrac{1}{2}\\cdot\\dfrac{2e^{2x}}{e^{2x}+1} = \\dfrac{e^x - 1}{e^{2x}+1}$$"
+      },
+      {
+        "title": "③ 写出微分并代入求值（5分）",
+        "content": "由 $dy = y'\\,dx = \\dfrac{e^x-1}{e^{2x}+1}\\,dx$，令 $x=1$ 得：\n\n$$\\left.dy\\right|_{x=1} = \\dfrac{e-1}{e^2+1}\\,dx$$"
+      }
+    ],
+    "answer": "$\\dfrac{e-1}{e^2+1}\\,dx$",
+    "explanation": "求微分 $\\left.dy\\right|_{x=1}$ 的结果必须带上 $dx$，只写导数值 $\\frac{e-1}{e^2+1}$ 会被扣分！求导前先化简 $\\ln\\sqrt{\\frac{e^{2x}}{e^{2x}+1}}$ 可大幅减少计算错误。"
+  },
+  {
+    "id": "am-2023b-09",
+    "type": "calc",
+    "tags": [
+      "高阶导数",
+      "对数拆项",
+      "归纳法"
+    ],
+    "outlineRef": "二-4 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "设 $y = \\ln\\dfrac{2-x}{3+x}$，求 $y^{(n)}$。",
+    "steps": [
+      {
+        "title": "① 利用对数性质拆项",
+        "content": "将分式对数拆为两项之差：\n\n$$y = \\ln(2-x) - \\ln(3+x)$$"
+      },
+      {
+        "title": "② 逐阶求导寻找规律",
+        "content": "依次求前三阶导数：\n\n$$y' = -\\frac{1}{2-x} - \\frac{1}{3+x} = (x-2)^{-1} - (x+3)^{-1}$$\n\n$$y'' = (-1)(x-2)^{-2} - (-1)(x+3)^{-2}$$\n\n$$y''' = (-1)(-2)(x-2)^{-3} - (-1)(-2)(x+3)^{-3}$$"
+      },
+      {
+        "title": "③ 归纳写出 $n$ 阶导数公式",
+        "content": "归纳可得：\n\n$$y^{(n)} = (-1)(-2)\\cdots(-(n-1))(x-2)^{-n} - (-1)(-2)\\cdots(-(n-1))(x+3)^{-n} = (-1)^{n-1}(n-1)!\\left[\\frac{1}{(x-2)^n}-\\frac{1}{(x+3)^n}\\right]$$"
+      }
+    ],
+    "answer": "$(-1)^{n-1}(n-1)!\\left[\\dfrac{1}{(x-2)^n}-\\dfrac{1}{(x+3)^n}\\right]$",
+    "explanation": "注意 $-\\frac{1}{2-x} = \\frac{1}{x-2} = (x-2)^{-1}$，先统一把负号吸收进分母里，再用公式 $[\\ln(x+a)]^{(n)} = \\frac{(-1)^{n-1}(n-1)!}{(x+a)^n}$ 就能不出错。"
+  },
+  {
+    "id": "am-2023b-08",
+    "type": "calc",
+    "tags": [
+      "参数方程求导",
+      "二阶导数",
+      "链式法则"
+    ],
+    "outlineRef": "二-3 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=t+e^t,\\\\ y=\\sin t\\end{cases}$ 确定，求 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}$。",
+    "steps": [
+      {
+        "title": "① 求一阶导数",
+        "content": "由参数方程求导公式得：\n\n$$\\frac{dy}{dx} = \\frac{\\dfrac{dy}{dt}}{\\dfrac{dx}{dt}} = \\frac{\\cos t}{1+e^t}$$"
+      },
+      {
+        "title": "② 求二阶导数",
+        "content": "对 $\\dfrac{dy}{dx}$ 再关于 $t$ 求导后除以 $\\dfrac{dx}{dt}$：\n\n$$\\frac{d^2y}{dx^2} = \\frac{d}{dt}\\left(\\frac{\\cos t}{1+e^t}\\right)\\cdot\\frac{dt}{dx} = \\frac{-\\sin t(1+e^t)-e^t\\cos t}{(1+e^t)^2}\\cdot\\frac{1}{1+e^t} = -\\frac{e^t(\\sin t+\\cos t)+\\sin t}{(1+e^t)^3}$$"
+      },
+      {
+        "title": "③ 代入 $t=0$ 求值",
+        "content": "令 $t=0$ 代入上式，得：\n\n$$\\left.\\frac{d^2y}{dx^2}\\right|_{t=0} = -\\frac{e^0(0+1)+0}{(1+1)^3} = -\\frac{1}{8}$$"
+      }
+    ],
+    "answer": "$-\\dfrac{1}{8}$",
+    "explanation": "参数方程二阶导数最易丢掉末尾乘以 $\\frac{1}{x'(t)}$（即分母变三次方），考前务必默写一遍 $\\frac{d^2y}{dx^2} = \\frac{y''(t)x'(t)-x''(t)y'(t)}{[x'(t)]^3}$。"
+  },
+  {
+    "id": "am-2023b-07",
+    "type": "calc",
+    "tags": [
+      "隐函数求导",
+      "变限积分求导",
+      "代值技巧"
+    ],
+    "outlineRef": "二-2 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "设 $y=y(x)$ 由方程 $\\displaystyle\\int_0^y e^{t^2}\\,dt + \\int_{x^4}^1 \\cos\\sqrt{t}\\,dt = 0$ 所确定，求 $y'(1)$。",
+    "steps": [
+      {
+        "title": "① 方程两边关于 $x$ 求导",
+        "content": "记原方程为 ①。在 $x=1$ 附近 $x>0$，故 $\\sqrt{x^4}=x^2$。方程 ① 两边同时关于 $x$ 求导（注意第二个积分下限为 $x^4$ 需带负号与链式求导）：\n\n$$e^{y^2}y' - 4x^3\\cos x^2 = 0\\qquad \\text{②}$$"
+      },
+      {
+        "title": "② 求 $x=1$ 对应的 $y(1)$",
+        "content": "当 $x=1$ 时，代入 ① 式得 $\\displaystyle\\int_0^{y(1)} e^{t^2}\\,dt + \\int_1^1 \\cos\\sqrt{t}\\,dt = 0$。由于被积函数 $e^{t^2}>0$，积分值为 $0$ 当且仅当上下限相等，故 $y(1)=0$。"
+      },
+      {
+        "title": "③ 代入求得 $y'(1)$",
+        "content": "将 $x=1,\\; y(1)=0$ 代入 ② 式，得 $e^0 y'(1) - 4\\cos 1 = 0$，解得 $y'(1) = 4\\cos 1$。"
+      }
+    ],
+    "answer": "$4\\cos 1$",
+    "explanation": "变下限积分求导记得加负号；求某点导数必须先回原方程算出该点的 $y$ 值。（注：原卷印刷参考答案在最后一步移项时误印为 $-4\\cos 1$，由 $e^{y^2}y'-4x^3\\cos x^2=0$ 移项应为正号 $4\\cos 1$。）"
+  },
+  {
+    "id": "am-2023b-06",
+    "type": "calc",
+    "tags": [
+      "复合函数求导",
+      "对数化简",
+      "微分计算"
+    ],
+    "outlineRef": "二-1 (6分)",
+    "difficulty": 1,
+    "source": "2023级A1(B卷)真题",
+    "stem": "设 $y = \\arctan e^x + \\ln\\sqrt{\\dfrac{e^{2x}}{1+e^{2x}}}$，求 $\\left.dy\\right|_{x=0}$。",
+    "steps": [
+      {
+        "title": "① 先利用对数性质化简",
+        "content": "将根号与分式对数拆开化简，降低求导出错率：\n\n$$y = \\arctan e^x + \\frac{1}{2}\\Big[2x - \\ln(1+e^{2x})\\Big]$$"
+      },
+      {
+        "title": "② 求导并化简导函数",
+        "content": "对 $x$ 求导：\n\n$$y' = \\frac{1}{1+(e^x)^2}(e^x)' + \\frac{1}{2}\\left[2 - \\frac{1}{1+e^{2x}}(1+e^{2x})'\\right] = \\frac{e^x}{1+e^{2x}} + \\frac{1}{2}\\left(2 - \\frac{2e^{2x}}{1+e^{2x}}\\right) = \\frac{e^x+1}{1+e^{2x}}$$"
+      },
+      {
+        "title": "③ 代入 $x=0$ 求微分",
+        "content": "得 $y'(0) = \\dfrac{1+1}{1+1} = 1$，从而：\n\n$$\\left.dy\\right|_{x=0} = y'(0)\\,dx = dx$$"
+      }
+    ],
+    "answer": "$dx$",
+    "explanation": "求 $\\left.dy\\right|_{x=x_0}$ 千万别漏写末端的 $dx$！对数带根号和分式时，先拆成加减再求导能省一半计算量。"
+  },
+  {
+    "id": "am-2023a-08",
+    "type": "calc",
+    "tags": [
+      "隐函数求导",
+      "导数定义",
+      "数列极限"
+    ],
+    "outlineRef": "二-3 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(A卷)真题",
+    "stem": "设函数 $y = f(x)$ 由方程 $y - x = e^{x(1-y)}$ 确定，试求 $\\lim_{n \\to \\infty} n\\left[f\\left(\\dfrac{1}{n}\\right) - 1\\right]$。",
+    "steps": [
+      {
+        "title": "① 求 f(0) 与隐函数导数 f'(0)（3分）",
+        "content": "在方程 $y - x = e^{x(1-y)}$ ① 中令 $x=0$，解得 $y = e^0 = 1$，即 $f(0) = 1$。\n\n①式两边关于 $x$ 求导：\n\n$$y' - 1 = e^{x(1-y)}\\left[(1-y) - xy'\\right]$$\n\n将 $x=0,\\, y=1$ 代入上式，得 $y'(0) - 1 = 1\\cdot(0 - 0) = 0$，故 $f'(0) = 1$。"
+      },
+      {
+        "title": "② 将极限转化为导数定义（6分）",
+        "content": "把 $n$ 改写为分母上的 $\\dfrac{1}{n}$，由 $f(0)=1$ 及导数定义得：\n\n$$\\lim_{n \\to \\infty} n\\left[f\\left(\\dfrac{1}{n}\\right) - 1\\right] = \\lim_{n \\to \\infty} \\dfrac{f\\left(0 + \\frac{1}{n}\\right) - f(0)}{\\frac{1}{n}} = f'(0) = 1$$"
+      }
+    ],
+    "answer": "$1$",
+    "explanation": "看到 $n\\left[f\\left(\\frac{1}{n}\\right) - f(0)\\right]$ 就要立刻联想到把 $n$ 放到分母变成 $\\frac{1}{n}$，从而转化为 $f'(0)$ 的导数定义；接着用隐函数求导算出 $f'(0)$ 即可，切忌试图反解显式 $f(x)$。"
+  },
+  {
+    "id": "am-2023a-07",
+    "type": "calc",
+    "tags": [
+      "参数方程求导",
+      "隐函数求导"
+    ],
+    "outlineRef": "二-2 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(A卷)真题",
+    "stem": "函数 $y = y(x)$ 由方程组 $\\begin{cases} x = e^t + 2t + 3, \\\\ e^y \\sin t - y + 1 = 0 \\end{cases}$ 所确定，求 $\\left.\\dfrac{dy}{dx}\\right|_{t=0}$。",
+    "steps": [
+      {
+        "title": "① 方程组两边同时对参数 t 求导（2分）",
+        "content": "把 $x, y$ 均看作 $t$ 的函数，方程组两边关于 $t$ 求导：\n\n$$\\begin{cases} x'(t) = e^t + 2, \\\\ e^y y'(t)\\sin t + e^y\\cos t - y'(t) = 0 \\end{cases} \\quad \\text{②}$$"
+      },
+      {
+        "title": "② 求 t=0 时对应的 y 及导数值（3分）",
+        "content": "当 $t=0$ 时，由原方程组得 $x=4$ 且 $e^y\\cdot 0 - y + 1 = 0 \\implies y = 1$。将 $t=0,\\, y=1$ 代入②式得：\n\n$$\\begin{cases} x'(0) = 1 + 2 = 3, \\\\ 0 + e^1\\cdot 1 - y'(0) = 0 \\implies y'(0) = e \\end{cases}$$"
+      },
+      {
+        "title": "③ 由参数求导公式算出结果（6分）",
+        "content": "利用 $\\dfrac{dy}{dx} = \\dfrac{y'(t)}{x'(t)}$：\n\n$$\\left.\\dfrac{dy}{dx}\\right|_{t=0} = \\left.\\dfrac{y'(t)}{x'(t)}\\right|_{t=0} = \\dfrac{y'(0)}{x'(0)} = \\dfrac{e}{3}$$"
+      }
+    ],
+    "answer": "$\\dfrac{e}{3}$",
+    "explanation": "第二个方程是含参数 $t$ 的隐函数关系，无需反解出 $y(t)$，直接方程两边对 $t$ 求导并代入 $t=0,\\, y=1$ 即可瞬间解出 $y'(0)$。注意对 $e^y\\sin t$ 求导要用乘法法则。"
+  },
+  {
+    "id": "am-2023a-06",
+    "type": "calc",
+    "tags": [
+      "抽象函数求导",
+      "复合函数求导",
+      "微分计算"
+    ],
+    "outlineRef": "二-1 (6分)",
+    "difficulty": 1,
+    "source": "2023级A1(A卷)真题",
+    "stem": "设 $y = f(e^{3x})$，$f'(x) = \\ln x$，求 $\\left.dy\\right|_{x=1}$。",
+    "steps": [
+      {
+        "title": "① 应用链式法则求一阶导数（3分）",
+        "content": "对复合函数 $y = f(e^{3x})$ 关于 $x$ 求导：\n\n$$y' = f'(e^{3x})(e^{3x})' = f'(e^{3x})\\cdot 3e^{3x}$$"
+      },
+      {
+        "title": "② 代入 f'(u) 表达式化简（5分）",
+        "content": "已知 $f'(u) = \\ln u$，将 $u = e^{3x}$ 代入得：\n\n$$y' = \\ln(e^{3x})\\cdot 3e^{3x} = 3x\\cdot 3e^{3x} = 9x e^{3x}$$"
+      },
+      {
+        "title": "③ 写出微分并代入 x=1（6分）",
+        "content": "由 $dy = y'\\,dx$，令 $x=1$ 得：\n\n$$\\left.dy\\right|_{x=1} = y'(1)\\,dx = 9e^3\\,dx$$"
+      }
+    ],
+    "answer": "$9e^3\\,dx$",
+    "explanation": "不要把 $f'(e^{3x})$ 误算成先代 $e^{3x}$ 再求导，也不要忘记微分结果必须保留 $dx$。本题 6 分非常白给，考前务必拿下。"
+  },
+  {
+    "id": "am-2022b-10",
+    "type": "calc",
+    "tags": [
+      "高阶导数",
+      "三角恒等变形"
+    ],
+    "outlineRef": "二-4 (6分)",
+    "difficulty": 1,
+    "source": "2022级A1(B卷)真题",
+    "stem": "设 $y=\\sin^4 x-\\cos^4 x$，求 $y^{(n)}$。",
+    "steps": [
+      {
+        "title": "① 因式分解并降幂化简",
+        "content": "因 $y=(\\sin^2 x+\\cos^2 x)(\\sin^2 x-\\cos^2 x)=-\\cos 2x$。"
+      },
+      {
+        "title": "② 套用余弦函数 $n$ 阶导数公式",
+        "content": "由 $(\\cos ax)^{(n)}=a^n\\cos\\left(ax+\\dfrac{n\\pi}{2}\\right)$，故 $y^{(n)}=-2^n\\cos\\left(2x+\\dfrac{n\\pi}{2}\\right)$。"
+      }
+    ],
+    "answer": "$-2^n\\cos\\left(2x+\\dfrac{n\\pi}{2}\\right)$",
+    "explanation": "高次三角函数求 $n$ 阶导数，先利用平方差和二倍角公式化为一次正余弦形式再套公式。"
+  },
+  {
+    "id": "am-2022b-09",
+    "type": "calc",
+    "tags": [
+      "参数方程求导",
+      "二阶导数"
+    ],
+    "outlineRef": "二-3 (6分)",
+    "difficulty": 2,
+    "source": "2022级A1(B卷)真题",
+    "stem": "设 $\\begin{cases}x=2t-t^2,\\\\ y=3t-t^3,\\end{cases}$ 求 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}$。",
+    "steps": [
+      {
+        "title": "① 求一阶导数 $\\dfrac{dy}{dx}$",
+        "content": "因 $\\dfrac{dy}{dt}=3-3t^2$，$\\dfrac{dx}{dt}=2-2t$，故 $\\dfrac{dy}{dx}=\\dfrac{dy/dt}{dx/dt}=\\dfrac{3-3t^2}{2-2t}=\\dfrac{3}{2}(1+t)$。"
+      },
+      {
+        "title": "② 求二阶导数并在 $t=0$ 处求值",
+        "content": "$\\dfrac{d^2y}{dx^2}=\\dfrac{d}{dt}\\left[\\dfrac{3}{2}(1+t)\\right]\\cdot\\dfrac{1}{dx/dt}=\\dfrac{3}{2}\\cdot\\dfrac{1}{2-2t}=\\dfrac{3}{4(1-t)}$，所以 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}=\\dfrac{3}{4}$。"
+      }
+    ],
+    "answer": "$\\dfrac{3}{4}$",
+    "explanation": "参数方程二阶导数公式为 $\\dfrac{d^2y}{dx^2}=\\dfrac{d(dy/dx)/dt}{dx/dt}$，切记不要漏除以 $\\dfrac{dx}{dt}$。"
+  },
+  {
+    "id": "am-2022b-08",
+    "type": "calc",
+    "tags": [
+      "隐函数求导",
+      "特定点导数"
+    ],
+    "outlineRef": "二-2 (6分)",
+    "difficulty": 2,
+    "source": "2022级A1(B卷)真题",
+    "stem": "设函数 $y=y(x)$ 由方程 $e^{xy}+\\ln\\dfrac{y}{x+1}=0$ 确定，求 $y'(0)$。",
+    "steps": [
+      {
+        "title": "① 方程两边对 $x$ 求导",
+        "content": "将 $\\ln\\dfrac{y}{x+1}$ 视为 $\\ln y-\\ln(x+1)$，两边关于 $x$ 求导得 $e^{xy}(y+xy')+\\dfrac{1}{y}y'-\\dfrac{1}{x+1}=0$，即 $\\left(xe^{xy}+\\dfrac{1}{y}\\right)y'=\\dfrac{1}{x+1}-ye^{xy}$。"
+      },
+      {
+        "title": "② 求 $x=0$ 处的函数值并代入求导",
+        "content": "当 $x=0$ 时，代入原方程得 $1+\\ln y=0$，解得 $y=\\dfrac{1}{e}$。将 $x=0,\\ y=\\dfrac{1}{e}$ 代入导数方程，得 $e\\cdot y'(0)=1-\\dfrac{1}{e}$，解得 $y'(0)=\\dfrac{e-1}{e^2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{e-1}{e^2}$",
+    "explanation": "隐函数求导遇到分式对数时先拆成 $\\ln y-\\ln(x+1)$ 再求导，可有效减少商的求导计算量。"
+  },
+  {
+    "id": "am-2022b-07",
+    "type": "calc",
+    "tags": [
+      "复合函数求导",
+      "微分计算"
+    ],
+    "outlineRef": "二-1 (6分)",
+    "difficulty": 2,
+    "source": "2022级A1(B卷)真题",
+    "stem": "设 $y=\\sqrt{4x-x^2}-4\\arccos\\dfrac{\\sqrt{x}}{2}$，求 $dy$。",
+    "steps": [
+      {
+        "title": "① 按复合函数求导法则求 $y'$",
+        "content": "$y'=\\dfrac{1}{2}(4x-x^2)^{-\\frac{1}{2}}(4x-x^2)'-4\\left[-\\dfrac{1}{\\sqrt{1-\\left(\\dfrac{\\sqrt{x}}{2}\\right)^2}}\\left(\\dfrac{\\sqrt{x}}{2}\\right)'\\right]$。"
+      },
+      {
+        "title": "② 化简导数并写出微分 $dy$",
+        "content": "$y'=\\dfrac{1}{2}(4x-x^2)^{-\\frac{1}{2}}(4-2x)+4\\cdot\\dfrac{2}{\\sqrt{4-x}}\\left(\\dfrac{1}{4\\sqrt{x}}\\right)=\\dfrac{2-x}{\\sqrt{4x-x^2}}+\\dfrac{2}{\\sqrt{4x-x^2}}=\\dfrac{4-x}{\\sqrt{4x-x^2}}$，所以 $dy=\\dfrac{4-x}{\\sqrt{4x-x^2}}\\,dx$。"
+      }
+    ],
+    "answer": "$dy=\\dfrac{4-x}{\\sqrt{4x-x^2}}\\,dx$",
+    "explanation": "注意 $(\\arccos u)'=-\\dfrac{u'}{\\sqrt{1-u^2}}$ 的负号与前面的 $-4$ 相乘为正，求微分最后不要忘记乘 $dx$。"
+  },
+  {
+    "id": "am-2022a-10",
+    "type": "calc",
+    "tags": [
+      "高阶导数",
+      "有理分式裂项",
+      "归纳法"
+    ],
+    "outlineRef": "二-4 (6分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "设 $y = \\dfrac{1}{x^2-2x-8}$，求 $y^{(10)}$。",
+    "steps": [
+      {
+        "title": "① 分解因式并裂项",
+        "content": "将分母因式分解为 $(x+2)(x-4)$ 并裂项：\n\n$$y = \\frac{1}{(x+2)(x-4)} = \\frac{1}{6}\\cdot\\frac{1}{x-4} - \\frac{1}{6}\\cdot\\frac{1}{x+2} = \\frac{1}{6}(x-4)^{-1} - \\frac{1}{6}(x+2)^{-1}$$"
+      },
+      {
+        "title": "② 逐阶求导并归纳 $10$ 阶导数",
+        "content": "求前两阶导数观察规律：\n\n$$y' = \\frac{1}{6}(-1)(x-4)^{-2} - \\frac{1}{6}(-1)(x+2)^{-2}$$\n\n$$y'' = \\frac{1}{6}(-1)(-2)(x-4)^{-3} - \\frac{1}{6}(-1)(-2)(x+2)^{-3}$$\n\n归纳可得 $10$ 阶导数为：\n\n$$y^{(10)} = \\frac{1}{6}(-1)(-2)\\cdots(-10)(x-4)^{-11} - \\frac{1}{6}(-1)(-2)\\cdots(-10)(x+2)^{-11} = \\frac{10!}{6}\\left[\\frac{1}{(x-4)^{11}}-\\frac{1}{(x+2)^{11}}\\right]$$"
+      }
+    ],
+    "answer": "$\\dfrac{10!}{6}\\left[\\dfrac{1}{(x-4)^{11}}-\\dfrac{1}{(x+2)^{11}}\\right]$",
+    "explanation": "二次分母求高阶导数，标准动作是先十字相乘裂成两个一次分式之差，再利用 $\\left(\\frac{1}{x+a}\\right)^{(n)} = \\frac{(-1)^n n!}{(x+a)^{n+1}}$（注意 $n=10$ 时 $(-1)^{10}=1$）。"
+  },
+  {
+    "id": "am-2022a-09",
+    "type": "calc",
+    "tags": [
+      "参数方程",
+      "隐函数求导",
+      "切线方程"
+    ],
+    "outlineRef": "二-3 (6分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求由参数方程 $\\begin{cases}x=2t-1,\\\\ te^y+y+1=0\\end{cases}$ 确定的曲线 $C: y=y(x)$ 在 $t=0$ 处的切线方程。",
+    "steps": [
+      {
+        "title": "① 求 $\\frac{dx}{dt}$ 与 $\\frac{dy}{dt}$",
+        "content": "由第一个方程得 $\\dfrac{dx}{dt}=2$；对第二个方程两边同时关于 $t$ 求导得：\n\n$$e^y + te^y\\frac{dy}{dt} + \\frac{dy}{dt} = 0 \\implies \\frac{dy}{dt} = -\\frac{e^y}{1+te^y}$$"
+      },
+      {
+        "title": "② 求切点坐标与切线斜率",
+        "content": "从而 $\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt} = -\\dfrac{e^y}{2(1+te^y)}$。当 $t=0$ 时，由原方程组得 $x=-1,\\; y=-1$，故切线斜率为：\n\n$$k_{\\text{切}} = \\left.\\frac{dy}{dx}\\right|_{t=0} = \\left.-\\frac{e^y}{2(1+te^y)}\\right|_{t=0,\\,y=-1} = -\\frac{1}{2e}$$"
+      },
+      {
+        "title": "③ 写出点斜式切线方程",
+        "content": "所求切线方程为：\n\n$$y+1 = -\\frac{1}{2e}(x+1)$$"
+      }
+    ],
+    "answer": "$y+1 = -\\dfrac{1}{2e}(x+1)$",
+    "explanation": "参数方程套隐函数的综合求导题：第二个方程虽然没直接给出 $y(t)$，但照样关于 $t$ 隐函数求导即可算出 $\\frac{dy}{dt}$。"
+  },
+  {
+    "id": "am-2022a-08",
+    "type": "calc",
+    "tags": [
+      "隐函数求导",
+      "二阶导数",
+      "代值技巧"
+    ],
+    "outlineRef": "二-2 (6分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "设 $y=y(x)$ 由方程 $e^y+xy=e$ 所确定，求 $y'(0)$ 和 $y''(0)$。",
+    "steps": [
+      {
+        "title": "① 求一阶导数与 $y'(0)$",
+        "content": "记原方程为 ①，两边关于 $x$ 求导得：\n\n$$e^y y' + y + xy' = 0\\qquad \\text{②}$$\n\n当 $x=0$ 时，由 ① 式得 $e^{y(0)}=e \\implies y(0)=1$。将 $x=0,\\; y=1$ 代入 ② 式得 $e y'(0)+1=0$，解得 $y'(0)=-\\dfrac{1}{e}$。"
+      },
+      {
+        "title": "② 再求导得 $y''(0)$",
+        "content": "方程 ② 两边再关于 $x$ 求导得：\n\n$$e^y(y')^2 + e^y y'' + y' + y' + xy'' = 0\\qquad \\text{③}$$\n\n将 $x=0,\\; y=1,\\; y'(0)=-\\dfrac{1}{e}$ 代入 ③ 式得 $e\\cdot\\dfrac{1}{e^2} + e y''(0) - \\dfrac{2}{e} = 0$，解得 $y''(0) = \\dfrac{1}{e^2}$。"
+      }
+    ],
+    "answer": "$y'(0)=-\\dfrac{1}{e},\\; y''(0)=\\dfrac{1}{e^2}$",
+    "explanation": "求某点处隐函数一二阶导数时，直接对原方程连续两次求导再代数值，比先解出 $y'$ 的显式表达式再求导快得多。"
+  },
+  {
+    "id": "am-2022a-07",
+    "type": "calc",
+    "tags": [
+      "复合函数求导",
+      "反三角函数",
+      "微分计算"
+    ],
+    "outlineRef": "二-1 (6分)",
+    "difficulty": 1,
+    "source": "2022级A1(A卷)真题",
+    "stem": "设 $y = \\sqrt{4x-x^2}+4\\arcsin\\dfrac{\\sqrt{x}}{2}$，求 $\\left.dy\\right|_{x=1}$。",
+    "steps": [
+      {
+        "title": "① 求一阶导数并化简",
+        "content": "利用复合函数求导法则：\n\n$$y' = \\frac{1}{2}(4x-x^2)^{-\\frac{1}{2}}(4x-x^2)' + 4\\cdot\\frac{1}{\\sqrt{1-\\left(\\frac{\\sqrt{x}}{2}\\right)^2}}\\left(\\frac{\\sqrt{x}}{2}\\right)'$$\n\n$$= \\frac{1}{2}(4x-x^2)^{-\\frac{1}{2}}(4-2x) + 4\\cdot\\frac{2}{\\sqrt{4-x}}\\cdot\\frac{1}{4\\sqrt{x}} = \\frac{2-x}{\\sqrt{4x-x^2}} + \\frac{2}{\\sqrt{4x-x^2}} = \\frac{4-x}{\\sqrt{4x-x^2}}$$"
+      },
+      {
+        "title": "② 代入 $x=1$ 求微分",
+        "content": "当 $x=1$ 时，$y'(1)=\\dfrac{3}{\\sqrt{3}}=\\sqrt{3}$，故：\n\n$$\\left.dy\\right|_{x=1} = y'(1)\\,dx = \\sqrt{3}\\,dx$$"
+      }
+    ],
+    "answer": "$\\sqrt{3}\\,dx$",
+    "explanation": "计算 $\\arcsin\\frac{\\sqrt{x}}{2}$ 的导数时两层链式求导别漏 $(\\sqrt{x})'=\\frac{1}{2\\sqrt{x}}$，通分后恰好消去分子中的 $-x$ 与 $+2$ 合并为 $\\frac{4-x}{\\sqrt{4x-x^2}}$。"
+  },
+  {
+    "id": "am-2021b-07",
+    "type": "calc",
+    "tags": [
+      "隐函数求导",
+      "变上限积分求导"
+    ],
+    "outlineRef": "二-1 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "设 $y=y(x)$ 是由方程 $y^3-2x\\int_0^y\\sin^2 t\\,dt=x+\\pi^3$ 所确定的可导函数，求 $y'(0)$。",
+    "steps": [
+      {
+        "title": "① 求 $x=0$ 时的函数值 $y(0)$",
+        "content": "将 $x=0$ 代入原方程，得 $y^3=\\pi^3$，故 $y(0)=\\pi$。"
+      },
+      {
+        "title": "② 方程两边关于 $x$ 求导",
+        "content": "应用乘积求导与变上限积分复合求导法则，得 $3y^2(x)y'(x)-2\\int_0^{y(x)}\\sin^2 t\\,dt-2x[\\sin y(x)]^2 y'(x)=1$。"
+      },
+      {
+        "title": "③ 代入 $x=0,\\ y=\\pi$ 计算 $y'(0)$",
+        "content": "代入得 $3\\pi^2 y'(0)-2\\int_0^\\pi\\sin^2 t\\,dt=1$。因 $\\int_0^\\pi\\sin^2 t\\,dt=2\\int_0^{\\frac{\\pi}{2}}\\sin^2 t\\,dt=2\\times\\dfrac{\\pi}{4}=\\dfrac{\\pi}{2}$，故 $y'(0)=\\dfrac{1}{3\\pi^2}(\\pi+1)=\\dfrac{\\pi+1}{3\\pi^2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{\\pi+1}{3\\pi^2}$",
+    "explanation": "对 $2x\\int_0^{y(x)}\\sin^2 t\\,dt$ 求导时切记用乘积法则拆成两项，且积分上限 $y(x)$ 求导还要乘 $y'(x)$。"
+  },
+  {
+    "id": "am-2021b-05",
+    "type": "calc",
+    "tags": [
+      "分段函数可导性",
+      "左右导数"
+    ],
+    "outlineRef": "一-5 (5分)",
+    "difficulty": 1,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "设 $f(x)=\\begin{cases}e^x, & x\\ge 0,\\\\ ax+b, & x<0\\end{cases}$ 在 $x=0$ 处可导，求 $a,b$ 的值。",
+    "steps": [
+      {
+        "title": "① 由可导必连续求出 $b$",
+        "content": "因 $f(x)$ 在 $x=0$ 处可导必连续，故 $\\lim\\limits_{x\\to 0^-}f(x)=\\lim\\limits_{x\\to 0^+}f(x)=f(0)$。由 $f(0)=1$、$\\lim\\limits_{x\\to 0^-}(ax+b)=b$ 及 $\\lim\\limits_{x\\to 0^+}e^x=1$，得 $b=1$。"
+      },
+      {
+        "title": "② 由左右导数相等求出 $a$",
+        "content": "$f'_-(0)=\\lim\\limits_{x\\to 0^-}\\dfrac{f(x)-f(0)}{x-0}=\\lim\\limits_{x\\to 0^-}\\dfrac{(ax+1)-1}{x-0}=a$，$f'_+(0)=\\lim\\limits_{x\\to 0^+}\\dfrac{e^x-1}{x-0}=1$。由 $f'_-(0)=f'_+(0)$ 得 $a=1$。综上，$a=b=1$。"
+      }
+    ],
+    "answer": "$a=1,\\ b=1$",
+    "explanation": "分段函数分界点可导含两个条件：先用“左右极限=函数值”定连续参数，再用“左导数=右导数”定导数参数。"
+  },
+  {
+    "id": "am-2021a-06",
+    "type": "calc",
+    "tags": [
+      "隐函数求导",
+      "二阶导数"
+    ],
+    "outlineRef": "二-1 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "设 $y=y(x)$ 由方程 $e^y+6xy+x^2-1=0$ 所确定，求 $y''(0)$。",
+    "steps": [
+      {
+        "title": "① 求 $y(0)$ 及一阶导数 $y'(0)$",
+        "content": "当 $x=0$ 时，代入原方程得 $e^y-1=0$，解得 $y=0$。原方程两边对 $x$ 求导得 $e^y y'+6y+6xy'+2x=0$，代入 $x=0,\\ y=0$ 得 $y'(0)=0$。"
+      },
+      {
+        "title": "② 再次求导计算 $y''(0)$",
+        "content": "一阶导数方程两边再对 $x$ 求导得 $(e^y y'^2+e^y y'')+6y'+(6y'+6xy'')+2=0$。将 $x=0,\\ y=0,\\ y'(0)=0$ 代入，得 $y''(0)+2=0$，故 $y''(0)=-2$。"
+      }
+    ],
+    "answer": "$-2$",
+    "explanation": "隐函数求某点高阶导数时，每求一次导就直接代入该点数值解出对应阶数的导数值，无需费力写出 $y''(x)$ 的显式表达式。"
+  },
+  {
+    "id": "am-2021a-04",
+    "type": "calc",
+    "tags": [
+      "导数定义",
+      "复合函数求导"
+    ],
+    "outlineRef": "一-4 (6分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "设 $y=\\sin f(x)$，其中 $f(x)=\\begin{cases}\\dfrac{1-\\cos x}{x}, & x\\neq 0,\\\\ 0, & x=0,\\end{cases}$ 求 $y'(0)$。",
+    "steps": [
+      {
+        "title": "① 用导数定义求 $f'(0)$",
+        "content": "在分段点 $x=0$ 处用定义求导：$f'(0)=\\lim\\limits_{x\\to 0}\\dfrac{f(x)-f(0)}{x-0}=\\lim\\limits_{x\\to 0}\\dfrac{1-\\cos x}{x^2}=\\lim\\limits_{x\\to 0}\\dfrac{\\frac{1}{2}x^2}{x^2}=\\dfrac{1}{2}$。"
+      },
+      {
+        "title": "② 应用链式法则求 $y'(0)$",
+        "content": "$y'(0)=\\left.[\\sin f(x)]'\\right|_{x=0}=\\left.\\cos f(x)\\cdot f'(x)\\right|_{x=0}=\\cos f(0)\\cdot f'(0)=\\cos 0\\cdot\\dfrac{1}{2}=\\dfrac{1}{2}$。"
+      }
+    ],
+    "answer": "$\\dfrac{1}{2}$",
+    "explanation": "分段函数在分界点求导必须用导数定义，切勿直接对 $x\\neq 0$ 的表达式求导后代入 $0$。"
+  }
+]

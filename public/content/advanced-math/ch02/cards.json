@@ -1,0 +1,12 @@
+[
+  { "id": "am-ch02-c01", "front": "参数方程 $\\begin{cases}x=x(t)\\\\y=y(t)\\end{cases}$ 的一阶导和二阶导公式？", "back": "$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y'(t)}{x'(t)},\\qquad \\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\!\\left(\\frac{y'(t)}{x'(t)}\\right)\\cdot\\frac{1}{x'(t)}$$（切勿漏掉末尾再除以 $x'(t)$！）", "tags": ["参数方程", "必背"] },
+  { "id": "am-ch02-c02", "front": "$(\\arctan x)'$、$(\\arcsin x)'$ 和 $(\\tan x)'$、$(\\sec x)'$ 分别等于什么？", "back": "$(\\arctan x)'=\\dfrac{1}{1+x^2}$，$(\\arcsin x)'=\\dfrac{1}{\\sqrt{1-x^2}}$，$(\\tan x)'=\\sec^2 x$，$(\\sec x)'=\\sec x\\tan x$。", "tags": ["基本公式", "必背"] },
+  { "id": "am-ch02-c03", "front": "有理分式求 $n$ 阶导核心公式：$[(x-a)^{-1}]^{(n)} = ?$", "back": "$$\\left[\\frac{1}{x-a}\\right]^{(n)} = \\frac{(-1)^n n!}{(x-a)^{n+1}}$$", "tags": ["高阶导数", "高频"] },
+  { "id": "am-ch02-c04", "front": "莱布尼茨求 $n$ 阶导公式 $(u\\cdot v)^{(n)}$（当 $v$ 为二次多项式时展开几项？）", "back": "只需展开前三项：\n$$(uv)^{(n)} = u^{(n)}v + n u^{(n-1)}v' + \\frac{n(n-1)}{2}u^{(n-2)}v''$$（因 $v'''=0$）。", "tags": ["高阶导数"] },
+  { "id": "am-ch02-c05", "front": "导数定义式在求极限和求某点导数值时的两种标准写法？", "back": "$$f'(x_0) = \\lim_{\\Delta x\\to 0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x} = \\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{x-x_0}$$", "tags": ["导数定义"] },
+  { "id": "am-ch02-c06", "front": "隐函数求特定点二阶导数 $y''(x_0)$ 的稳妥三步法？", "back": "① 先将 $x_0$ 代入原方程求出 $y(x_0)$；\n② 原方程两边对 $x$ 求导一次，直接代入 $x_0, y(x_0)$ 算出数值 $y'(x_0)$；\n③ 对一阶导方程再求导一次，代入 $x_0, y(x_0), y'(x_0)$ 求出 $y''(x_0)$（不要化简后再求导！）。", "tags": ["隐函数", "高频"] },
+  { "id": "am-ch02-c07", "front": "遇到 $y=\\ln\\sqrt{\\dfrac{f(x)}{g(x)}}$ 求导前先做什么最省事？", "back": "先用对数恒等式拆开：\n$$y = \\frac{1}{2}\\big[\\ln f(x) - \\ln g(x)\\big]$$再求导，比直接套根号分式链式法则快 5 倍且不易算错。", "tags": ["复合求导"] },
+  { "id": "am-ch02-c08", "front": "幂指函数 $y=u(x)^{v(x)}$ 求导最通用方法？", "back": "取对数法：两边取 $\\ln$ 得 $\\ln y = v(x)\\ln u(x)$，再两边对 $x$ 求导 $\\dfrac{y'}{y}=v'\\ln u+v\\dfrac{u'}{u}$，乘回 $y$。", "tags": ["幂指函数"] },
+  { "id": "am-ch02-c09", "front": "函数可导、连续、可微三者在一元微积分中的等价关系？", "back": "一元函数中：**可导 $\\iff$ 可微 $\\implies$ 连续**（连续不一定可导，例如 $y=|x|$ 在 $x=0$ 处连续但不可导）。", "tags": ["概念"] },
+  { "id": "am-ch02-c10", "front": "求函数 $y=f(x)$ 在 $x=x_0$ 处的微分 $\\left.\\mathrm{d}y\\right|_{x=x_0}$ 时，最后别漏什么？", "back": "必须写上 $\\mathrm{d}x$：$\\left.\\mathrm{d}y\\right|_{x=x_0} = f'(x_0)\\,\\mathrm{d}x$。", "tags": ["微分"] }
+]

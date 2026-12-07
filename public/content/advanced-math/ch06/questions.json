@@ -1,0 +1,424 @@
+[
+  {
+    "id": "am-2024a-15",
+    "type": "calc",
+    "tags": [
+      "旋转体体积",
+      "变限积分求导",
+      "一阶线性微分方程"
+    ],
+    "outlineRef": "四-2 (10分)",
+    "difficulty": 3,
+    "source": "2024级A1(A卷)真题",
+    "stem": "设曲线 $y = f(x)$，其中 $f(x)$ 可导且 $f(x) > 0$，已知曲线 $y = f(x)$ 与直线 $y=0$，$x=1$，$x=t$（$t>1$）所围成的曲边梯形绕 $x$ 轴旋转一周所生成的立体的体积是曲边梯形面积的 $\\pi t$ 倍，求该曲线方程。",
+    "steps": [
+      {
+        "title": "① 列出体积与面积关系并两次求导（4分）",
+        "content": "依题意有 $\\pi\\int_1^t f^2(x)\\,dx = \\pi t\\int_1^t f(x)\\,dx$，消去 $\\pi$ 得 $\\int_1^t f^2(x)\\,dx = t\\int_1^t f(x)\\,dx$ ①。\n\n①式两边关于 $t$ 求导：\n\n$$f^2(t) = \\int_1^t f(x)\\,dx + t f(t) \\quad \\text{②}$$\n\n②式两边关于 $t$ 再次求导：\n\n$$2f(t)f'(t) = 2f(t) + t f'(t) \\quad \\text{③}$$"
+      },
+      {
+        "title": "② 转化成关于 x(y) 的一阶线性微分方程（6分）",
+        "content": "将③式中的 $t$ 改记为 $x$，即 $2y y' = 2y + x y'$，整理得 $(2y - x)\\dfrac{dy}{dx} = 2y$。把 $x$ 看作 $y$ 的函数（即利用 $\\dfrac{dx}{dy} = \\dfrac{1}{dy/dx}$），化为一阶线性微分方程：\n\n$$\\dfrac{dx}{dy} + \\dfrac{1}{2y}x = 1$$"
+      },
+      {
+        "title": "③ 求通解并代入初值确定曲线方程（10分）",
+        "content": "套用一阶线性微分方程通解公式：\n\n$$x(y) = e^{-\\int \\frac{1}{2y}dy}\\left[\\int 1\\cdot e^{\\int \\frac{1}{2y}dy}\\,dy + C\\right] = \\dfrac{1}{\\sqrt{y}}\\left(\\int \\sqrt{y}\\,dy + C\\right) = \\dfrac{1}{\\sqrt{y}}\\left(\\dfrac{2}{3}y^{\\frac{3}{2}} + C\\right)$$\n\n在②式中令 $t=1$，得 $f^2(1) = f(1)$；因 $f(x)>0$，故 $f(1)=1$，即 $\\left.x(y)\\right|_{y=1} = 1$。代入通解得 $1 = \\dfrac{2}{3} + C \\implies C = \\dfrac{1}{3}$。所以曲线方程为：\n\n$$x = \\dfrac{2}{3}y + \\dfrac{1}{3\\sqrt{y}}$$"
+      }
+    ],
+    "answer": "$x = \\dfrac{2}{3}y + \\dfrac{1}{3\\sqrt{y}}$",
+    "explanation": "本题难点在于第②步视角转换：$(2y-x)\\frac{dy}{dx}=2y$ 对 $y$ 来说是非线性的（伯努利方程），但把 $x$ 看成 $y$ 的函数立即可化为标准一阶线性方程 $\\frac{dx}{dy} + \\frac{1}{2y}x = 1$；另外，初值 $f(1)=1$ 隐藏在第一次求导后的②式中令 $t=1$ 得到（在①式令 $t=1$ 只会得到 $0=0$）。"
+  },
+  {
+    "id": "am-2023b-15",
+    "type": "calc",
+    "tags": [
+      "切线方程",
+      "平面图形面积",
+      "旋转体体积"
+    ],
+    "outlineRef": "四-2 (8分)",
+    "difficulty": 3,
+    "source": "2023级A1(B卷)真题",
+    "stem": "过点 $P(1,0)$ 作抛物线 $L: y=\\sqrt{x-2}$ 的切线，求：（1）切线方程；（2）由抛物线、切线及 $x$ 轴所围图形 $D$ 的面积；（3）$D$ 分别绕 $x$ 轴、$y$ 轴旋转一周所成立体的体积。",
+    "steps": [
+      {
+        "title": "① 设切点求切线方程",
+        "content": "设切点为 $M_0(x_0,\\sqrt{x_0-2})$，则切线斜率 $k_{\\text{切}} = y'(x_0) = \\dfrac{1}{2\\sqrt{x_0-2}}$，切线方程为：\n\n$$y - \\sqrt{x_0-2} = \\frac{1}{2\\sqrt{x_0-2}}(x-x_0)$$\n\n将 $P(1,0)$ 代入得 $-\\sqrt{x_0-2} = \\dfrac{1-x_0}{2\\sqrt{x_0-2}}$，解得 $x_0=3$（切点 $(3,1)$），从而切线方程为 $y = \\dfrac{x-1}{2}$。"
+      },
+      {
+        "title": "② 求图形 $D$ 的面积",
+        "content": "切线交 $x$ 轴于 $(1,0)$，抛物线交 $x$ 轴于 $(2,0)$，交点为 $(3,1)$。沿 $x$ 轴积分（或沿 $y$ 轴积分）得面积：\n\n$$A = \\int_1^3 \\frac{x-1}{2}\\,dx - \\int_2^3 \\sqrt{x-2}\\,dx = \\left.\\frac{1}{4}(x-1)^2\\right|_1^3 - \\left.\\frac{2}{3}(x-2)^{\\frac{3}{2}}\\right|_2^3 = 1 - \\frac{2}{3} = \\frac{1}{3}$$"
+      },
+      {
+        "title": "③ 求绕 $x$ 轴旋转体体积",
+        "content": "外圆锥减去内抛物面旋转体：\n\n$$V_{ox} = \\pi\\int_1^3\\left(\\frac{x-1}{2}\\right)^2 dx - \\pi\\int_2^3\\left(\\sqrt{x-2}\\right)^2 dx = \\left.\\frac{2\\pi}{3}\\left(\\frac{x-1}{2}\\right)^3\\right|_1^3 - \\left.\\pi\\left(\\frac{x^2}{2}-2x\\right)\\right|_2^3 = \\frac{2\\pi}{3} - \\frac{\\pi}{2} = \\frac{\\pi}{6}$$"
+      },
+      {
+        "title": "④ 求绕 $y$ 轴旋转体体积",
+        "content": "化为 $x$ 关于 $y$ 的函数，抛物线为 $x=2+y^2$，切线为 $x=2y+1$，$y\\in[0,1]$：\n\n$$V_{oy} = \\pi\\int_0^1\\Big[(2+y^2)^2-(2y+1)^2\\Big]\\,dy = \\pi\\int_0^1(y^4+3-4y)\\,dy = \\pi\\left(\\frac{y^5}{5}+3y-2y^2\\right)\\Big|_0^1 = \\frac{6\\pi}{5}$$"
+      }
+    ],
+    "answer": "（1）$y=\\dfrac{x-1}{2}$；（2）$A=\\dfrac{1}{3}$；（3）$V_{ox}=\\dfrac{\\pi}{6}$，\\;$V_{oy}=\\dfrac{6\\pi}{5}$",
+    "explanation": "求切线一定从设切点 $(x_0,y_0)$ 开始！绕 $y$ 轴旋转用圆环法（选 $y$ 为积分变量）比柱壳法更直观不易出错。"
+  },
+  {
+    "id": "am-2023b-13",
+    "type": "calc",
+    "tags": [
+      "一阶线性微分方程",
+      "通解公式",
+      "积分因子"
+    ],
+    "outlineRef": "三-4 (6分)",
+    "difficulty": 2,
+    "source": "2023级A1(B卷)真题",
+    "stem": "求微分方程 $y' + \\dfrac{y-\\sin x}{x} = 0$ 的通解。",
+    "steps": [
+      {
+        "title": "① 化为标准一阶线性微分方程",
+        "content": "将原方程整理为 $y'+P(x)y=Q(x)$ 的标准形式：\n\n$$y' + \\frac{1}{x}y = \\frac{\\sin x}{x}$$"
+      },
+      {
+        "title": "② 套用一阶线性方程通解公式",
+        "content": "其中 $P(x)=\\frac{1}{x},\\; Q(x)=\\frac{\\sin x}{x}$，由通解公式得：\n\n$$y = e^{-\\int\\frac{1}{x}dx}\\left[\\int\\frac{\\sin x}{x}e^{\\int\\frac{1}{x}dx}\\,dx + C\\right] = e^{-\\ln x}\\left(\\int\\frac{\\sin x}{x}e^{\\ln x}\\,dx + C\\right) = \\frac{1}{x}\\left(\\int\\sin x\\,dx + C\\right)$$"
+      },
+      {
+        "title": "③ 积分并整理",
+        "content": "计算积分得 $y = \\dfrac{1}{x}(-\\cos x + C)$，即 $xy = -\\cos x + C$。"
+      }
+    ],
+    "answer": "$xy = -\\cos x + C$（或 $y = \\dfrac{-\\cos x + C}{x}$）",
+    "explanation": "通解公式中积分因子 $e^{\\int\\frac{1}{x}dx}=x$ 刚好把 $\\frac{\\sin x}{x}$ 分母上的 $x$ 约掉；也可以直接把原方程写成 $xy'+y=\\sin x$，即 $(xy)'=\\sin x$ 直接积分。"
+  },
+  {
+    "id": "am-2023a-15",
+    "type": "calc",
+    "tags": [
+      "定积分应用",
+      "平面图形面积",
+      "旋转体体积"
+    ],
+    "outlineRef": "四-2 (8分)",
+    "difficulty": 3,
+    "source": "2023级A1(A卷)真题",
+    "stem": "过点 $(0,1)$ 作曲线 $L: y = \\ln x$ 的切线，切点为 $A$，又 $L$ 与 $x$ 轴交于点 $B$，区域 $D$ 由 $L$ 与直线 $AB$ 围成，求区域 $D$ 的面积及 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。",
+    "steps": [
+      {
+        "title": "① 求切点 A、交点 B 及直线 AB 方程（2分）",
+        "content": "设切点 $A(a, \\ln a)$（$a>0$），切线斜率为 $\\left.y'\\right|_{x=a} = \\dfrac{1}{a}$，故切线方程为：\n\n$$y - \\ln a = \\dfrac{1}{a}(x - a)$$\n\n将点 $(0,1)$ 代入切线方程，得 $1 - \\ln a = -1 \\implies a = e^2$，即 $A(e^2, 2)$。又 $L$ 与 $x$ 轴交于 $B(1, 0)$，于是直线 $AB$ 的方程为：\n\n$$y = \\dfrac{2}{e^2 - 1}(x - 1)$$"
+      },
+      {
+        "title": "② 计算区域 D 的面积（5分）",
+        "content": "在 $[1, e^2]$ 上曲线 $y = \\ln x$ 位于直线 $AB$ 上方，故面积为：\n\n$$S(D) = \\int_1^{e^2} \\left[\\ln x - \\dfrac{2}{e^2-1}(x-1)\\right]dx = \\left.x(\\ln x - 1)\\right|_1^{e^2} - \\left.\\dfrac{1}{e^2-1}(x-1)^2\\right|_1^{e^2} = (e^2 + 1) - (e^2 - 1) = 2$$"
+      },
+      {
+        "title": "③ 计算 D 绕 x 轴旋转体的体积（8分）",
+        "content": "区域 $D$ 绕 $x$ 轴旋转体体积等于曲线 $y=\\ln x$（$[1, e^2]$）绕 $x$ 轴体积减去直线 $AB$ 所围直角三角形绕 $x$ 轴旋转而成的圆锥体积（底面半径 $2$、高 $e^2-1$）：\n\n$$V(D) = \\pi\\int_1^{e^2} \\ln^2 x\\,dx - \\dfrac{1}{3}\\pi\\cdot 2^2\\cdot (e^2-1) = \\left.\\pi x(\\ln^2 x - 2\\ln x + 2)\\right|_1^{e^2} - \\dfrac{4\\pi}{3}(e^2-1)$$\n\n$$= 2\\pi(e^2-1) - \\dfrac{4\\pi}{3}(e^2-1) = \\dfrac{2\\pi}{3}(e^2-1)$$"
+      }
+    ],
+    "answer": "面积 $S(D)=2$，旋转体体积 $V(D)=\\dfrac{2\\pi}{3}(e^2-1)$。",
+    "explanation": "认真审题：区域 $D$ 是由曲线 $L$ 与直线 $AB$ 围成的弓形区域（不是 $L$、切线与 $x$ 轴围成的区域！）。求体积时直接用几何圆锥公式 $\\frac{1}{3}\\pi r^2 h$ 算直线 $AB$ 下方的旋转体，比积分 $(x-1)^2$ 快得多；记住 $\\int \\ln^2 x\\,dx = x(\\ln^2 x - 2\\ln x + 2)+C$（两次分部积分可得）。"
+  },
+  {
+    "id": "am-2023a-09",
+    "type": "calc",
+    "tags": [
+      "一阶线性微分方程",
+      "变限积分求导",
+      "特解"
+    ],
+    "outlineRef": "二-4 (6分)",
+    "difficulty": 3,
+    "source": "2023级A1(A卷)真题",
+    "stem": "求可微函数，使它满足 $2\\displaystyle\\int_0^x f(t)\\,dt + f(x) = x^2$ 的一个特解。",
+    "steps": [
+      {
+        "title": "① 两边求导化为一阶线性微分方程（2分）",
+        "content": "将原积分方程 $2\\int_0^x f(t)\\,dt + f(x) = x^2$ ① 两边关于 $x$ 求导，得一阶线性微分方程：\n\n$$f'(x) + 2f(x) = 2x \\quad \\text{②}$$"
+      },
+      {
+        "title": "② 套用通解公式求通解（4分）",
+        "content": "由一阶线性微分方程通解公式（分部积分 $\\int 2x e^{2x}dx = x e^{2x} - \\frac{1}{2}e^{2x}$）：\n\n$$f(x) = e^{-\\int 2\\,dx}\\left[\\int 2x e^{\\int 2\\,dx}\\,dx + C\\right] = e^{-2x}\\left[\\int 2x e^{2x}\\,dx + C\\right] = e^{-2x}\\left(x e^{2x} - \\dfrac{1}{2}e^{2x} + C\\right) = x - \\dfrac{1}{2} + C e^{-2x}$$"
+      },
+      {
+        "title": "③ 由原方程定初值确定特解（6分）",
+        "content": "在①式中令 $x=0$，得 $0 + f(0) = 0 \\implies f(0)=0$。代入通解得 $0 = -\\dfrac{1}{2} + C \\implies C = \\dfrac{1}{2}$，故所求特解为：\n\n$$f(x) = x - \\dfrac{1}{2} + \\dfrac{1}{2}e^{-2x}$$"
+      }
+    ],
+    "answer": "$f(x) = x - \\dfrac{1}{2} + \\dfrac{1}{2}e^{-2x}$",
+    "explanation": "变限积分方程求函数是高频考点：第一步两边求导消去积分号得到微分方程，第二步在原积分方程中令 $x=0$（使积分上下限相等）白嫖初始条件 $f(0)=0$！不要忘记算特解常数 $C$。"
+  },
+  {
+    "id": "am-2022b-17",
+    "type": "calc",
+    "tags": [
+      "二阶常系数线性微分方程",
+      "待定系数法"
+    ],
+    "outlineRef": "四-3 (8分)",
+    "difficulty": 2,
+    "source": "2022级A1(B卷)真题",
+    "stem": "求解微分方程 $y''-5y'+6y=(1+2x)e^x$。",
+    "steps": [
+      {
+        "title": "① 求齐次方程通解",
+        "content": "对应齐次方程的特征方程为 $r^2-5r+6=0$，解得特征根 $r_1=2,\\ r_2=3$，故齐次通解为 $Y=C_1e^{2x}+C_2e^{3x}$。"
+      },
+      {
+        "title": "② 设特解形式并代入待定系数",
+        "content": "右端项 $f(x)=e^x(1+2x)$ 中 $\\lambda=1$ 非特征根，设特解为 $y^*=e^x(ax+b)$。代入原方程得 $e^x(ax+2a+b)-5e^x(ax+a+b)+6e^x(ax+b)=(1+2x)e^x$，化简得 $2ax-3a+2b=1+2x$。"
+      },
+      {
+        "title": "③ 求解系数并写出原方程通解",
+        "content": "由 $\\begin{cases}2a=2,\\\\ -3a+2b=1\\end{cases}$ 解得 $a=1,\\ b=2$，故 $y^*=e^x(x+2)$。因此原方程的通解为 $y=Y+y^*=C_1e^{2x}+C_2e^{3x}+e^x(x+2)$。"
+      }
+    ],
+    "answer": "$y=C_1e^{2x}+C_2e^{3x}+e^x(x+2)$",
+    "explanation": "先求特征根判断 $\\lambda$ 的重数（本题 $\\lambda=1$ 不是特征根，故 $k=0$），再待定系数求特解，最后不要忘记加上齐次通解。"
+  },
+  {
+    "id": "am-2022b-16",
+    "type": "calc",
+    "tags": [
+      "切线方程",
+      "平面图形面积",
+      "旋转体体积"
+    ],
+    "outlineRef": "四-2 (10分)",
+    "difficulty": 3,
+    "source": "2022级A1(B卷)真题",
+    "stem": "设曲线为 $y=\\ln x$。（1）求该曲线过原点的切线方程；（2）求由上述切线与曲线及 $x$ 轴所围平面图形的面积；（3）求（2）中平面图形绕 $y$ 轴旋转一周所生成的旋转体的体积。",
+    "steps": [
+      {
+        "title": "① 设切点求过原点的切线方程",
+        "content": "设切点为 $(c,\\ln c)$，由 $y'(c)=\\dfrac{1}{c}$ 得切线方程 $y-\\ln c=\\dfrac{1}{c}(x-c)$。将 $x=y=0$ 代入得 $c=e$，故切线方程为 $y=\\dfrac{1}{e}x$。"
+      },
+      {
+        "title": "② 求所围平面图形的面积 $S$",
+        "content": "切点为 $(e,1)$，曲线与 $x$ 轴交于 $(1,0)$。利用三角形面积减去曲边梯形面积，得 $S=\\dfrac{1}{2}\\cdot e\\cdot 1-\\int_1^e\\ln x\\,dx=\\dfrac{1}{2}e-\\left.(x\\ln x-x)\\right|_1^e=\\dfrac{e}{2}-1$。"
+      },
+      {
+        "title": "③ 求绕 $y$ 轴旋转的旋转体体积 $V_y$",
+        "content": "以 $y$ 为积分变量（$y\\in[0,1]$），$V_y=\\pi\\int_0^1 e^{2y}\\,dy-\\dfrac{1}{3}\\pi e^2\\cdot 1=\\left.\\pi\\left(\\dfrac{1}{2}e^{2y}\\right)\\right|_0^1-\\dfrac{\\pi e^2}{3}=\\dfrac{\\pi e^2}{6}-\\dfrac{\\pi}{2}$。"
+      }
+    ],
+    "answer": "（1）$y=\\dfrac{1}{e}x$；（2）$S=\\dfrac{e}{2}-1$；（3）$V_y=\\dfrac{\\pi e^2}{6}-\\dfrac{\\pi}{2}$",
+    "explanation": "求过曲线外一点的切线需先设切点坐标；绕 $y$ 轴旋转体体积采用关于 $y$ 轴的圆盘法（外曲线旋转体减去内圆锥体）最简洁。"
+  },
+  {
+    "id": "am-2022a-17",
+    "type": "calc",
+    "tags": [
+      "积分方程",
+      "一阶线性微分方程",
+      "初值问题"
+    ],
+    "outlineRef": "四-3 (8分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "求解积分方程 $2\\displaystyle\\int_0^x f(t)\\,dt + f(x) = x^2$。",
+    "steps": [
+      {
+        "title": "① 令 $x=0$ 确定初值条件",
+        "content": "记原方程为 ①。在 ① 式中令 $x=0$，得 $2\\displaystyle\\int_0^0 f(t)\\,dt + f(0) = 0$，即 $f(0)=0$。"
+      },
+      {
+        "title": "② 两边求导化为微分方程",
+        "content": "① 式两边关于 $x$ 求导，得到一阶线性非齐次微分方程：\n\n$$f'(x) + 2f(x) = 2x\\qquad \\text{②}$$"
+      },
+      {
+        "title": "③ 求通解并代入初值确定常数 $C$",
+        "content": "由一阶线性微分方程通解公式得：\n\n$$f(x) = e^{-\\int 2\\,dx}\\left[\\int 2x e^{\\int 2\\,dx}\\,dx + C\\right] = e^{-2x}\\left(\\int 2x e^{2x}\\,dx + C\\right) = e^{-2x}\\left(xe^{2x}-\\frac{1}{2}e^{2x}+C\\right) = x - \\frac{1}{2} + Ce^{-2x}$$\n\n将初值 $f(0)=0$ 代入得 $-\\dfrac{1}{2}+C=0 \\implies C=\\dfrac{1}{2}$，故 $f(x) = x - \\dfrac{1}{2} + \\dfrac{1}{2}e^{-2x}$。"
+      }
+    ],
+    "answer": "$f(x) = x - \\dfrac{1}{2} + \\dfrac{1}{2}e^{-2x}$",
+    "explanation": "积分方程两板斧：第一斧令 $x$ 取下限 $0$ 拿初值条件 $f(0)=0$；第二斧两边求导变成微分方程求特解。"
+  },
+  {
+    "id": "am-2022a-16",
+    "type": "calc",
+    "tags": [
+      "定积分应用",
+      "平面图形面积",
+      "旋转体体积"
+    ],
+    "outlineRef": "四-2 (10分)",
+    "difficulty": 2,
+    "source": "2022级A1(A卷)真题",
+    "stem": "设 $D$ 为 $y=x^2$ 及 $y=x+2$ 所围成的图形，（1）求 $D$ 的面积；（2）求 $D$ 绕 $x$ 轴旋转所生成旋转体的体积。",
+    "steps": [
+      {
+        "title": "① 求交点并计算平面图形面积",
+        "content": "联立方程组 $\\begin{cases}y=x^2,\\\\ y=x+2,\\end{cases}$ 解得两曲线交点为 $(-1,1)$ 和 $(2,4)$。在 $[-1,2]$ 上 $x+2 \\ge x^2$，故面积为：\n\n$$S(D) = \\int_{-1}^2 [(x+2)-x^2]\\,dx = \\left(\\frac{x^2}{2}+2x-\\frac{x^3}{3}\\right)\\Big|_{-1}^2 = \\frac{9}{2}$$"
+      },
+      {
+        "title": "② 计算绕 $x$ 轴旋转体体积",
+        "content": "在 $[-1,2]$ 上直线与抛物线均在 $x$ 轴上方（非负），用圆环法公式：\n\n$$V = \\pi\\int_{-1}^2\\Big[(x+2)^2-(x^2)^2\\Big]\\,dx = \\pi\\left[\\frac{(x+2)^3}{3}-\\frac{x^5}{5}\\right]\\Big|_{-1}^2 = \\pi\\left(21-\\frac{33}{5}\\right) = \\frac{72}{5}\\pi$$"
+      }
+    ],
+    "answer": "（1）$S(D)=\\dfrac{9}{2}$；（2）$V=\\dfrac{72}{5}\\pi$",
+    "explanation": "经典面积体积双问大题：求体积时注意是“外半径平方减内半径平方” $\\pi\\int (y_{\\text{上}}^2 - y_{\\text{下}}^2)\\,dx$，切勿写成 $\\pi\\int (y_{\\text{上}}-y_{\\text{下}})^2\\,dx$！"
+  },
+  {
+    "id": "am-2021b-13",
+    "type": "calc",
+    "tags": [
+      "平面图形面积",
+      "旋转体体积"
+    ],
+    "outlineRef": "三 (10分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "设 $D$ 是由曲线 $y=4-x^2$ 与直线 $y=x+2$ 所围成的平面图形。求 $D$ 的面积以及 $D$ 绕 $x$ 轴旋转一周所生成的旋转体体积。",
+    "steps": [
+      {
+        "title": "① 求交点确定积分上下限",
+        "content": "解方程组 $\\begin{cases}y=4-x^2,\\\\ y=x+2,\\end{cases}$ 得交点 $(-2,0)$ 与 $(1,3)$。"
+      },
+      {
+        "title": "② 计算平面图形面积",
+        "content": "$S(D)=\\int_{-2}^1[(4-x^2)-(x+2)]\\,dx=\\int_{-2}^1(2-x-x^2)\\,dx=\\dfrac{9}{2}$。"
+      },
+      {
+        "title": "③ 计算绕 $x$ 轴旋转体体积",
+        "content": "$V(D)=\\pi\\int_{-2}^1[(4-x^2)^2-(x+2)^2]\\,dx=\\dfrac{108}{5}\\pi$。"
+      }
+    ],
+    "answer": "面积 $S(D)=\\dfrac{9}{2}$，体积 $V(D)=\\dfrac{108}{5}\\pi$",
+    "explanation": "算面积与体积前先联立求交点并判断上下边界函数，注意体积积分区间 $[-2,1]$ 上两边界均非负（$(4-x^2)\\ge x+2\\ge 0$），可直接用平方差公式展开。"
+  },
+  {
+    "id": "am-2021b-12",
+    "type": "calc",
+    "tags": [
+      "二阶常系数齐次微分方程",
+      "参数方程切线"
+    ],
+    "outlineRef": "二-6 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "设微分方程 $y''-3y'+2y=0$ 的积分曲线与另一曲线 $\\begin{cases}x=\\sqrt{1+t},\\\\ y=\\sqrt{1-t}\\end{cases}$ 在 $x=1$ 处有相同的切线，求此积分曲线方程。",
+    "steps": [
+      {
+        "title": "① 求齐次微分方程通解",
+        "content": "特征方程为 $r^2-3r+2=0$，解得 $r_1=1,\\ r_2=2$，故通解为 $y=C_1e^x+C_2e^{2x}$。"
+      },
+      {
+        "title": "② 求参数曲线在 $x=1$ 处的点与斜率",
+        "content": "当 $x=1$ 时由 $\\sqrt{1+t}=1$ 得 $t=0$，从而 $y=1$，且切线斜率 $\\left.\\dfrac{dy}{dx}\\right|_{t=0}=\\left.\\dfrac{dy/dt}{dx/dt}\\right|_{t=0}=-\\left.\\dfrac{\\sqrt{1+t}}{\\sqrt{1-t}}\\right|_{t=0}=-1$。"
+      },
+      {
+        "title": "③ 代入初值条件定出积分曲线",
+        "content": "由 $y(1)=1,\\ y'(1)=-1$ 得 $\\begin{cases}C_1e+C_2e^2=1,\\\\ C_1e+2C_2e^2=-1,\\end{cases}$ 解得 $C_1=\\dfrac{3}{e},\\ C_2=-\\dfrac{2}{e^2}$，故所求积分曲线方程为 $y=3e^{x-1}-2e^{2x-2}$。"
+      }
+    ],
+    "answer": "$y=3e^{x-1}-2e^{2x-2}$",
+    "explanation": "“在 $x=1$ 处有相同的切线”等价于两曲线过同一点且斜率相等，即提供 $y(1)$ 和 $y'(1)$ 两个条件。"
+  },
+  {
+    "id": "am-2021b-11",
+    "type": "calc",
+    "tags": [
+      "积分方程",
+      "一阶线性微分方程"
+    ],
+    "outlineRef": "二-5 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(B卷)真题",
+    "stem": "已知 $y=y(x)$ 在 $(-\\infty,+\\infty)$ 具有连续导数，且满足 $\\int_0^x y(t)\\cos t\\,dt=y(x)+\\sin x$，求 $y(x)$。",
+    "steps": [
+      {
+        "title": "① 两边求导化为一阶线性微分方程",
+        "content": "原式两边关于 $x$ 求导得 $y(x)\\cos x=y'(x)+\\cos x$，整理为 $y'-y\\cos x=-\\cos x$。"
+      },
+      {
+        "title": "② 求通解并代入初值确定特解",
+        "content": "由一阶线性微分方程通解公式得 $y(x)=e^{-\\int(-\\cos x)\\,dx}\\left[\\int(-\\cos x)e^{\\int(-\\cos x)\\,dx}\\,dx+C\\right]=e^{\\sin x}\\left(-\\int e^{-\\sin x}\\cos x\\,dx+C\\right)=Ce^{\\sin x}+1$。在原方程中令 $x=0$ 得 $y(0)=0$，代入得 $C=-1$，故 $y(x)=1-e^{\\sin x}$。"
+      }
+    ],
+    "answer": "$y(x)=1-e^{\\sin x}$",
+    "explanation": "对积分方程求导时注意变量符号统一，定常数 $C$ 时直接回原积分方程取积分下限 $x=0$ 得 $y(0)$ 最简便。"
+  },
+  {
+    "id": "am-2021a-13",
+    "type": "calc",
+    "tags": [
+      "切线方程",
+      "平面图形面积",
+      "旋转体体积"
+    ],
+    "outlineRef": "三-2 (9分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "设曲线 $y=\\sqrt{x}$ 在点 $(1,1)$ 处的切线与曲线 $y=\\sqrt{x}$ 以及直线 $x=0$，$x=2$ 所围成的平面区域为 $D$。（1）求 $D$ 的面积；（2）$D$ 绕 $x$ 轴旋转一周所生成的旋转体体积。",
+    "steps": [
+      {
+        "title": "① 求曲线在点 $(1,1)$ 处的切线方程",
+        "content": "由 $y'=\\dfrac{1}{2\\sqrt{x}}$ 得切线斜率为 $\\dfrac{1}{2}$，故切线方程为 $y-1=\\dfrac{1}{2}(x-1)$，即 $y=\\dfrac{1}{2}(x+1)$。"
+      },
+      {
+        "title": "② 计算平面区域 $D$ 的面积",
+        "content": "在 $[0,2]$ 上切线恒在曲线上方，故面积 $A=\\int_0^2\\left[\\dfrac{1}{2}(x+1)-\\sqrt{x}\\right]dx=2-\\dfrac{4}{3}\\sqrt{2}$。"
+      },
+      {
+        "title": "③ 计算绕 $x$ 轴旋转体体积",
+        "content": "$V=\\pi\\int_0^2\\left[\\dfrac{1}{2}(x+1)\\right]^2dx-\\pi\\int_0^2(\\sqrt{x})^2dx=\\dfrac{26\\pi}{12}-2\\pi=\\dfrac{\\pi}{6}$。"
+      }
+    ],
+    "answer": "（1）$A=2-\\dfrac{4}{3}\\sqrt{2}$；（2）$V=\\dfrac{\\pi}{6}$",
+    "explanation": "绕 $x$ 轴旋转体体积用垫圈法 $V=\\pi\\int_a^b[f_{\\text{上}}^2(x)-f_{\\text{下}}^2(x)]\\,dx$，切勿误写成 $[f_{\\text{上}}(x)-f_{\\text{下}}(x)]^2$。"
+  },
+  {
+    "id": "am-2021a-10",
+    "type": "calc",
+    "tags": [
+      "二阶常系数齐次微分方程",
+      "初值问题"
+    ],
+    "outlineRef": "二-5 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "若函数 $y=y(x)$ 是微分方程 $y''-4y'+3y=0$ 的解，且在 $x=0$ 处 $y(x)$ 取得极值 $3$，求 $y=y(x)$。",
+    "steps": [
+      {
+        "title": "① 求特征根与微分方程通解",
+        "content": "特征方程为 $r^2-4r+3=0$，解得特征根 $r_1=1,\\ r_2=3$，故通解为 $y(x)=C_1e^x+C_2e^{3x}$，其导数为 $y'(x)=C_1e^x+3C_2e^{3x}$。"
+      },
+      {
+        "title": "② 利用极值条件确定常数",
+        "content": "因 $y(x)$ 在 $x=0$ 处取得极值 $3$，故 $y(0)=3$ 且 $y'(0)=0$。代入通解及导数式得 $\\begin{cases}C_1+C_2=3,\\\\ C_1+3C_2=0,\\end{cases}$ 解得 $C_1=\\dfrac{9}{2},\\ C_2=-\\dfrac{3}{2}$，所以 $y(x)=\\dfrac{9}{2}e^x-\\dfrac{3}{2}e^{3x}$。"
+      }
+    ],
+    "answer": "$y(x)=\\dfrac{9}{2}e^x-\\dfrac{3}{2}e^{3x}$",
+    "explanation": "可导函数在某点取得极值蕴含两个初值条件：$y(x_0)=y_0$ 与 $y'(x_0)=0$，联立即可定出二阶方程的两个任意常数。"
+  },
+  {
+    "id": "am-2021a-09",
+    "type": "calc",
+    "tags": [
+      "积分方程",
+      "一阶线性微分方程",
+      "变上限积分"
+    ],
+    "outlineRef": "二-4 (7分)",
+    "difficulty": 2,
+    "source": "2021级A(I)(A卷)真题",
+    "stem": "设 $f(x)$ 连续，且满足 $f(x)+2\\int_0^x f(t)\\,dt=2x-1$，求 $f(x)$ 及 $\\int_0^1 f(x)\\,dx$。",
+    "steps": [
+      {
+        "title": "① 两边求导化为一阶线性微分方程",
+        "content": "原式两边关于 $x$ 求导得 $f'(x)+2f(x)=2$。由一阶线性微分方程通解公式得 $f(x)=e^{-\\int 2\\,dx}\\left[\\int 2e^{\\int 2\\,dx}\\,dx+C\\right]=e^{-2x}(e^{2x}+C)=Ce^{-2x}+1$。"
+      },
+      {
+        "title": "② 令 $x=0$ 定初值求出 $f(x)$",
+        "content": "在原方程中令 $x=0$ 得 $f(0)=-1$，代入通解得 $C+1=-1$ 即 $C=-2$，故 $f(x)=-2e^{-2x}+1$。"
+      },
+      {
+        "title": "③ 计算定积分 $\\int_0^1 f(x)\\,dx$",
+        "content": "$\\int_0^1 f(x)\\,dx=\\int_0^1(-2e^{-2x}+1)\\,dx=\\left.(e^{-2x}+x)\\right|_{x=0}^{x=1}=e^{-2}$。"
+      }
+    ],
+    "answer": "$f(x)=-2e^{-2x}+1$，$\\int_0^1 f(x)\\,dx=e^{-2}$",
+    "explanation": "处理含 $\\int_a^x f(t)\\,dt$ 的积分方程两步走：两边求导化微分方程，再令 $x=a$ 使积分项为 $0$ 从而得到初值条件。"
+  }
+]

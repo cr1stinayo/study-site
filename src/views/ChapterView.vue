@@ -169,9 +169,8 @@ function startCards(mode) {
             type="button"
             class="toc-chip"
             @click="jumpToHeading(h.id)"
-          >
-            {{ h.text }}
-          </button>
+            v-html="renderInline(h.text, courseId, chapterId)"
+          />
         </div>
       </section>
 

@@ -87,6 +87,17 @@ function buildPaper() {
     const compPool = [...byType('calc'), ...byType('short')].filter((q) => !usedIds.has(q.id))
     const comps = pickRandom(compPool, 2).map((q) => ({ ...q, points: 15 }))
     selected = [...singles, ...blanks, ...calcs, ...comps]
+  } else if (courseId.value === 'advanced-math') {
+    // ZZU A1 Calculus blueprint: Ch1 limits (5x6=30), Ch2 deriv (4x5=20), Ch4/5 integrals (4x5=20), Ch3/6 comprehensive (2x10=20), proof/ch3 (1x10=10)
+    const byCh = (chs, type = null) => src.filter((q) => chs.includes(q.chapterId) && (!type || q.type === type))
+    const lims = pickRandom(byCh(['ch01'], 'calc'), 5).map((q) => ({ ...q, points: 6 }))
+    const derivs = pickRandom(byCh(['ch02'], 'calc'), 4).map((q) => ({ ...q, points: 5 }))
+    const ints = pickRandom(byCh(['ch04', 'ch05'], 'calc'), 4).map((q) => ({ ...q, points: 5 }))
+    const apps = pickRandom(byCh(['ch03', 'ch06'], 'calc'), 3).map((q) => ({ ...q, points: 10 }))
+    const used = new Set([...lims, ...derivs, ...ints, ...apps].map((q) => q.id))
+    const extraNeeded = 16 - (lims.length + derivs.length + ints.length + apps.length)
+    const extras = extraNeeded > 0 ? pickRandom(src.filter((q) => !used.has(q.id)), extraNeeded).map((q) => ({ ...q, points: 5 })) : []
+    selected = [...lims, ...derivs, ...ints, ...apps, ...extras]
   } else {
     // Structural Mechanics: proportional mix of concept objective + calc analysis
     const singles = pickRandom(byType('single'), 8).map((q) => ({ ...q, points: 3 }))
