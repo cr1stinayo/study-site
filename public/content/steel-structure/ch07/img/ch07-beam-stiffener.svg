@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310">
+  <rect width="640" height="310" fill="#FFFFFF"/>
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第7章 梁图解：焊接工字形梁截面与腹板加劲肋配置原则</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Cross-section of I-beam -->
+  <text x="20" y="54" font-size="12.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 焊接工字形梁截面参数</text>
+
+  <!-- I-beam section -->
+  <rect x="75" y="75" width="120" height="14" fill="#DCE6FF" stroke="#13202C" stroke-width="1.8"/>
+  <rect x="130" y="89" width="10" height="140" fill="#EEF2F6" stroke="#13202C" stroke-width="1.8"/>
+  <rect x="75" y="229" width="120" height="14" fill="#DCE6FF" stroke="#13202C" stroke-width="1.8"/>
+
+  <!-- Longitudinal stiffeners on web (one on each side at ~1/4 from top) -->
+  <rect x="108" y="122" width="22" height="6" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.5"/>
+  <rect x="140" y="122" width="22" height="6" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.5"/>
+  <text x="167" y="129" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">纵向加劲肋</text>
+
+  <!-- Dimensions h, h0, bf, tw, t1 -->
+  <line x1="56" y1="75" x2="56" y2="243" stroke="#4E6072" stroke-width="1.2"/>
+  <line x1="50" y1="75" x2="62" y2="75" stroke="#4E6072" stroke-width="1"/>
+  <line x1="50" y1="243" x2="62" y2="243" stroke="#4E6072" stroke-width="1"/>
+  <text x="48" y="163" font-size="11.5" font-weight="bold" fill="#13202C" text-anchor="end" font-family="sans-serif">h</text>
+
+  <line x1="208" y1="89" x2="208" y2="229" stroke="#1B4FD8" stroke-width="1.2"/>
+  <line x1="202" y1="89" x2="214" y2="89" stroke="#1B4FD8" stroke-width="1"/>
+  <line x1="202" y1="229" x2="214" y2="229" stroke="#1B4FD8" stroke-width="1"/>
+  <text x="215" y="163" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">h_0</text>
+
+  <line x1="75" y1="258" x2="195" y2="258" stroke="#4E6072" stroke-width="1.2"/>
+  <line x1="75" y1="252" x2="75" y2="264" stroke="#4E6072" stroke-width="1"/>
+  <line x1="195" y1="252" x2="195" y2="264" stroke="#4E6072" stroke-width="1"/>
+  <text x="135" y="273" font-size="11.5" font-weight="bold" fill="#13202C" text-anchor="middle" font-family="sans-serif">b_f (外伸 b=(b_f-t_w)/2)</text>
+
+  <text x="135" y="294" font-size="10.5" fill="#4E6072" text-anchor="middle" font-family="sans-serif">受压翼缘厚 t_1，腹板厚 t_w</text>
+
+  <!-- Divider -->
+  <line x1="258" y1="45" x2="258" y2="298" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Right: Elevation of Beam with Stiffeners -->
+  <text x="274" y="54" font-size="12.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 梁腹板加劲肋布置立面图 (弯曲 + 剪切 + 局部压应力)</text>
+
+  <!-- Beam elevation -->
+  <!-- Top flange -->
+  <rect x="285" y="92" width="320" height="12" fill="#DCE6FF" stroke="#13202C" stroke-width="1.8"/>
+  <!-- Web -->
+  <rect x="285" y="104" width="320" height="114" fill="#F8FAFC" stroke="#13202C" stroke-width="1.6"/>
+  <!-- Bottom flange -->
+  <rect x="285" y="218" width="320" height="12" fill="#DCE6FF" stroke="#13202C" stroke-width="1.8"/>
+
+  <!-- Bearing stiffeners at ends (x=289, x=595) -->
+  <rect x="287" y="104" width="10" height="114" fill="#13202C"/>
+  <rect x="593" y="104" width="10" height="114" fill="#13202C"/>
+
+  <!-- Supports -->
+  <polygon points="292,230 282,246 302,246" fill="none" stroke="#13202C" stroke-width="1.8"/>
+  <polygon points="598,230 588,246 608,246" fill="none" stroke="#13202C" stroke-width="1.8"/>
+
+  <!-- Transverse stiffeners -->
+  <rect x="372" y="104" width="6" height="114" fill="#1B4FD8"/>
+  <rect x="462" y="104" width="6" height="114" fill="#1B4FD8"/>
+  <rect x="538" y="104" width="6" height="114" fill="#1B4FD8"/>
+
+  <!-- Longitudinal stiffener at ~1/4 h0 from top -->
+  <rect x="297" y="131" width="296" height="5" fill="#B85D19"/>
+
+  <!-- Short stiffener between transverse stiffeners under concentrated load -->
+  <rect x="417" y="104" width="5" height="27" fill="#0F766E"/>
+  <!-- Concentrated load arrow at x=419 -->
+  <line x1="419" y1="64" x2="419" y2="85" stroke="#B85D19" stroke-width="2.2"/>
+  <polygon points="415,83 419,92 423,83" fill="#B85D19"/>
+  <text x="427" y="77" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">F (局部压)</text>
+
+  <!-- Labels & arrows -->
+  <text x="315" y="156" font-size="10.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">横向加劲肋</text>
+  <text x="315" y="170" font-size="10" fill="#4E6072" font-family="sans-serif">(抗剪为主)</text>
+
+  <text x="480" y="126" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">纵向加劲肋 (抗弯，距受压翼缘 h_0/5~h_0/4)</text>
+  <text x="427" y="118" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">短加劲肋</text>
+  <text x="275" y="261" font-size="10.5" font-weight="bold" fill="#13202C" font-family="sans-serif">支承加劲肋</text>
+
+  <!-- Bottom summary thresholds -->
+  <rect x="274" y="268" width="346" height="32" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="282" y="282" font-size="10.5" fill="#13202C" font-family="sans-serif">腹板高厚比限值：h_0/t_w ≤ 80ε_k 可不设(仅按构造在支座/集中力处设)；</text>
+  <text x="282" y="295" font-size="10.5" fill="#B85D19" font-weight="bold" font-family="sans-serif">&gt;80ε_k 设横向；&gt;170ε_k 需增设纵向加劲肋；&gt;250ε_k 需调整腹板厚度。</text>
+</svg>

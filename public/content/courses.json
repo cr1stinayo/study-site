@@ -1,0 +1,16 @@
+[
+  {
+    "id": "structural-mechanics",
+    "name": "结构力学Ⅱ",
+    "color": "#1B4FD8",
+    "icon": "📐",
+    "examDate": "2027-01-08"
+  },
+  {
+    "id": "steel-structure",
+    "name": "钢结构原理",
+    "color": "#B85D19",
+    "icon": "🏗️",
+    "examDate": "2027-01-10"
+  }
+]

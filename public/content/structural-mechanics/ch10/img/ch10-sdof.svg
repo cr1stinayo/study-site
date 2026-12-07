@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270">
+  <rect width="640" height="270" fill="#FFFFFF"/>
+  <text x="20" y="26" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">单自由度刚架与无阻尼受迫振动动力系数曲线（提纲一-20, 23）</text>
+
+  <!-- Left: Rigid Beam Frame (EI=inf) -->
+  <g transform="translate(20, 44)">
+    <text x="10" y="16" font-size="12" font-weight="bold" fill="#1B4FD8">横梁刚度 EI=∞ 刚架</text>
+    <!-- Beam -->
+    <rect x="45" y="42" width="160" height="8" fill="#13202C"/>
+    <!-- Left column (fixed-fixed): 12i/h^3 -->
+    <line x1="55" y1="50" x2="55" y2="150" stroke="#13202C" stroke-width="2.5"/>
+    <line x1="38" y1="150" x2="72" y2="150" stroke="#13202C" stroke-width="2.5"/>
+    <!-- Right column (fixed-hinge): 3i/h^3 -->
+    <line x1="195" y1="50" x2="195" y2="142" stroke="#13202C" stroke-width="2.5"/>
+    <polygon points="195,142 186,156 204,156" fill="none" stroke="#13202C" stroke-width="2"/>
+    <line x1="180" y1="156" x2="210" y2="156" stroke="#13202C" stroke-width="2"/>
+    <!-- Mass & Load -->
+    <text x="125" y="34" font-size="12" fill="#13202C" text-anchor="middle" font-weight="bold">总质量 m (EI_梁=∞)</text>
+    <line x1="8" y1="46" x2="40" y2="46" stroke="#C93B2B" stroke-width="2"/>
+    <polygon points="44,46 35,42 35,50" fill="#C93B2B"/>
+    <text x="10" y="36" font-size="11" fill="#C93B2B">F_P sin θt</text>
+    <text x="20" y="106" font-size="11" fill="#1B4FD8">k1=12i/h³</text>
+    <text x="136" y="106" font-size="11" fill="#B85D19">k2=3i/h³</text>
+    <text x="120" y="184" font-size="12" fill="#13202C" text-anchor="middle" font-weight="bold">总侧移刚度 k = k1 + k2</text>
+    <text x="120" y="204" font-size="12" fill="#1B4FD8" text-anchor="middle">ω = √(k / m)</text>
+  </g>
+
+  <!-- Right: Magnification factor curve mu vs theta/omega -->
+  <g transform="translate(290, 44)">
+    <text x="0" y="16" font-size="12" font-weight="bold" fill="#13202C">位移动力系数 μ = 1 / (1 - θ²/ω²)</text>
+    <!-- Axes -->
+    <line x1="30" y1="140" x2="310" y2="140" stroke="#13202C" stroke-width="1.5"/>
+    <line x1="30" y1="30" x2="30" y2="205" stroke="#13202C" stroke-width="1.5"/>
+    <!-- Resonance asymptote at x = 150 (theta/omega = 1) -->
+    <line x1="150" y1="30" x2="150" y2="205" stroke="#C93B2B" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <!-- Resonance zone shading 0.75 to 1.25 -->
+    <rect x="120" y="30" width="60" height="175" fill="#C93B2B" fill-opacity="0.08"/>
+    <text x="150" y="216" font-size="11" fill="#C93B2B" text-anchor="middle">共振区 0.75 &lt; θ/ω &lt; 1.25</text>
+
+    <!-- Curve branch 1 (0 to <1): starts at (30, 115) [mu=1], goes up to (138, 34) -->
+    <path d="M 30,115 Q 112,110 138,34" fill="none" stroke="#1B4FD8" stroke-width="2.5"/>
+    <!-- Curve branch 2 (>1): from (162, 200) up towards 140 asymptotically -->
+    <path d="M 162,200 Q 190,148 300,143" fill="none" stroke="#1B4FD8" stroke-width="2.5"/>
+    <text x="16" y="118" font-size="11" fill="#13202C">1</text>
+    <text x="16" y="144" font-size="11" fill="#13202C">0</text>
+    <text x="295" y="156" font-size="11" fill="#13202C">θ/ω</text>
+    <text x="78" y="88" font-size="11" fill="#1B4FD8">μ &gt; 1 (同向)</text>
+    <text x="220" y="176" font-size="11" fill="#1B4FD8">μ &lt; 0 (反向)</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" fill="#FFFFFF"/>
+  <text x="20" y="26" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">先处理法结点位移编码与定向/铰结点处理示例（提纲一-13 / 二-3）</text>
+
+  <!-- Example A: Continuous Beam (忽略轴向变形) -->
+  <text x="20" y="54" font-size="13" font-weight="bold" fill="#1B4FD8">(a) 三跨连续梁（不计轴向变形，自由度仅转角：总码 1, 2, 3, 4）</text>
+  <line x1="60" y1="92" x2="540" y2="92" stroke="#13202C" stroke-width="2.5"/>
+  <!-- Supports -->
+  <polygon points="60,92 50,108 70,108" fill="none" stroke="#13202C" stroke-width="2"/>
+  <polygon points="220,92 210,108 230,108" fill="none" stroke="#13202C" stroke-width="2"/>
+  <polygon points="380,92 370,108 390,108" fill="none" stroke="#13202C" stroke-width="2"/>
+  <polygon points="540,92 530,108 550,108" fill="none" stroke="#13202C" stroke-width="2"/>
+  <!-- Labels -->
+  <g font-size="12" fill="#13202C" text-anchor="middle">
+    <text x="60" y="80" fill="#1B4FD8" font-weight="bold">θ1 (1)</text>
+    <text x="220" y="80" fill="#1B4FD8" font-weight="bold">θ2 (2)</text>
+    <text x="380" y="80" fill="#1B4FD8" font-weight="bold">θ3 (3)</text>
+    <text x="540" y="80" fill="#1B4FD8" font-weight="bold">θ4 (4)</text>
+    <text x="140" y="114" fill="#4E6072">单元① λ={1, 2}ᵀ</text>
+    <text x="300" y="114" fill="#4E6072">单元② λ={2, 3}ᵀ</text>
+    <text x="460" y="114" fill="#4E6072">单元③ λ={3, 4}ᵀ</text>
+  </g>
+
+  <!-- Example B: Portal Frame with hinge / directional support (先处理法不计轴向变形) -->
+  <text x="20" y="152" font-size="13" font-weight="bold" fill="#B85D19">(b) 含铰结点 C 的刚架（不计轴向变形，2024级例题风格编码）</text>
+  <!-- Frame A(fixed bottom left) - B(top left) - C(hinge top right) - D(fixed bottom right) -->
+  <g stroke="#13202C" stroke-width="2.5" fill="none">
+    <line x1="120" y1="245" x2="120" y2="180"/>
+    <line x1="120" y1="180" x2="340" y2="180"/>
+    <line x1="340" y1="180" x2="340" y2="245"/>
+    <!-- Fixed supports A & D -->
+    <line x1="100" y1="245" x2="140" y2="245"/>
+    <line x1="320" y1="245" x2="360" y2="245"/>
+    <!-- Hinge at C -->
+    <circle cx="340" cy="180" r="5" fill="#FFFFFF" stroke="#B85D19" stroke-width="2.5"/>
+  </g>
+  <g font-size="12" fill="#13202C">
+    <text x="102" y="258">A(0,0,0)</text>
+    <text x="322" y="258">D(0,0,0)</text>
+    <text x="90" y="175" fill="#1B4FD8" font-weight="bold">B: Δ1(水平), θ2(转角)</text>
+    <text x="352" y="176" fill="#B85D19" font-weight="bold">C(铰): 共用水平码 1；</text>
+    <text x="352" y="194" fill="#B85D19" font-weight="bold">BC端转角码 3，CD端转角码 4（异码！）</text>
+    <text x="352" y="216" fill="#4E6072">不计轴向变形：竖向位移均为 0</text>
+    <text x="352" y="234" fill="#4E6072">各杆水平线位移相等 → B、C 共用水平码 1</text>
+  </g>
+  <!-- Arrows for Δ1 -->
+  <line x1="220" y1="168" x2="256" y2="168" stroke="#1B4FD8" stroke-width="2"/>
+  <polygon points="260,168 250,164 250,172" fill="#1B4FD8"/>
+  <text x="240" y="162" font-size="11" fill="#1B4FD8" text-anchor="middle">1 (整体水平侧移)</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270">
+  <rect width="640" height="270" fill="#FFFFFF"/>
+  <text x="20" y="26" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">两自由度剪切型刚架层间侧移刚度与主振型示意（提纲一-25, 26）</text>
+
+  <!-- Two-story shear frame -->
+  <g transform="translate(20, 46)">
+    <text x="90" y="14" font-size="12" font-weight="bold" fill="#13202C" text-anchor="middle">两层刚架模型</text>
+    <!-- Columns -->
+    <line x1="40" y1="40" x2="40" y2="176" stroke="#13202C" stroke-width="2.5"/>
+    <line x1="140" y1="40" x2="140" y2="176" stroke="#13202C" stroke-width="2.5"/>
+    <!-- Base -->
+    <line x1="25" y1="176" x2="155" y2="176" stroke="#13202C" stroke-width="3"/>
+    <!-- Floor 2 (top) -->
+    <rect x="34" y="34" width="112" height="10" fill="#1B4FD8"/>
+    <text x="155" y="43" font-size="12" fill="#1B4FD8" font-weight="bold">m2, y2</text>
+    <!-- Floor 1 (mid) -->
+    <rect x="34" y="102" width="112" height="10" fill="#1B4FD8"/>
+    <text x="155" y="111" font-size="12" fill="#1B4FD8" font-weight="bold">m1, y1</text>
+
+    <text x="90" y="76" font-size="12" fill="#4E6072" text-anchor="middle">层间刚度 k2</text>
+    <text x="90" y="148" font-size="12" fill="#4E6072" text-anchor="middle">层间刚度 k1</text>
+
+    <text x="95" y="200" font-size="12" fill="#13202C" text-anchor="middle" font-weight="bold">
+      k11 = k1 + k2, k12 = -k2, k22 = k2
+    </text>
+  </g>
+
+  <!-- Mode 1 -->
+  <g transform="translate(270, 46)">
+    <text x="70" y="14" font-size="12" font-weight="bold" fill="#177A48" text-anchor="middle">第一主振型 (ω1 较低)</text>
+    <line x1="50" y1="36" x2="50" y2="176" stroke="#B8C4D0" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M 50,176 Q 60,140 82,107 Q 96,70 116,39" fill="none" stroke="#177A48" stroke-width="2.5"/>
+    <circle cx="82" cy="107" r="4" fill="#177A48"/>
+    <circle cx="116" cy="39" r="4" fill="#177A48"/>
+    <line x1="50" y1="107" x2="82" y2="107" stroke="#177A48" stroke-width="1.5"/>
+    <line x1="50" y1="39" x2="116" y2="39" stroke="#177A48" stroke-width="1.5"/>
+    <text x="122" y="44" font-size="11" fill="#177A48">A21</text>
+    <text x="88" y="111" font-size="11" fill="#177A48">A11</text>
+    <text x="70" y="198" font-size="11" fill="#4E6072" text-anchor="middle">同向振动（无节点）</text>
+  </g>
+
+  <!-- Mode 2 -->
+  <g transform="translate(450, 46)">
+    <text x="70" y="14" font-size="12" font-weight="bold" fill="#B85D19" text-anchor="middle">第二主振型 (ω2 较高)</text>
+    <line x1="70" y1="36" x2="70" y2="176" stroke="#B8C4D0" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M 70,176 Q 94,142 108,107 Q 90,72 34,39" fill="none" stroke="#B85D19" stroke-width="2.5"/>
+    <circle cx="108" cy="107" r="4" fill="#B85D19"/>
+    <circle cx="34" cy="39" r="4" fill="#B85D19"/>
+    <line x1="70" y1="107" x2="108" y2="107" stroke="#B85D19" stroke-width="1.5"/>
+    <line x1="70" y1="39" x2="34" y2="39" stroke="#B85D19" stroke-width="1.5"/>
+    <text x="14" y="44" font-size="11" fill="#B85D19">A22</text>
+    <text x="114" y="111" font-size="11" fill="#B85D19">A12</text>
+    <text x="70" y="198" font-size="11" fill="#4E6072" text-anchor="middle">反向振动（m1 A11 A12 + m2 A21 A22 = 0）</text>
+  </g>
+</svg>

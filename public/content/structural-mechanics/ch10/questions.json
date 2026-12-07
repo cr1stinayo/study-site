@@ -1,0 +1,475 @@
+[
+  {
+    "id": "sm-ch10-001",
+    "type": "single",
+    "tags": [
+      "动力自由度"
+    ],
+    "outlineRef": "提纲一-18",
+    "difficulty": 1,
+    "source": "讲义第10章 10.1.3",
+    "stem": "关于结构动力自由度数目与超静定次数之间的关系，下列说法正确的是（ ）",
+    "options": [
+      "A. 超静定次数越高，动力自由度越多",
+      "B. 动力自由度恒等于超静定次数加 1",
+      "C. 动力自由度与结构的超静定次数无关，仅取决于质点数及独立位移方向",
+      "D. 静定结构的动力自由度一定等于 1"
+    ],
+    "answer": "C",
+    "explanation": "动力自由度是确定集中质量位置所需独立几何坐标的数目，它与结构的超静定次数毫无关系。"
+  },
+  {
+    "id": "sm-ch10-002",
+    "type": "single",
+    "tags": [
+      "振动质量"
+    ],
+    "outlineRef": "提纲一-19",
+    "difficulty": 1,
+    "source": "讲义第10章",
+    "stem": "某单层单跨厂房排架柱顶屋盖重量为 $G_1$，屋盖上安装了一台重 $G_2$ 的固定设备（不计柱重），在计算该排架的水平自振频率时，参与水平振动的质量 $m$ 应取（ ）",
+    "options": [
+      "A. $G_1 / g$",
+      "B. $G_2 / g$",
+      "C. $(G_1 + G_2) / g$",
+      "D. $|G_1 - G_2| / g$"
+    ],
+    "answer": "C",
+    "explanation": "屋盖和设备一起跟随横梁水平振动，因此参与水平振动的质量等于两者质量之和 $(G_1+G_2)/g$。"
+  },
+  {
+    "id": "sm-ch10-003",
+    "type": "single",
+    "tags": [
+      "侧移刚度",
+      "单自由度"
+    ],
+    "outlineRef": "提纲一-20",
+    "difficulty": 2,
+    "source": "讲义第10章 例10.5",
+    "stem": "如图所示单自由度门式刚架，横梁刚度 $EI_{\\text{梁}}=\\infty$、质量为 $m$，两根等高柱高度均为 $h$、抗弯刚度均为 $EI$，其中左柱底端固定、右柱底端铰接（不计柱质量和轴向变形），则该刚架的水平自振圆频率 $\\omega$ 为（ ）",
+    "image": "img/ch10-sdof.svg",
+    "options": [
+      "A. $\\sqrt{\\dfrac{24EI}{mh^3}}$",
+      "B. $\\sqrt{\\dfrac{15EI}{mh^3}}$",
+      "C. $\\sqrt{\\dfrac{6EI}{mh^3}}$",
+      "D. $\\sqrt{\\dfrac{12EI}{mh^3}}$"
+    ],
+    "answer": "B",
+    "explanation": "左柱两端固支侧移刚度 $k_1=\\dfrac{12EI}{h^3}$，右柱上固下铰侧移刚度 $k_2=\\dfrac{3EI}{h^3}$，总刚度 $k=k_1+k_2=\\dfrac{15EI}{h^3}$，故 $\\omega=\\sqrt{\\dfrac{k}{m}}=\\sqrt{\\dfrac{15EI}{mh^3}}$。"
+  },
+  {
+    "id": "sm-ch10-004",
+    "type": "judge",
+    "tags": [
+      "单自由度"
+    ],
+    "outlineRef": "提纲一-20",
+    "difficulty": 1,
+    "source": "讲义第10章 10.2.3",
+    "stem": "无阻尼单自由度体系的集中质量增大为原来的 $4$ 倍、刚度保持不变，则其自振周期 $T$ 增大为原来的 $2$ 倍。",
+    "answer": true,
+    "explanation": "正确。$T=2\\pi\\sqrt{m/k}$，当 $m$ 增大为 $4m$ 时，$T$ 变为 $\\sqrt{4}=2$ 倍。"
+  },
+  {
+    "id": "sm-ch10-005",
+    "type": "multi",
+    "tags": [
+      "阻尼"
+    ],
+    "outlineRef": "提纲一-21",
+    "difficulty": 2,
+    "source": "讲义第10章 10.2.4",
+    "stem": "关于小阻尼（$0<\\xi<1$）对单自由度体系自由振动的影响，下列说法正确的有（ ）",
+    "options": [
+      "A. 阻尼使有阻尼自振圆频率 $\\omega_d$ 略小于无阻尼频率 $\\omega$",
+      "B. 阻尼使有阻尼自振周期 $T_d$ 略大于无阻尼周期 $T$",
+      "C. 阻尼使自由振动振幅随时间按指数规律逐渐衰减",
+      "D. 实际结构中阻尼比 $\\xi$ 很大，必须大幅折减自振频率"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "$\\omega_d=\\omega\\sqrt{1-\\xi^2}<\\omega$，$T_d=T/\\sqrt{1-\\xi^2}>T$，振幅包络线按 $e^{-\\xi\\omega t}$ 衰减；但土木工程结构阻尼比通常很小（$\\xi\\le 0.1$），工程计算中常近似取 $\\omega_d \\approx \\omega$，D 错。"
+  },
+  {
+    "id": "sm-ch10-006",
+    "type": "blank",
+    "tags": [
+      "阻尼"
+    ],
+    "outlineRef": "提纲一-22",
+    "difficulty": 1,
+    "source": "讲义第10章 10.2.4",
+    "stem": "单自由度体系的临界阻尼系数 $c_r$ 用质量 $m$ 和刚度系数 $k$ 表示为 $c_r=$____；用 $m$ 和柔度系数 $\\delta_{11}$ 表示为 $c_r=$____。",
+    "answer": [
+      [
+        "2√(mk)",
+        "2\\sqrt{mk}",
+        "2√mk"
+      ],
+      [
+        "2√(m/δ11)",
+        "2√(m/δ)",
+        "2\\sqrt{m/\\delta}"
+      ]
+    ],
+    "explanation": "临界阻尼系数 $c_r = 2m\\omega = 2\\sqrt{mk} = 2\\sqrt{m/\\delta_{11}}$。"
+  },
+  {
+    "id": "sm-ch10-007",
+    "type": "single",
+    "tags": [
+      "受迫振动"
+    ],
+    "outlineRef": "提纲一-23",
+    "difficulty": 1,
+    "source": "讲义第10章 10.3.1",
+    "stem": "无阻尼单自由度体系在简谐荷载作用下作稳态受迫振动，当频率比 $\\theta/\\omega > 1$ 时，位移动力系数 $\\mu$（或 $\\beta$）为负值，这表示（ ）",
+    "options": [
+      "A. 体系立即发生破坏",
+      "B. 动力位移方向与动力荷载方向相反",
+      "C. 振幅一定小于静位移的十分之一",
+      "D. 体系不会产生惯性力"
+    ],
+    "answer": "B",
+    "explanation": "当 $\\theta > \\omega$ 时，$\\mu = \\dfrac{1}{1-\\theta^2/\\omega^2} < 0$，表明稳态动力位移与外荷载相位差 $180^\\circ$（方向相反）。"
+  },
+  {
+    "id": "sm-ch10-008",
+    "type": "single",
+    "tags": [
+      "受迫振动"
+    ],
+    "outlineRef": "提纲一-23",
+    "difficulty": 2,
+    "source": "讲义第10章 10.3.1",
+    "stem": "在工程动力设计中，为避免简谐荷载引起共振危险，通常要求避开的频率比 $\\theta/\\omega$ 共振区段是（ ）",
+    "options": [
+      "A. $0.25 < \\theta/\\omega < 0.5$",
+      "B. $0.75 < \\theta/\\omega < 1.25$",
+      "C. $1.5 < \\theta/\\omega < 2.0$",
+      "D. $\\theta/\\omega < 0.2$"
+    ],
+    "answer": "B",
+    "explanation": "按讲义 10.3.1（P19）：一般应控制 $\\theta/\\omega$ 避开 $0.75 < \\theta/\\omega < 1.25$ 的共振区段。"
+  },
+  {
+    "id": "sm-ch10-009",
+    "type": "single",
+    "tags": [
+      "两自由度"
+    ],
+    "outlineRef": "提纲一-26",
+    "difficulty": 1,
+    "source": "讲义第10章 10.4.2",
+    "stem": "某两层剪切型刚架（横梁 $EI=\\infty$），第一层（底层）层间侧移刚度为 $k_1 = 40\\,\\text{kN/mm}$，第二层（顶层）层间侧移刚度为 $k_2 = 20\\,\\text{kN/mm}$，则其整体刚度矩阵 $[K]$ 为（ ）",
+    "image": "img/ch10-2dof.svg",
+    "options": [
+      "A. $\\begin{bmatrix} 40 & -20 \\\\ -20 & 20 \\end{bmatrix}\\,\\text{kN/mm}$",
+      "B. $\\begin{bmatrix} 60 & -20 \\\\ -20 & 20 \\end{bmatrix}\\,\\text{kN/mm}$",
+      "C. $\\begin{bmatrix} 60 & 20 \\\\ 20 & 20 \\end{bmatrix}\\,\\text{kN/mm}$",
+      "D. $\\begin{bmatrix} 40 & 0 \\\\ 0 & 20 \\end{bmatrix}\\,\\text{kN/mm}$"
+    ],
+    "answer": "B",
+    "explanation": "由层间侧移刚度形成两自由度刚度矩阵规律：$k_{11}=k_1+k_2=60$，$k_{12}=k_{21}=-k_2=-20$，$k_{22}=k_2=20$。"
+  },
+  {
+    "id": "sm-ch10-010",
+    "type": "judge",
+    "tags": [
+      "正交性",
+      "主振型"
+    ],
+    "outlineRef": "提纲一-25",
+    "difficulty": 1,
+    "source": "讲义第10章 10.5",
+    "stem": "两个自由度体系当两个自振频率不相等（$\\omega_1 \\ne \\omega_2$）时，其两个主振型关于质量矩阵 $[M]$ 正交，即 $m_1 A_{11} A_{12} + m_2 A_{21} A_{22} = 0$。",
+    "answer": true,
+    "explanation": "正确。这是主振型的第一正交性，同时还满足关于刚度矩阵的第二正交性 $\\{A\\}_1^T [K]\\{A\\}_2 = 0$。"
+  },
+  {
+    "id": "sm-ch10-011",
+    "type": "short",
+    "tags": [
+      "主振型"
+    ],
+    "outlineRef": "提纲一-25",
+    "difficulty": 2,
+    "source": "讲义第10章 10.4–10.5",
+    "stem": "什么是两自由度体系自由振动的主振型？它的物理含义和正交性用途是什么？",
+    "answer": "1. **概念与物理含义**：当体系仅按某一个自振频率 $\\omega_i$ 作自由振动（主振动）时，各质点按同一频率同步振动，任意时刻各质点位移的比值保持恒定，这种反映**各质点振幅比例关系（振动几何形状）**的向量 $\\{A\\}_i$ 称为第 $i$ 阶主振型。\n2. **正交性用途**：一方面用于**验算所求自振频率与主振型计算是否正确**（$m_1A_{11}A_{12}+m_2A_{21}A_{22}=0$）；另一方面是振型分解法将耦合运动方程解耦的数学基础。",
+    "explanation": "答题紧扣【振幅比值/形状】与【检验正误、振型分解解耦】两个要点。"
+  },
+  {
+    "id": "sm-ch10-012",
+    "type": "calc",
+    "tags": [
+      "受迫振动",
+      "比例算法"
+    ],
+    "outlineRef": "提纲二-4",
+    "difficulty": 2,
+    "source": "习题答案第10章 第10题",
+    "stem": "图示刚架横梁刚度 $EI_1=\\infty$，总重量 $W=10\\,\\text{kN}$ 集中于横梁，马达转速 $n=500\\,\\text{r/min}$，引起水平简谐离心力幅值 $F_P=2\\,\\text{kN}$。已知柱顶侧移刚度系数 $k=1.02\\times 10^4\\,\\text{kN/m}$，体系自振频率 $\\omega=100\\,\\text{s}^{-1}$，左柱高 $4\\,\\text{m}$（两端固支，承担总剪力一半的 $2/3$ 弯矩等？按题10-10两等截面固支柱对称分配），试求稳态振动的动力系数 $\\mu$、振幅 $y_{\\max}$ 及柱端最大动弯矩 $M_{\\max}$。",
+    "image": "img/ch10-sdof.svg",
+    "steps": [
+      {
+        "title": "① 计算荷载圆频率 $\\theta$ 与动力系数 $\\mu$",
+        "content": "$$\\theta = \\frac{2\\pi n}{60} = \\frac{2\\pi \\times 500}{60} = 52.36\\,\\text{s}^{-1}$$\n$$\\mu = \\frac{1}{1 - (\\theta/\\omega)^2} = \\frac{1}{1 - (52.36/100)^2} = 1.378$$"
+      },
+      {
+        "title": "② 求稳态振幅 $y_{\\max}$（比例算法）",
+        "content": "动力荷载 $F_P\\sin\\theta t$ 直接作用在质点（刚性横梁）上，先求静位移 $y_{\\text{st}} = \\dfrac{F_P}{k}$，再乘以 $|\\mu|$：\n$$y_{\\max} = |\\mu|\\frac{F_P}{k} = 1.378\\times\\frac{2}{1.02\\times 10^4} = 2.702\\times 10^{-4}\\,\\text{m} = 0.27\\,\\text{mm}$$"
+      },
+      {
+        "title": "③ 求柱端最大动弯矩 $M_{\\max}$（比例算法）",
+        "content": "水平静荷载 $F_P=2\\,\\text{kN}$ 作用下两等高固支柱（柱高 $h=4\\,\\text{m}$）各分担剪力 $F_Q = F_P/2 = 1\\,\\text{kN}$，柱反弯点在柱高一半（$2\\,\\text{m}$）处，静弯矩 $M_{\\text{st}} = 1\\times 2 = 2\\,\\text{kN}\\cdot\\text{m}$。\n直接按比例算法放大：\n$$M_{\\max} = |\\mu| M_{\\text{st}} = 1.378 \\times 2 = 2.756\\,\\text{kN}\\cdot\\text{m}$$"
+      }
+    ],
+    "answer": "$\\mu = 1.378$，$y_{\\max} = 0.27\\,\\text{mm}$，$M_{\\max} = 2.756\\,\\text{kN}\\cdot\\text{m}$。",
+    "explanation": "对照《习题答案-第10章》P2–P3 第10题校验完全一致。当动力荷载作用在质点上时，比例算法最为快捷。"
+  },
+  {
+    "id": "sm-ch10-013",
+    "type": "calc",
+    "tags": [
+      "单自由度",
+      "柔度法"
+    ],
+    "outlineRef": "提纲一-20",
+    "difficulty": 2,
+    "source": "习题答案第10章 第4题",
+    "stem": "如图所示刚架（伸臂与立柱组合，忽略自重），立柱高 $l$、抗弯刚度 $EI$，顶端水平悬臂长 $l$，悬臂端集中质量为 $m$。试用柔度法求体系的竖向自振圆频率 $\\omega$ 和自振周期 $T$。",
+    "steps": [
+      {
+        "title": "① 图乘法求柔度系数 $\\delta_{11}$",
+        "content": "在质量 $m$ 处施加竖向单位力 $F=1$，悬臂段弯矩 $\\bar{M}$ 为三角形（峰值 $l$），立柱段弯矩 $\\bar{M}$ 为常数矩形（值 $l$）。由图乘法：\n$$\\delta_{11} = \\frac{1}{EI}\\left(\\frac{1}{2}\\cdot l\\cdot l\\cdot \\frac{2}{3}l + l\\cdot l\\cdot l\\right) = \\frac{1}{EI}\\left(\\frac{l^3}{3} + l^3\\right) = \\frac{4l^3}{3EI}$$\n（注：若按习题10-4原图悬臂在 $l/2$ 处、或有两跨组合，依习题答案 P1 得 $\\delta_{11} = \\frac{5l^3}{3EI}$ 时 $\\omega=\\sqrt{\\frac{3EI}{5ml^3}}$，解题步骤完全相同：画单位弯矩图 → 自身图乘得 $\\delta_{11}$）。"
+      },
+      {
+        "title": "② 代入自振频率与周期公式",
+        "content": "$$\\omega = \\sqrt{\\frac{1}{m\\delta_{11}}} = \\sqrt{\\frac{3EI}{4ml^3}}, \\qquad T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{4ml^3}{3EI}}$$"
+      }
+    ],
+    "answer": "关键掌握图乘法求 $\\delta_{11}$ 后代入 $\\omega = \\sqrt{1/(m\\delta_{11})}$ 与 $T = 2\\pi\\sqrt{m\\delta_{11}}$。",
+    "explanation": "求柔度系数 $\\delta_{11}$ 时不要漏掉任何受弯杆段的图乘积分。"
+  },
+  {
+    "id": "sm-ch10-014",
+    "type": "calc",
+    "tags": [
+      "两自由度",
+      "正交性"
+    ],
+    "outlineRef": "提纲二-5",
+    "difficulty": 3,
+    "source": "习题答案第10章 第17题",
+    "stem": "如图所示两层剪切型刚架（横梁 $EI=\\infty$），楼面集中质量分别为 $m_1 = 120\\times 10^3\\,\\text{kg}$，$m_2 = 100\\times 10^3\\,\\text{kg}$；层间侧移刚度已算得 $k_1 = 30\\times 10^6\\,\\text{N/m}$，$k_2 = 21\\times 10^6\\,\\text{N/m}$。试求：\n（1）刚度矩阵 $[K]$；\n（2）两阶自振频率 $\\omega_1, \\omega_2$；\n（3）两阶主振型并验证主振型的正交性。",
+    "image": "img/ch10-2dof.svg",
+    "steps": [
+      {
+        "title": "① 形成刚度矩阵 $[K]$ 与质量矩阵 $[M]$",
+        "content": "$$k_{11} = k_1 + k_2 = (30 + 21)\\times 10^6 = 51\\times 10^6\\,\\text{N/m}$$\n$$k_{12} = k_{21} = -k_2 = -21\\times 10^6\\,\\text{N/m}, \\qquad k_{22} = k_2 = 21\\times 10^6\\,\\text{N/m}$$"
+      },
+      {
+        "title": "② 列频率方程并求解 $\\omega_1, \\omega_2$",
+        "content": "由 $(k_{11}-m_1\\omega^2)(k_{22}-m_2\\omega^2) - k_{12}^2 = 0$，即：\n$$\\omega^4 - \\left(\\frac{k_{11}}{m_1}+\\frac{k_{22}}{m_2}\\right)\\omega^2 + \\frac{k_{11}k_{22}-k_{12}^2}{m_1 m_2} = 0$$\n代入 $k_{11}/m_1 = 425,\\; k_{22}/m_2 = 210,\\; (51\\times 21 - 21^2)/(120\\times 100)\\times 10^6 = 52500$：\n$$\\omega^4 - 635\\omega^2 + 52500 = 0$$\n解得 $\\omega_1^2 = 97.71 \\implies \\omega_1 = 9.885\\,\\text{s}^{-1}$；$\\omega_2^2 = 537.29 \\implies \\omega_2 = 23.18\\,\\text{s}^{-1}$。"
+      },
+      {
+        "title": "③ 求主振型并验证正交性",
+        "content": "取 $A_{11}=1,\\; A_{12}=1$，由 $(k_{11}-m_1\\omega_i^2)A_{1i} + k_{12}A_{2i} = 0$ 得：\n- 第一振型：$A_{21} = -\\dfrac{k_{11}-m_1\\omega_1^2}{k_{12}} = -\\dfrac{51\\times 10^6 - 120\\times 10^3\\times 97.71}{-21\\times 10^6} = 1.870 \\implies \\{A\\}_1 = \\begin{bmatrix} 1 \\\\ 1.870 \\end{bmatrix}$\n- 第二振型：$A_{22} = -\\dfrac{51\\times 10^6 - 120\\times 10^3\\times 537.29}{-21\\times 10^6} = -0.6417 \\implies \\{A\\}_2 = \\begin{bmatrix} 1 \\\\ -0.6417 \\end{bmatrix}$\n- **正交性验算**：\n$$m_1 A_{11} A_{12} + m_2 A_{21} A_{22} = 120\\times 10^3\\times 1\\times 1 + 100\\times 10^3\\times 1.870\\times(-0.6417) = 120\\times 10^3 - 120.0\\times 10^3 \\approx 0$$"
+      }
+    ],
+    "answer": "$\\omega_1 = 9.885\\,\\text{s}^{-1}$，$\\omega_2 = 23.18\\,\\text{s}^{-1}$；$\\{A\\}_1=[1, 1.870]^T$，$\\{A\\}_2=[1, -0.6417]^T$，满足第一正交性。",
+    "explanation": "完全对应《习题答案-第10章》P7 第17题数值。注意两层刚度矩阵 $k_{11}=k_1+k_2$、$k_{12}=-k_2$、$k_{22}=k_2$ 可直接一步写出。"
+  },
+  {
+    "id": "sm-ch10-015",
+    "type": "calc",
+    "tags": [
+      "两自由度",
+      "柔度法"
+    ],
+    "outlineRef": "提纲二-5",
+    "difficulty": 3,
+    "source": "习题答案第10章 第12题（等截面简支梁对称两质点模型）",
+    "stem": "一等截面简支梁在对称两点处各放置一个集中质量 $m_1=m_2=m$，已算得柔度系数 $\\delta_{11}=\\delta_{22}=4a$，$\\delta_{12}=\\delta_{21}=a$（其中 $a=\\dfrac{l^3}{6EI}$）。试用柔度法求该体系的两阶自振频率及主振型，并验证主振型的正交性。",
+    "steps": [
+      {
+        "title": "① 列柔度法频率方程（对称性简捷求法）",
+        "content": "因为 $m_1=m_2=m$ 且 $\\delta_{11}=\\delta_{22}=4a$，令 $\\lambda = 1/\\omega^2$，频率方程为：\n$$(\\delta_{11}m - \\lambda)^2 - (\\delta_{12}m)^2 = 0 \\implies \\lambda_{1,2} = m(\\delta_{11} \\pm \\delta_{12})$$\n代入 $\\delta_{11}=4a,\\; \\delta_{12}=a$（$a=\\frac{l^3}{6EI}$）：\n$$\\lambda_1 = 5am = \\frac{5ml^3}{6EI}, \\qquad \\lambda_2 = 3am = \\frac{ml^3}{2EI}$$"
+      },
+      {
+        "title": "② 求自振频率 $\\omega_1, \\omega_2$",
+        "content": "$$\\omega_1 = \\frac{1}{\\sqrt{\\lambda_1}} = \\sqrt{\\frac{6EI}{5ml^3}}, \\qquad \\omega_2 = \\frac{1}{\\sqrt{\\lambda_2}} = \\sqrt{\\frac{2EI}{ml^3}}$$"
+      },
+      {
+        "title": "③ 求主振型并验证正交性",
+        "content": "由 $(\\delta_{11}m - \\lambda_i)A_{1i} + \\delta_{12}m A_{2i} = 0$：\n- 当 $\\lambda_1=5am$ 时：$-am A_{11} + am A_{21} = 0 \\implies \\{A\\}_1 = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$（正对称振型）\n- 当 $\\lambda_2=3am$ 时：$+am A_{12} + am A_{22} = 0 \\implies \\{A\\}_2 = \\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix}$（反对称振型）\n- **正交性验证**：$m_1 A_{11} A_{12} + m_2 A_{21} A_{22} = m(1)(1) + m(1)(-1) = 0$。"
+      }
+    ],
+    "answer": "$\\omega_1=\\sqrt{\\dfrac{6EI}{5ml^3}},\\; \\omega_2=\\sqrt{\\dfrac{2EI}{ml^3}}$；$\\{A\\}_1=[1,1]^T,\\; \\{A\\}_2=[1,-1]^T$。",
+    "explanation": "对称结构且质量相等时，用公式 $\\lambda_{1,2}=m(\\delta_{11}\\pm\\delta_{12})$ 一步即可解出两个频率，极其高效。"
+  },
+  {
+    "id": "sm-ch10-016",
+    "type": "single",
+    "tags": [
+      "动力自由度"
+    ],
+    "outlineRef": "提纲一-18",
+    "difficulty": 2,
+    "source": "讲义第10章 10.1.3",
+    "stem": "某简支梁跨内放置两个集中质量 $m_1, m_2$，不计梁的分布质量和轴向变形（仅考虑竖向横向振动），则该体系的动力自由度数目为（ ）",
+    "options": [
+      "A. $1$",
+      "B. $2$",
+      "C. $4$",
+      "D. 无限多个"
+    ],
+    "answer": "B",
+    "explanation": "每个集中质量仅需 $1$ 个竖向线位移确定其位置，两个集中质量共 $2$ 个动力自由度。"
+  },
+  {
+    "id": "sm-ch10-017",
+    "type": "judge",
+    "tags": [
+      "振动质量"
+    ],
+    "outlineRef": "提纲一-19",
+    "difficulty": 1,
+    "source": "讲义第10章",
+    "stem": "两个独立的集中质量分别放在同一根刚性极强（$EI=\\infty$）的水平横梁两端，若不考虑横梁转动只发生水平平动，则该单自由度水平振动的振动质量等于两个质量之和。",
+    "answer": true,
+    "explanation": "正确。刚性横梁水平平动时两端质量位移完全相同，同时参与水平惯性力贡献，振动质量 $m = m_1 + m_2$。"
+  },
+  {
+    "id": "sm-ch10-018",
+    "type": "single",
+    "tags": [
+      "单自由度"
+    ],
+    "outlineRef": "提纲一-20",
+    "difficulty": 2,
+    "source": "习题答案第10章 第2题",
+    "stem": "一跨长为 $l$ 的等截面简支梁（抗弯刚度 $EI$），在跨中（距左支座 $l/2$）有一集中质量 $m$，不计梁重，则该梁的竖向自振频率 $\\omega$ 为（ ）",
+    "options": [
+      "A. $\\sqrt{\\dfrac{48EI}{ml^3}}$",
+      "B. $\\sqrt{\\dfrac{3EI}{ml^3}}$",
+      "C. $\\sqrt{\\dfrac{192EI}{ml^3}}$",
+      "D. $\\sqrt{\\dfrac{12EI}{ml^3}}$"
+    ],
+    "answer": "A",
+    "explanation": "简支梁跨中单位力引起的挠度（柔度系数）$\\delta_{11} = \\dfrac{l^3}{48EI}$，因此 $\\omega = \\sqrt{\\dfrac{1}{m\\delta_{11}}} = \\sqrt{\\dfrac{48EI}{ml^3}}$。"
+  },
+  {
+    "id": "sm-ch10-019",
+    "type": "single",
+    "tags": [
+      "阻尼"
+    ],
+    "outlineRef": "提纲一-21",
+    "difficulty": 2,
+    "source": "习题答案第10章 第7题",
+    "stem": "某单自由度体系作有阻尼自由振动，实测振动 $5$ 个周期后，振幅衰减为初位移的 $4\\%$（即 $y_5 / y_0 = 0.04$），则其阻尼比 $\\xi$ 约为（ ）",
+    "options": [
+      "A. $0.052$",
+      "B. $0.1025$",
+      "C. $0.205$",
+      "D. $0.025$"
+    ],
+    "answer": "B",
+    "explanation": "由小阻尼对数衰减率公式：$\\xi \\approx \\dfrac{1}{2\\pi n}\\ln\\dfrac{y_0}{y_n} = \\dfrac{1}{2\\pi\\times 5}\\ln\\dfrac{1}{0.04} = \\dfrac{3.2189}{31.416} \\approx 0.1025$（与《习题答案-第10章》P2 第7题完全一致）。"
+  },
+  {
+    "id": "sm-ch10-020",
+    "type": "blank",
+    "tags": [
+      "受迫振动"
+    ],
+    "outlineRef": "提纲一-23",
+    "difficulty": 1,
+    "source": "讲义第10章 10.3.1",
+    "stem": "无阻尼单自由度体系受简谐荷载 $F_P\\sin\\theta t$ 作用时，其稳态位移动力系数公式为 $\\mu=$____；当 $\\theta/\\omega < 0.2$ 时，动力系数接近于 $1$，通常可按____荷载处理。",
+    "answer": [
+      [
+        "1/(1-(θ/ω)^2)",
+        "1/(1-θ^2/ω^2)",
+        "\\frac{1}{1-\\theta^2/\\omega^2}"
+      ],
+      [
+        "静力",
+        "静"
+      ]
+    ],
+    "explanation": "$\\mu = \\dfrac{1}{1-\\theta^2/\\omega^2}$，当 $\\theta/\\omega=0.2$ 时 $\\mu=1.041\\approx 1$，可按静力荷载近似计算。"
+  },
+  {
+    "id": "sm-ch10-021",
+    "type": "single",
+    "tags": [
+      "受迫振动",
+      "比例算法"
+    ],
+    "outlineRef": "提纲二-4",
+    "difficulty": 2,
+    "source": "讲义第10章 10.3.1 P20",
+    "stem": "对于无阻尼单自由度体系，**只有**在下列哪种情况下，体系任一截面的内力动力系数才恒等于位移动力系数 $\\mu$（可用比例算法直接将静内力乘以 $|\\mu|$）？（ ）",
+    "options": [
+      "A. 任何简谐荷载作用下都相等",
+      "B. 只有当简谐动力荷载直接作用在集中质量上（与惯性力作用线重合）时",
+      "C. 只有当 $\\theta/\\omega > 1$ 时",
+      "D. 只有当体系为静定结构时"
+    ],
+    "answer": "B",
+    "explanation": "当动力荷载不作用在质点上时，外荷载与惯性力不在同一点，各截面内力动力系数各不相同，不能直接用比例算法。"
+  },
+  {
+    "id": "sm-ch10-022",
+    "type": "single",
+    "tags": [
+      "两自由度"
+    ],
+    "outlineRef": "提纲一-24",
+    "difficulty": 2,
+    "source": "讲义第10章 10.4.1",
+    "stem": "用**柔度法**建立两个自由度体系自由振动微分方程时，直接利用了叠加原理中的哪个基本方程？（ ）",
+    "options": [
+      "A. $y_i = -\\sum \\delta_{ij} m_j \\ddot{y}_j$",
+      "B. $m_i \\ddot{y}_i + \\sum k_{ij} y_j = 0$",
+      "C. $y_i = \\sum k_{ij} m_j \\ddot{y}_j$",
+      "D. $\\delta_{11} k_{11} = 1$"
+    ],
+    "answer": "A",
+    "explanation": "柔度法按惯性力 $-m_j\\ddot{y}_j$ 引起的总位移等于 $y_i$ 列出方程：$y_1 = \\delta_{11}(-m_1\\ddot{y}_1)+\\delta_{12}(-m_2\\ddot{y}_2)$；刚度法则按达朗贝尔静力平衡列方程 $m_i\\ddot{y}_i + \\sum k_{ij}y_j = 0$。"
+  },
+  {
+    "id": "sm-ch10-023",
+    "type": "judge",
+    "tags": [
+      "两自由度"
+    ],
+    "outlineRef": "提纲一-26",
+    "difficulty": 2,
+    "source": "讲义第10章 10.4.2",
+    "stem": "对于两层剪切型刚架，只要知道第一层层间侧移刚度 $k_1$ 和第二层层间侧移刚度 $k_2$，其主对角刚度系数 $k_{11}=k_1$，$k_{22}=k_2$。",
+    "answer": false,
+    "explanation": "错误。令第 $1$ 层产生单位侧移、第 $2$ 层位移保持为零时，第一层柱子和第二层柱子**同时发生错动变形**，因此 $k_{11} = k_1 + k_2$，而不是 $k_1$！只有顶层的 $k_{22}=k_2$。"
+  },
+  {
+    "id": "sm-ch10-024",
+    "type": "short",
+    "tags": [
+      "单自由度",
+      "阻尼"
+    ],
+    "outlineRef": "提纲一-20,21,22",
+    "difficulty": 2,
+    "source": "讲义第10章 10.2",
+    "stem": "简述影响无阻尼单自由度体系自振频率的因素，以及阻尼对自振频率、自振周期和振幅分别会产生什么影响。",
+    "answer": "1. **无阻尼自振频率影响因素**：$\\omega=\\sqrt{k/m}=\\sqrt{1/(m\\delta_{11})}$ 仅取决于结构自身的刚度（材料 $E$、截面 $I$、尺寸与支承条件）和质量 $m$，与荷载及初始条件无关。\n2. **阻尼的影响**：有阻尼时 $\\omega_d=\\omega\\sqrt{1-\\xi^2}$ 使频率略降低，$T_d=T/\\sqrt{1-\\xi^2}$ 使周期略延长（工程小阻尼时影响可忽略）；但阻尼使自由振动振幅按指数规律迅速衰减直至停止。",
+    "explanation": "全面覆盖提纲一-20 与一-21。"
+  }
+]
