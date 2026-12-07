@@ -56,18 +56,18 @@ const isActive = (path) => {
 <style scoped>
 .bottom-nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  bottom: calc(9px + env(safe-area-inset-bottom));
+  width: min(440px, calc(100% - 24px));
+  transform: translateX(-50%);
   z-index: 40;
   background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding-bottom: env(safe-area-inset-bottom);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--dock-shadow);
 }
 
 .bottom-nav-inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
   height: var(--nav-height);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -82,6 +82,8 @@ const isActive = (path) => {
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-muted);
+  margin: 5px;
+  border-radius: var(--radius-md);
   transition: color 120ms ease;
 }
 
@@ -92,6 +94,7 @@ const isActive = (path) => {
 
 .nav-item.active {
   color: var(--accent);
+  background: var(--accent-soft);
   font-weight: 700;
 }
 
@@ -108,8 +111,8 @@ const isActive = (path) => {
   height: 17px;
   padding: 0 4px;
   border-radius: 999px;
-  background: var(--err);
-  color: #FFFFFF;
+  background: var(--err-soft);
+  color: var(--err);
   font-size: 10px;
   font-weight: 700;
   display: inline-flex;

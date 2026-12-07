@@ -8,7 +8,6 @@ const route = useRoute()
 const hideNav = computed(() => Boolean(route.meta?.hideNav))
 
 onMounted(() => {
-  applyTheme(store.settings.theme)
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
       if (store.settings.theme === 'auto') applyTheme('auto')
@@ -18,7 +17,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="app-shell" :class="{ 'focus-mode': hideNav }">
+  <main class="app-shell" :class="{ 'focus-mode': hideNav, 'home-shell': route.path === '/' }">
     <router-view v-slot="{ Component }">
       <transition name="page-fade" mode="out-in">
         <component :is="Component" />

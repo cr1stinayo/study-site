@@ -50,15 +50,12 @@ watch(
 )
 
 export function applyTheme(themePref = store.settings.theme) {
-  let effective = themePref
-  if (effective === 'auto') {
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-    effective = prefersDark ? 'dark' : 'light'
-  }
+  const dark = themePref === 'dark' || (themePref === 'auto' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+  const effective = dark ? 'dark' : 'light'
   document.documentElement.setAttribute('data-theme', effective)
   const metaTheme = document.querySelector('meta[name="theme-color"]')
   if (metaTheme) {
-    metaTheme.setAttribute('content', effective === 'dark' ? '#0E151D' : '#1B4FD8')
+    metaTheme.setAttribute('content', dark ? '#0B1723' : '#F4F8F2')
   }
 }
 
@@ -148,6 +145,10 @@ export function toggleStar(questionId, courseId = '', chapterId = '') {
   prev.starred = !prev.starred
   store.answers[questionId] = prev
   return prev.starred
+}
+
+export function hasAnsweredQuestion(questionId) {
+  return typeof store.answers[questionId]?.last === 'boolean'
 }
 
 export function removeWrongManually(questionId) {

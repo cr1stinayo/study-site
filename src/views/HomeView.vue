@@ -5,6 +5,7 @@ import { loadGlobalCatalog } from '../lib/content'
 import { computeChapterMastery, getDaysLeft, getExamDate, store } from '../lib/storage'
 import { isCardDue, todayStr } from '../lib/srs'
 import ProgressRing from '../components/ProgressRing.vue'
+import ThemePicker from '../components/ThemePicker.vue'
 
 const router = useRouter()
 const loading = ref(true)
@@ -52,7 +53,7 @@ const nearestExam = computed(() => {
   const upcoming = courseCards.value
     .filter((c) => c.daysLeft !== null && c.daysLeft >= 0)
     .sort((a, b) => a.daysLeft - b.daysLeft)
-  return upcoming[0] || courseCards.value[0] || null
+  return upcoming[0] || null
 })
 
 const totalDueCards = computed(() => courseCards.value.reduce((s, c) => s + c.dueC, 0))
@@ -63,53 +64,49 @@ function startTodayReview() {
     router.push({ path: '/cards', query: { mode: 'due' } })
   } else if (totalWrongCount.value > 0) {
     router.push({ path: '/quiz', query: { mode: 'wrong' } })
-  } else if (nearestExam.value) {
-    router.push(`/c/${nearestExam.value.id}`)
+  } else {
+    const suggestedCourse = nearestExam.value || courseCards.value[0]
+    router.push(suggestedCourse ? `/c/${suggestedCourse.id}` : '/courses')
   }
 }
 </script>
 
 <template>
-  <div class="stack-lg">
-    <!-- Engineering Title-Block Exam Dashboard -->
-    <section class="title-block" aria-label="备考看板">
-      <div class="title-block-grid">
-        <div class="title-block-cell">
-          <div class="small muted">最近考试科目</div>
-          <h1 class="exam-subject">{{ nearestExam ? nearestExam.name : '期末复习计划' }}</h1>
-          <div class="small muted tabular" v-if="nearestExam && nearestExam.examDate">
-            预计日期：{{ nearestExam.examDate }}
-          </div>
+  <div class="home-dashboard">
+    <header class="home-header">
+      <h1>土木期末复习站</h1>
+      <ThemePicker />
+    </header>
+
+    <section class="study-panel card" aria-label="备考看板">
+      <div class="exam-overview">
+        <div class="stack-xs">
+          <span class="small muted">{{ nearestExam ? '下一场考试' : '备考计划' }}</span>
+          <h2 class="exam-subject">{{ nearestExam?.name || (loading ? '正在加载…' : '暂无待考科目') }}</h2>
+          <time v-if="nearestExam" :datetime="nearestExam.examDate" class="small muted tabular">
+            {{ nearestExam.examDate }}
+          </time>
         </div>
-        <div class="title-block-countdown">
-          <span class="small muted">距离开考</span>
-          <div class="countdown-val tabular">
-            <template v-if="nearestExam && nearestExam.daysLeft !== null">
-              <span class="countdown-num">{{ Math.max(0, nearestExam.daysLeft) }}</span>
-              <span class="countdown-unit">天</span>
-            </template>
-            <template v-else>--</template>
-          </div>
-        </div>
+        <p v-if="nearestExam" class="countdown-val tabular" aria-label="距离开考">
+          <span class="countdown-num">{{ nearestExam.daysLeft }}</span>
+          <span class="countdown-unit">天</span>
+        </p>
       </div>
 
-      <div class="title-block-actions">
-        <div class="review-metrics">
-          <div class="metric-item">
-            <span class="metric-num tabular">{{ totalDueCards }}</span>
-            <span class="small muted">张待复习闪卡</span>
+      <div class="study-actions stack-md">
+        <dl class="review-metrics">
+          <div>
+            <dt>待复习闪卡</dt>
+            <dd class="tabular">{{ loading ? '—' : totalDueCards }}</dd>
           </div>
-          <div class="metric-divider" />
-          <div class="metric-item">
-            <span class="metric-num tabular" :style="{ color: totalWrongCount ? 'var(--err)' : 'var(--ok)' }">
-              {{ totalWrongCount }}
-            </span>
-            <span class="small muted">道待攻克错题</span>
+          <div>
+            <dt>待攻克错题</dt>
+            <dd class="tabular">{{ totalWrongCount }}</dd>
           </div>
-        </div>
+        </dl>
 
         <div class="row" style="gap: 8px;">
-          <button type="button" class="btn btn-primary" style="flex: 1;" @click="startTodayReview">
+          <button type="button" class="btn btn-primary" style="flex: 1;" :disabled="loading" @click="startTodayReview">
             {{
               totalDueCards > 0
                 ? '开始今日复习'
@@ -130,23 +127,20 @@ function startTodayReview() {
       </div>
     </section>
 
-    <!-- Course Mastery List -->
-    <section class="stack-sm">
+    <section class="course-panel stack-md">
       <div class="row-between">
         <h2 class="section-title">本学期课程</h2>
-        <router-link to="/courses" class="small" style="color: var(--accent); font-weight: 600;">
-          全部课程与扩展说明
-        </router-link>
+        <router-link to="/courses" class="course-link small">查看全部</router-link>
       </div>
 
       <div v-if="loading" class="card muted">正在加载课程数据...</div>
 
-      <div v-else class="stack-sm">
+      <div v-else class="card course-list">
         <router-link
           v-for="course in courseCards"
           :key="course.id"
           :to="`/c/${course.id}`"
-          class="card course-row"
+          class="course-row"
         >
           <div class="course-badge" :style="{ backgroundColor: `${course.color}18`, color: course.color }">
             <span>{{ course.icon || '📘' }}</span>
@@ -164,108 +158,182 @@ function startTodayReview() {
             </div>
           </div>
 
-          <ProgressRing :value="course.mastery" :color="course.color || 'var(--accent)'" :size="52" :stroke="5" />
+          <ProgressRing :value="course.mastery" :size="46" :stroke="4" />
         </router-link>
       </div>
     </section>
 
-    <!-- Quick Study Shortcuts -->
-    <section class="grid-two" v-if="courseCards.length">
+    <section class="study-shortcuts" v-if="courseCards.length" aria-label="学习工具">
       <button
         type="button"
-        class="card shortcut-card"
+        class="shortcut-card"
         @click="router.push({ path: '/cards', query: { mode: 'all' } })"
       >
         <div class="shortcut-title">全部闪卡速览</div>
-        <div class="small muted">公式与概念记忆卡片</div>
+        <span aria-hidden="true">›</span>
       </button>
       <button
         type="button"
-        class="card shortcut-card"
+        class="shortcut-card"
         @click="router.push(`/exam/${nearestExam?.id || courseCards[0].id}`)"
       >
         <div class="shortcut-title">模拟考试测验</div>
-        <div class="small muted">按题型抽卷与薄弱分析</div>
+        <span aria-hidden="true">›</span>
       </button>
     </section>
   </div>
 </template>
 
 <style scoped>
-.exam-subject {
-  margin: 4px 0 4px;
-  font-size: 20px;
+.home-dashboard {
+  display: grid;
+  grid-template-areas: 'header' 'study' 'courses' 'shortcuts';
+  gap: clamp(16px, 3vw, 28px);
+}
+
+.home-header {
+  grid-area: header;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.home-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.75vw, 43px);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.22;
+  letter-spacing: 0.025em;
+}
+
+.study-panel {
+  grid-area: study;
+  padding: 0;
+  overflow: hidden;
+}
+
+.exam-overview {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 145px;
+  padding: clamp(18px, 3vw, 28px);
+  color: var(--ink);
+  background: var(--hero-background);
+  border-bottom: 1px solid var(--border);
+}
+
+.exam-subject {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .countdown-val {
   display: flex;
   align-items: baseline;
-  gap: 3px;
+  gap: 4px;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .countdown-num {
-  font-size: 34px;
-  font-weight: 800;
+  font-family: var(--font-display-numeric);
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 600;
   line-height: 1;
   color: var(--accent);
 }
 
 .countdown-unit {
   font-size: 14px;
-  font-weight: 600;
   color: var(--ink-secondary);
 }
 
+.study-actions {
+  padding: clamp(16px, 3vw, 24px);
+}
+
 .review-metrics {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
 }
 
-.metric-item {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+.review-metrics > div + div {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 18px;
 }
 
-.metric-num {
-  font-size: 22px;
-  font-weight: 700;
+.review-metrics dt {
+  color: var(--ink-secondary);
+  font-size: 13px;
 }
 
-.metric-divider {
-  width: 1px;
-  height: 18px;
-  background: var(--border);
+.review-metrics dd {
+  margin: 2px 0 0;
+  font-size: 23px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.course-panel {
+  grid-area: courses;
+  min-width: 0;
 }
 
 .section-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
+}
+
+.course-link {
+  color: var(--accent);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.course-link:hover {
+  text-decoration: underline;
+}
+
+.course-list {
+  padding: 0 5px;
 }
 
 .course-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  transition: border-color 120ms ease;
+  gap: clamp(8px, 1.5vw, 14px);
+  padding: 12px clamp(7px, 2vw, 16px);
+  border-radius: var(--radius-md);
+}
+
+.course-row + .course-row {
+  border-top: 1px solid var(--border);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .course-row:hover {
-  border-color: var(--accent);
+  background: var(--surface-subtle);
 }
 
 .course-badge {
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 18px;
   flex-shrink: 0;
 }
 
@@ -279,28 +347,49 @@ function startTodayReview() {
 
 .course-name {
   font-size: 16px;
+  line-height: 1.35;
 }
 
-.grid-two {
+.course-main .row-between {
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+
+.study-shortcuts {
+  grid-area: shortcuts;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  align-content: start;
 }
 
 .shortcut-card {
   text-align: left;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 74px;
+  min-height: 50px;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 12px;
+  border-block-end: 1px solid var(--border);
+  color: var(--ink-secondary);
 }
 
 .shortcut-card:hover {
-  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .shortcut-title {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
+}
+
+@media (min-width: 820px) {
+  .home-dashboard {
+    grid-template-areas: 'header header' 'study courses' 'shortcuts courses';
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .home-header {
+    margin-block-end: 12px;
+  }
 }
 </style>

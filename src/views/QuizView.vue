@@ -1,8 +1,8 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { loadAllCourseData, loadChapterQuestions, loadGlobalCatalog } from '../lib/content'
-import { recordAnswer, store } from '../lib/storage'
+import { loadAllCourseData, loadChapterQuestions, loadCourse, loadGlobalCatalog } from '../lib/content'
+import { hasAnsweredQuestion, recordAnswer, store } from '../lib/storage'
 import QuestionCard from '../components/QuestionCard.vue'
 import ImageLightbox from '../components/ImageLightbox.vue'
 
@@ -13,9 +13,12 @@ const loading = ref(true)
 const queue = ref([])
 const currentIdx = ref(0)
 const sessionStats = ref({ correct: 0, wrong: 0, vague: 0 })
-const answeredCurrent = ref(false)
+const attempts = ref([])
 const finished = ref(false)
 const lightboxSrc = ref('')
+const courseChapters = ref([])
+const positionHeading = ref(null)
+let loadId = 0
 
 function shuffle(arr) {
   const copy = [...arr]
@@ -27,12 +30,19 @@ function shuffle(arr) {
 }
 
 async function buildQueue() {
+  const requestId = ++loadId
   loading.value = true
   const { course, chapter, mode = 'order', type = 'all' } = route.query
   let pool = []
+  let chapters = []
 
   if (course && chapter) {
-    pool = await loadChapterQuestions(course, chapter)
+    const [questions, manifest] = await Promise.all([
+      loadChapterQuestions(course, chapter),
+      loadCourse(course)
+    ])
+    pool = questions
+    chapters = manifest?.chapters || []
   } else if (course) {
     const full = await loadAllCourseData(course)
     for (const ch of full?.chapters || []) {
@@ -54,25 +64,55 @@ async function buildQueue() {
     pool = pool.filter((q) => Boolean(store.wrong[q.id]))
   } else if (mode === 'starred') {
     pool = pool.filter((q) => Boolean(store.answers[q.id]?.starred))
+  } else if (mode === 'unanswered') {
+    pool = pool.filter((q) => !hasAnsweredQuestion(q.id))
   }
   if (mode === 'random' || mode === 'wrong') {
     pool = shuffle(pool)
   }
 
+  if (requestId !== loadId || route.path !== '/quiz') return
+
   queue.value = pool
+  courseChapters.value = chapters
+  attempts.value = pool.map((question) => ({
+    selectedSingle: '',
+    selectedMulti: [],
+    selectedJudge: null,
+    blankInputs: question.type === 'blank'
+      ? Array.from({ length: Array.isArray(question.answer) ? question.answer.length : 1 }, () => '')
+      : [],
+    userNoteInput: '',
+    submitted: false,
+    selfResult: null,
+    revealedSteps: 0,
+    showShortAnswer: false,
+    feedbackBanner: ''
+  }))
   currentIdx.value = 0
-  answeredCurrent.value = false
   finished.value = false
   sessionStats.value = { correct: 0, wrong: 0, vague: 0 }
   loading.value = false
 }
 
-onMounted(buildQueue)
+watch(() => route.fullPath, () => {
+  if (route.path === '/quiz') buildQueue()
+}, { immediate: true })
 
 const currentQuestion = computed(() => queue.value[currentIdx.value] || null)
+const currentAttempt = computed(() => attempts.value[currentIdx.value])
+const skippedCount = computed(() => queue.value.length - sessionStats.value.correct - sessionStats.value.wrong - sessionStats.value.vague)
+const chapterDestination = computed(() => {
+  const { course, chapter } = route.query
+  const index = courseChapters.value.findIndex((item) => item.id === chapter)
+  if (index < 0) return null
+  const nextChapter = courseChapters.value[index + 1]
+  return nextChapter
+    ? { path: `/c/${course}/${nextChapter.id}`, query: { tab: 'quiz' }, title: nextChapter.title }
+    : { path: `/c/${course}` }
+})
 
 function handleAnswered({ question, status, setBanner }) {
-  answeredCurrent.value = true
   sessionStats.value[status] = (sessionStats.value[status] || 0) + 1
   const res = recordAnswer(question.id, status, question.courseId, question.chapterId)
   if (res.removedFromWrong) {
@@ -84,19 +124,32 @@ function handleAnswered({ question, status, setBanner }) {
   }
 }
 
-function nextQuestion() {
+async function nextQuestion() {
   if (currentIdx.value + 1 < queue.value.length) {
     currentIdx.value += 1
-    answeredCurrent.value = false
   } else {
     finished.value = true
   }
+  await nextTick()
+  positionHeading.value?.focus({ preventScroll: true })
+  window.scrollTo({ top: 0 })
 }
 
-function prevQuestion() {
+async function prevQuestion() {
   if (currentIdx.value > 0) {
     currentIdx.value -= 1
-    answeredCurrent.value = true
+    await nextTick()
+    positionHeading.value?.focus({ preventScroll: true })
+    window.scrollTo({ top: 0 })
+  }
+}
+
+async function restartWrongPractice() {
+  const target = { path: '/quiz', query: { mode: 'wrong' } }
+  if (route.fullPath === router.resolve(target).fullPath) {
+    await buildQueue()
+  } else {
+    await router.replace(target)
   }
 }
 </script>
@@ -105,12 +158,12 @@ function prevQuestion() {
   <div class="stack-md quiz-page">
     <header class="topbar">
       <button type="button" class="topbar-back" @click="router.back()">‹ 返回</button>
-      <div class="topbar-title tabular" style="text-align: center;">
+      <h1 ref="positionHeading" class="topbar-title tabular" style="text-align: center;" tabindex="-1">
         <template v-if="queue.length && !finished">
           第 {{ currentIdx + 1 }} / {{ queue.length }} 题
         </template>
         <template v-else>刷题练习</template>
-      </div>
+      </h1>
       <span style="width: 48px;" />
     </header>
 
@@ -125,13 +178,17 @@ function prevQuestion() {
 
     <div v-else-if="!queue.length" class="card stack-sm" style="text-align: center; padding: 28px 16px;">
       <strong>当前筛选条件下没有题目</strong>
-      <div class="small muted">可能是错题已经全部清零，或该题型暂无题目。</div>
+      <div class="small muted">
+        {{ route.query.mode === 'unanswered' ? '已做完当前范围内的题目。' : '可能是错题已经全部清零，或该题型暂无题目。' }}
+      </div>
       <button type="button" class="btn btn-primary" @click="router.back()">返回上一页</button>
     </div>
 
     <template v-else-if="!finished && currentQuestion">
       <QuestionCard
+        :key="currentIdx"
         :question="currentQuestion"
+        :attempt="currentAttempt"
         @answered="handleAnswered"
         @zoom-image="(src) => (lightboxSrc = src)"
       />
@@ -153,7 +210,7 @@ function prevQuestion() {
         >
           {{
             currentIdx + 1 < queue.length
-              ? answeredCurrent
+              ? currentAttempt.submitted
                 ? '下一题'
                 : '先跳过，下一题'
               : '完成本轮练习'
@@ -162,8 +219,8 @@ function prevQuestion() {
       </div>
     </template>
 
-    <section v-else class="card stack-md" style="text-align: center; padding: 24px 16px;">
-      <h2 style="margin: 0; font-size: 20px;">本轮刷题完成</h2>
+    <section v-else class="card quiz-summary stack-md">
+      <h2>本轮刷题完成</h2>
       <div class="summary-grid tabular">
         <div class="stat-box">
           <div class="stat-num" style="color: var(--ok);">{{ sessionStats.correct }}</div>
@@ -178,14 +235,25 @@ function prevQuestion() {
           <div class="small muted">做错 / 不会</div>
         </div>
       </div>
+      <p v-if="skippedCount" class="small muted summary-skips">本轮跳过 {{ skippedCount }} 题</p>
 
       <div class="stack-xs">
-        <button type="button" class="btn btn-primary btn-block" @click="buildQueue">再刷一轮</button>
+        <router-link
+          v-if="chapterDestination"
+          :to="{ path: chapterDestination.path, query: chapterDestination.query }"
+          class="btn btn-primary btn-block chapter-next"
+        >
+          <span>{{ chapterDestination.title ? '进入下一章' : '返回课程目录' }}</span>
+          <span v-if="chapterDestination.title" class="small">{{ chapterDestination.title }}</span>
+        </router-link>
+        <button type="button" class="btn btn-block" :class="chapterDestination ? 'btn-secondary' : 'btn-primary'" @click="buildQueue">
+          再刷一轮
+        </button>
         <button
           v-if="Object.keys(store.wrong).length"
           type="button"
           class="btn btn-soft btn-block"
-          @click="router.replace({ path: '/quiz', query: { mode: 'wrong' } }); buildQueue()"
+          @click="restartWrongPractice"
         >
           重做错题本 ({{ Object.keys(store.wrong).length }})
         </button>
@@ -216,6 +284,27 @@ function prevQuestion() {
   display: flex;
   gap: 10px;
   padding-top: 4px;
+}
+
+.quiz-summary {
+  padding: clamp(18px, 4vw, 30px);
+  text-align: center;
+}
+
+.quiz-summary h2,
+.summary-skips {
+  margin: 0;
+}
+
+.chapter-next {
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 10px;
+  line-height: 1.4;
+}
+
+.chapter-next .small {
+  font-weight: 500;
 }
 
 .summary-grid {

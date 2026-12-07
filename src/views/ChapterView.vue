@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { loadChapterCards, loadChapterNotes, loadChapterQuestions, loadCourse } from '../lib/content'
 import { renderInline, renderMarkdown } from '../lib/markdown'
-import { computeChapterMastery, store } from '../lib/storage'
+import { computeChapterMastery, hasAnsweredQuestion, store } from '../lib/storage'
 import { isCardDue, todayStr } from '../lib/srs'
 import ImageLightbox from '../components/ImageLightbox.vue'
 
@@ -39,6 +39,11 @@ async function fetchChapter() {
 
 onMounted(fetchChapter)
 watch([courseId, chapterId], fetchChapter)
+watch([courseId, chapterId, () => route.query.tab], ([, chapter, tab]) => {
+  if (!chapter) return
+  activeTab.value = tab === 'quiz' ? 'quiz' : 'notes'
+  selectedType.value = 'all'
+}, { immediate: true })
 
 const chapterMeta = computed(() =>
   (course.value?.chapters || []).find((ch) => ch.id === chapterId.value)
@@ -80,12 +85,21 @@ function jumpToHeading(id) {
 
 const quizStats = computed(() => {
   const total = questions.value.length
-  const done = questions.value.filter((q) => store.answers[q.id]?.last !== undefined).length
+  const done = questions.value.filter((q) => hasAnsweredQuestion(q.id)).length
   const correct = questions.value.filter((q) => store.answers[q.id]?.last === true).length
   const wrong = questions.value.filter((q) => store.wrong[q.id]).length
-  const starred = questions.value.filter((q) => store.answers[q.id]?.starred).length
   const mastery = computeChapterMastery(questions.value, cards.value)
-  return { total, done, correct, wrong, starred, mastery }
+  return { total, done, correct, wrong, mastery }
+})
+
+const practiceCounts = computed(() => {
+  const selected = questions.value.filter((q) => selectedType.value === 'all' || q.type === selectedType.value)
+  return {
+    total: selected.length,
+    unanswered: selected.filter((q) => !hasAnsweredQuestion(q.id)).length,
+    wrong: selected.filter((q) => store.wrong[q.id]).length,
+    starred: selected.filter((q) => store.answers[q.id]?.starred).length
+  }
 })
 
 const typeCounts = computed(() => {
@@ -222,30 +236,38 @@ function startCards(mode) {
         </div>
 
         <div class="stack-xs">
-          <button type="button" class="btn btn-primary btn-block" @click="startQuiz('order')">
+          <button type="button" class="btn btn-primary btn-block" :disabled="!practiceCounts.total" @click="startQuiz('order')">
             顺序刷题
           </button>
+          <button
+            v-if="practiceCounts.unanswered"
+            type="button"
+            class="btn btn-soft btn-block"
+            @click="startQuiz('unanswered')"
+          >
+            只刷未做题 ({{ practiceCounts.unanswered }})
+          </button>
           <div class="row" style="gap: 8px;">
-            <button type="button" class="btn btn-soft" style="flex: 1;" @click="startQuiz('random')">
+            <button type="button" class="btn btn-soft" style="flex: 1;" :disabled="!practiceCounts.total" @click="startQuiz('random')">
               随机打乱
             </button>
             <button
               type="button"
               class="btn btn-secondary"
               style="flex: 1;"
-              :disabled="quizStats.wrong === 0"
+              :disabled="practiceCounts.wrong === 0"
               @click="startQuiz('wrong')"
             >
-              只刷错题 ({{ quizStats.wrong }})
+              只刷错题 ({{ practiceCounts.wrong }})
             </button>
           </div>
           <button
-            v-if="quizStats.starred > 0"
+            v-if="practiceCounts.starred > 0"
             type="button"
             class="btn btn-secondary btn-block"
             @click="startQuiz('starred')"
           >
-            复习收藏题 ({{ quizStats.starred }})
+            复习收藏题 ({{ practiceCounts.starred }})
           </button>
         </div>
       </section>

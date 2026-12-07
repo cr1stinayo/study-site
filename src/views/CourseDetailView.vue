@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { loadAllCourseData, loadCourses } from '../lib/content'
-import { computeChapterMastery, getDaysLeft, getExamDate, store } from '../lib/storage'
+import { computeChapterMastery, getDaysLeft, getExamDate, hasAnsweredQuestion, store } from '../lib/storage'
 import { isCardDue, todayStr } from '../lib/srs'
 
 const route = useRoute()
@@ -26,7 +26,7 @@ const chapterRows = computed(() => {
   const today = todayStr()
   return (courseData.value?.chapters || []).map((ch) => {
     const mastery = computeChapterMastery(ch.questions, ch.cards)
-    const doneQ = ch.questions.filter((q) => store.answers[q.id]?.last !== undefined).length
+    const doneQ = ch.questions.filter((q) => hasAnsweredQuestion(q.id)).length
     const wrongQ = ch.questions.filter((q) => store.wrong[q.id]).length
     const dueC = ch.cards.filter((c) => isCardDue(store.cards[c.id], today)).length
     return { ...ch, mastery, doneQ, wrongQ, dueC }

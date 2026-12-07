@@ -1,27 +1,22 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, toRefs } from 'vue'
 import { renderMarkdown, renderInline, resolveAssetPath } from '../lib/markdown'
 import { store, toggleStar } from '../lib/storage'
 
 const props = defineProps({
   question: { type: Object, required: true },
+  attempt: { type: Object, required: true },
   examMode: { type: Boolean, default: false },
   locked: { type: Boolean, default: false }
 })
 
 const emit = defineEmits(['answered', 'zoom-image'])
 
-const selectedSingle = ref('')
-const selectedMulti = ref([])
-const selectedJudge = ref(null)
-const blankInputs = ref([])
-const userNoteInput = ref('')
-
-const submitted = ref(false)
-const selfResult = ref(null) // 'correct' | 'vague' | 'wrong'
-const revealedSteps = ref(0)
-const showShortAnswer = ref(false)
-const feedbackBanner = ref('')
+// The practice round owns this state so it survives moving between questions.
+const {
+  selectedSingle, selectedMulti, selectedJudge, blankInputs, userNoteInput,
+  submitted, selfResult, revealedSteps, showShortAnswer, feedbackBanner
+} = toRefs(props.attempt)
 
 const qTypeLabel = computed(() => {
   const map = {
@@ -47,22 +42,6 @@ const imageUrl = computed(() => {
   if (!props.question.image) return ''
   return resolveAssetPath(props.question.image, props.question.courseId, props.question.chapterId)
 })
-
-function resetLocalState() {
-  selectedSingle.value = ''
-  selectedMulti.value = []
-  selectedJudge.value = null
-  const blankLen = Array.isArray(props.question.answer) ? props.question.answer.length : 1
-  blankInputs.value = Array.from({ length: blankLen }, () => '')
-  userNoteInput.value = ''
-  submitted.value = false
-  selfResult.value = null
-  revealedSteps.value = 0
-  showShortAnswer.value = false
-  feedbackBanner.value = ''
-}
-
-watch(() => props.question.id, resetLocalState, { immediate: true })
 
 function optionKey(opt, idx) {
   const m = String(opt).match(/^\s*([A-Z])[\.、\s]/)

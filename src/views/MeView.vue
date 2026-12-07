@@ -1,8 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { loadCourses } from '../lib/content'
+import ThemePicker from '../components/ThemePicker.vue'
 import {
-  applyTheme,
   exportProgressJson,
   getExamDate,
   importProgressJson,
@@ -18,11 +18,6 @@ const showPwaGuide = ref(false)
 onMounted(async () => {
   courses.value = await loadCourses()
 })
-
-function setTheme(mode) {
-  store.settings.theme = mode
-  applyTheme(mode)
-}
 
 function updateExamDate(courseId, val) {
   store.settings.examDates[courseId] = val
@@ -81,22 +76,7 @@ function handleReset() {
     <!-- Theme Switch -->
     <section class="card stack-sm">
       <h2 class="sec-h">外观主题</h2>
-      <div class="tabs">
-        <button
-          v-for="opt in [
-            { id: 'auto', label: '跟随系统' },
-            { id: 'light', label: '浅色' },
-            { id: 'dark', label: '深色' }
-          ]"
-          :key="opt.id"
-          type="button"
-          class="tab-btn"
-          :class="{ active: store.settings.theme === opt.id }"
-          @click="setTheme(opt.id)"
-        >
-          {{ opt.label }}
-        </button>
-      </div>
+      <ThemePicker />
     </section>
 
     <!-- Exam Dates -->
