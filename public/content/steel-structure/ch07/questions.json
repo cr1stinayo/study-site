@@ -204,5 +204,113 @@
     ],
     "answer": "$\\alpha_b = 0.8438$，$\\eta_b = 0.550$，$\\varphi_b' = 0.910$，最大设计弯矩 $M_{\\max} = 510.2\\text{ kN}\\cdot\\text{m}$。",
     "explanation": "加强受压翼缘取 $\\eta_b = 0.8(2\\alpha_b - 1)$，加强受拉翼缘则取 $\\eta_b = 2\\alpha_b - 1$（为负值），注意不要混淆系数 $0.8$！"
+  },
+  {
+    "id": "steel-ch07-013",
+    "type": "calc",
+    "tags": ["第7章", "四项强度", "局部承压", "折算应力", "教材例7-1"],
+    "outlineRef": "老师通知必做：教材例7-1（简支焊接主梁四项强度全面验算）",
+    "difficulty": 2,
+    "source": "教材例7-1（老师通知必做·含勘误对照）",
+    "image": "img/ch07-beam-stiffener.svg",
+    "stem": "某焊接工字形截面简支框架主梁跨度 $l = 4\\text{ m}$，截面高 $h = 400\\text{ mm}$：上下翼缘为 $200\\times 12\\text{ mm}$，腹板为 $376\\times 8\\text{ mm}$（$I_{nx} = 2.161\\times 10^8\\text{ mm}^4, W_{nx} = 1.081\\times 10^6\\text{ mm}^3$，半截面面积矩 $S = 606976\\text{ mm}^3$）。主梁跨中顶面作用有固定集中荷载设计值 $N = 240\\text{ kN}$（未设支承加劲肋，支承长度 $a = 80\\text{ mm}$）。钢材为 Q235B（$f = 215\\text{ N/mm}^2, f_v = 125\\text{ N/mm}^2$），忽略梁自重，试验算主梁的抗弯、抗剪、局部承压与折算应力四项强度。",
+    "steps": [
+      {
+        "title": "① 计算最大内力、判别 $\\gamma_x$ 并验算抗弯与抗剪强度",
+        "content": "- 跨中最大弯矩与支座最大剪力：$M_x = \\dfrac{1}{4}\\times 240\\times 4 = 240\\text{ kN}\\cdot\\text{m}$，$V_x = \\dfrac{1}{2}\\times 240 = 120\\text{ kN}$。\n- 翼缘宽厚比 $b/t = 96/12 = 8 \\le 13$，腹板 $h_0/t_w = 376/8 = 47 \\le 93$（S1 级），可按弹塑性设计取 **$\\gamma_x = 1.05$**。\n- **抗弯强度**：$\\sigma = \\dfrac{240\\times 10^6}{1.05\\times 1.081\\times 10^6} = 211.4\\text{ N/mm}^2 < f = 215\\text{ N/mm}^2$；\n- **抗剪强度**：$\\tau = \\dfrac{120\\times 10^3 \\times 606976}{2.161\\times 10^8 \\times 8} = 42.1\\text{ N/mm}^2 < f_v = 125\\text{ N/mm}^2$。"
+      },
+      {
+        "title": "② 验算跨中顶面集中荷载处局部承压强度（附教材勘误说明）",
+        "content": "荷载有效分布长度 $l_z = a + 5 h_y = 80 + 5 \\times 12 = 140\\text{ mm}$（静力荷载 $\\psi = 1.0$）。\n**按集中荷载设计值 $F = 240\\text{ kN}$ 计算**：\n$$\\sigma_c = \\frac{\\psi F}{t_w l_z} = \\frac{1.0 \\times 240 \\times 10^3}{8 \\times 140} = 214.3\\text{ N/mm}^2 < f = 215\\text{ N/mm}^2$$\n（*教材勘误提醒：教材 p.190 把分子集中荷载 $240$ 错印为 $120$，算出 $107.1$；同学已在手写笔记中圈改校正为 $240$*）。"
+      },
+      {
+        "title": "③ 验算腹板计算高度上边缘的折算应力",
+        "content": "跨中截面（同时存在 $M_x, F$ 及剪力 $V = 120\\text{ kN}$）腹板计算高度上边缘（$h_0/2 = 188\\text{ mm}$）：\n- 弯曲压应力：$\\sigma = \\dfrac{M_x (h_0/2)}{\\gamma_x I_{nx}} = \\dfrac{240\\times 10^6 \\times 188}{1.05\\times 2.161\\times 10^8} = 198.8\\text{ N/mm}^2$（压应力）；\n- 该处剪应力（$S_1 = 200\\times 12\\times 194 = 465600\\text{ mm}^3$）：\n  $$\\tau = \\frac{120\\times 10^3 \\times 465600}{2.161\\times 10^8 \\times 8} = 32.3\\text{ N/mm}^2$$\n- 因腹板上边缘弯曲正应力 $\\sigma$ 与局部压应力 $\\sigma_c$ **同号（同为压应力）**，取 **$\\beta_1 = 1.1$**（注意：受拉侧或异号时才取 $1.2$），代入正确 $\\sigma_c = 214.3\\text{ N/mm}^2$：\n$$\\sqrt{\\sigma^2 + \\sigma_c^2 - \\sigma\\sigma_c + 3\\tau^2} = \\sqrt{198.8^2 + 214.3^2 - 198.8\\times 214.3 + 3\\times 32.3^2} = 214.4\\text{ N/mm}^2 \\le \\beta_1 f = 1.1\\times 215 = 236.5\\text{ N/mm}^2$$\n四项强度全部满足要求。"
+      }
+    ],
+    "answer": "抗弯 $211.4<215$，抗剪 $42.1<125$，局部承压（修正 $F=240\\text{ kN}$）$214.3<215$，折算应力 $214.4 \\le 236.5\\text{ N/mm}^2$，均满足。",
+    "explanation": "本题几乎覆盖第7章强度全部坑点：① 折算应力用 $S_1$（单侧翼缘面积矩），而抗剪强度用 $S$（半截面面积矩）；② 同号取 $\\beta_1=1.1$，异号取 $1.2$；③ 务必注意教材 p.190 $120\\to 240$ 的印刷笔误！"
+  },
+  {
+    "id": "steel-ch07-014",
+    "type": "calc",
+    "tags": ["第7章", "不对称工字梁", "整体稳定", "教材例7-2"],
+    "outlineRef": "老师通知必做：教材例7-2（不对称工字形简支梁整体稳定）",
+    "difficulty": 3,
+    "source": "教材例7-2（老师通知必做·含勘误对照）",
+    "stem": "某不对称焊接工字形截面简支梁（上受压翼缘 $300\\times 10\\text{ mm}$，腹板 $800\\times 8\\text{ mm}$，下受拉翼缘 $100\\times 10\\text{ mm}$，总高 $h = 820\\text{ mm}$），跨度 $12\\text{ m}$，两端及跨中均设有侧向支承（$l_1 = 6000\\text{ mm}$），材料为 Q235B（$f = 215\\text{ N/mm}^2$）。在跨中集中荷载设计值 $F = 160\\text{ kN}$（未包括梁自重，钢材容重 $7850\\text{ kg/m}^3$，自重分项系数取 $1.2$）作用下，已知 $\\beta_b = 1.75$，试验算该梁能否保证整体稳定性。",
+    "steps": [
+      {
+        "title": "① 求截面几何特征与不对称参数 $\\eta_b$",
+        "content": "- 截面面积 $A = 300\\times 10 + 800\\times 8 + 100\\times 10 = 10400\\text{ mm}^2$；\n- 两翼缘对腹板轴惯性矩：\n  $$I_1 = \\frac{10\\times 300^3}{12} = 2.25\\times 10^7\\text{ mm}^4, \\qquad I_2 = \\frac{10\\times 100^3}{12} = 8.33\\times 10^5\\text{ mm}^4$$\n  $$\\alpha_b = \\frac{I_1}{I_1 + I_2} = 0.964, \\qquad \\eta_b = 0.8(2\\alpha_b - 1) = 0.8\\times(2\\times 0.964 - 1) = 0.742$$\n- 形心距下边缘 $\\bar{y} = \\dfrac{300\\times 10\\times 815 + 800\\times 8\\times 410 + 100\\times 10\\times 5}{10400} = 487.9\\text{ mm}$，距上受压边缘 $y_1 = 820 - 487.9 = 332.1\\text{ mm}$；\n- $I_x = 9.34\\times 10^8\\text{ mm}^4$，受压侧抵抗矩 **$W_x = I_x / y_1 = 2.81\\times 10^6\\text{ mm}^3$**；\n- $I_y = 2.34\\times 10^7\\text{ mm}^4$，$i_y = \\sqrt{2.34\\times 10^7/10400} = 47.4\\text{ mm}$，$\\lambda_y = 6000 / 47.4 = 126.6$。"
+      },
+      {
+        "title": "② 计算 $\\varphi_b$ 并作弹塑性修正 $\\varphi_b'$",
+        "content": "代入单轴对称工字形梁整体稳定系数公式（$\\varepsilon_k = 1.0, t_1 = 10\\text{ mm}$）：\n$$\\varphi_b = 1.75 \\times \\frac{4320}{126.6^2} \\times \\frac{10400\\times 820}{2.81\\times 10^6} \\times \\left[\\sqrt{1 + \\left(\\frac{126.6\\times 10}{4.4\\times 820}\\right)^2} + 0.742\\right] = 1.432 \\times 1.802 = 2.58 > 0.6$$\n因为 $\\varphi_b > 0.6$，必须进行弹塑性修正：\n$$\\varphi_b' = 1.07 - \\frac{0.282}{2.58} = 0.961 \\le 1.0$$"
+      },
+      {
+        "title": "③ 计入梁自重求 $M_x$ 并验算整体稳定",
+        "content": "- 梁自重设计值：$g = 1.2 \\times 10400\\times 10^{-6} \\times 7850 \\times 10 / 1000 = 0.98\\text{ kN/m}$；\n- 跨中最大弯矩：$M_x = \\dfrac{1}{4}\\times 160\\times 12 + \\dfrac{1}{8}\\times 0.98\\times 12^2 = 480 + 17.64 = 497.64\\text{ kN}\\cdot\\text{m}$；\n- 整体稳定验算：\n$$\\sigma = \\frac{M_x}{\\varphi_b' W_x} = \\frac{497.64\\times 10^6}{0.961\\times 2.81\\times 10^6} = 184.3\\text{ N/mm}^2 < f = 215\\text{ N/mm}^2$$\n（利用比值 $184.3 / 215 = 0.857 \\approx 0.86 < 1.0$），故**该梁满足整体稳定性要求**。"
+      }
+    ],
+    "answer": "$\\eta_b=0.742$，$\\varphi_b=2.58 \\implies \\varphi_b'=0.961$，$M_x=497.64\\text{ kN}\\cdot\\text{m}$，整体稳定应力 $184.3 < 215\\text{ N/mm}^2$（比值 $0.86 < 1.0$），满足要求。",
+    "explanation": "【教材勘误提醒】教材 p.196 末尾一行写“$497.64\\times 10^6 / (0.961\\times 2.81\\times 10^6 \\times 184.3) = 0.86$”，实际上是把算出的应力 $184.3$ 错印在了分母 $f=215$ 的位置上，正确应为 $M_x/(\\varphi_b' W_x f) = 184.3/215 = 0.857 \\approx 0.86$！"
+  },
+  {
+    "id": "steel-ch07-015",
+    "type": "calc",
+    "tags": ["第7章", "截面比较", "整体稳定", "教材习题7.3"],
+    "outlineRef": "教材课后重点：习题 7.3（等面积焊接工字梁整体稳定性比较）",
+    "difficulty": 2,
+    "source": "教材课后习题7.3",
+    "stem": "两焊接工字形简支钢梁截面面积相同（$A = 21600\\text{ mm}^2$），跨度均为 $l = 12\\text{ m}$，跨间无侧向支承点（$l_1 = 12000\\text{ mm}$），全跨均布荷载大小相同且均作用于上翼缘（查 $\\beta_b = 0.69$），钢材为 Q235，试通过计算比较说明何者整体稳定性更好：\n- 左截面：翼缘 $2\\text{-}240\\times 20\\text{ mm}$，腹板 $1\\text{-}1200\\times 10\\text{ mm}$；\n- 右截面：翼缘 $2\\text{-}300\\times 16\\text{ mm}$，腹板 $1\\text{-}1200\\times 10\\text{ mm}$。",
+    "steps": [
+      {
+        "title": "① 计算两截面强轴抵抗矩 $W_x$ 与弱轴回转半径 $i_y$",
+        "content": "- **左截面（窄厚翼缘 $240\\times 20$，$h=1240\\text{ mm}$，$t=20>16 \\implies f=205$）**：\n  $$I_x = 5.013\\times 10^9\\text{ mm}^4, \\quad W_x = 8.085\\times 10^6\\text{ mm}^3$$\n  $$I_y = \\frac{1}{12}(2\\times 20\\times 240^3 + 1200\\times 10^3) = 4.618\\times 10^7\\text{ mm}^4, \\quad i_y = \\sqrt{\\frac{4.618\\times 10^7}{21600}} = 46.2\\text{ mm}$$\n- **右截面（宽薄翼缘 $300\\times 16$，$h=1232\\text{ mm}$，$t=16\\le 16 \\implies f=215$）**：\n  $$I_x = 4.989\\times 10^9\\text{ mm}^4, \\quad W_x = 8.099\\times 10^6\\text{ mm}^3$$\n  $$I_y = \\frac{1}{12}(2\\times 16\\times 300^3 + 1200\\times 10^3) = 7.210\\times 10^7\\text{ mm}^4, \\quad i_y = \\sqrt{\\frac{7.210\\times 10^7}{21600}} = 57.8\\text{ mm}$$"
+      },
+      {
+        "title": "② 分别计算整体稳定系数 $\\varphi_b$ 与稳定极限弯矩 $M_{cr}$",
+        "content": "- **左截面**：$\\lambda_y = 12000 / 46.2 = 259.5$（双轴对称 $\\eta_b=0, \\beta_b=0.69$）：\n  $$\\varphi_{b,\\text{左}} = 0.69\\times\\frac{4320}{259.5^2}\\times\\frac{21600\\times 1240}{8.085\\times 10^6}\\times\\sqrt{1+\\left(\\frac{259.5\\times 20}{4.4\\times 1240}\\right)^2} = 0.202 < 0.6$$\n  $$M_{cr,\\text{左}} = \\varphi_{b,\\text{左}} W_x f = 0.202 \\times 8.085\\times 10^6 \\times 205 = 335.4\\text{ kN}\\cdot\\text{m}$$\n- **右截面**：$\\lambda_y = 12000 / 57.8 = 207.7$，且翼缘 $b/t = 145/16 = 9.06 \\le 13$ 仍满足局部稳定：\n  $$\\varphi_{b,\\text{右}} = 0.69\\times\\frac{4320}{207.7^2}\\times\\frac{21600\\times 1232}{8.099\\times 10^6}\\times\\sqrt{1+\\left(\\frac{207.7\\times 16}{4.4\\times 1232}\\right)^2} = 0.266 < 0.6$$\n  $$M_{cr,\\text{右}} = 0.266 \\times 8.099\\times 10^6 \\times 215 = 463.7\\text{ kN}\\cdot\\text{m}$$"
+      },
+      {
+        "title": "③ 对比与结论",
+        "content": "两截面面积完全相同、抗弯模量 $W_x$ 相差不到 $0.2\\%$，但右截面采用**宽而薄的翼缘**（$300\\times 16$ 代替 $240\\times 20$），侧向回转半径 $i_y$ 显著增大，使 $\\varphi_b$ 提高了 $31.7\\%$，且翼缘厚度 $\\le 16\\text{ mm}$ 保持了 $f=215\\text{ N/mm}^2$，整体稳定临界弯矩提高 **$38.3\\%$**，因此**右截面整体稳定性明显更好**。"
+      }
+    ],
+    "answer": "右截面（$300\\times 16$ 翼缘）$\\varphi_b = 0.266, M_{cr} = 463.7\\text{ kN}\\cdot\\text{m}$，显著高于左截面（$240\\times 20$ 翼缘）的 $\\varphi_b = 0.202, M_{cr} = 335.4\\text{ kN}\\cdot\\text{m}$，右截面整体稳定性更好。",
+    "explanation": "直接印证教材 p.196 手写重点口诀：“**提高整体稳定，翼缘宜宽；局部稳定不先于整体失稳**”——宽薄翼缘同时避免了 $t>16\\text{ mm}$ 引起的强度折减！"
+  },
+  {
+    "id": "steel-ch07-016",
+    "type": "single",
+    "tags": ["第7章", "折算应力", "手写重点"],
+    "outlineRef": "教材 p.189 手写重点：折算应力系数 β1 取值原则",
+    "difficulty": 1,
+    "source": "教材 p.189 老师手写重点",
+    "stem": "验算焊接工字形钢梁腹板计算高度边缘的折算应力 $\\sqrt{\\sigma^2 + \\sigma_c^2 - \\sigma\\sigma_c + 3\\tau^2} \\le \\beta_1 f$ 时，关于强度增大系数 $\\beta_1$ 的取值原则，下列正确的是（ ）。",
+    "options": [
+      "A. $\\sigma$ 与 $\\sigma_c$ 同号时取 $\\beta_1 = 1.2$，异号时取 $\\beta_1 = 1.1$",
+      "B. $\\sigma$ 与 $\\sigma_c$ 异号时取 $\\beta_1 = 1.2$，同号或 $\\sigma_c = 0$ 时取 $\\beta_1 = 1.1$",
+      "C. 无论正应力与局部压应力是否同号，均统一取 $\\beta_1 = 1.1$",
+      "D. 承受动力荷载时取 $\\beta_1 = 1.2$，静力荷载时取 $\\beta_1 = 1.0$"
+    ],
+    "answer": "B",
+    "explanation": "教材 p.189 老师明确手写批注：当弯曲正应力 $\\sigma$ 与局部压应力 $\\sigma_c$ **异号**（一拉一压）时**更易进入塑性发展**，故取 $\\beta_1 = 1.2$；同号或 $\\sigma_c = 0$ 时取 $\\beta_1 = 1.1$。"
+  },
+  {
+    "id": "steel-ch07-017",
+    "type": "blank",
+    "tags": ["第7章", "截面优化", "刚度近似公式"],
+    "outlineRef": "教材 p.190 & p.196 手写重点",
+    "difficulty": 1,
+    "source": "教材 p.190 & p.196 重点",
+    "stem": "工字形钢梁截面优化经验口诀：提高强度和刚度，____宜高；提高整体稳定，____宜宽。承受多个集中荷载的等截面简支梁，其相对挠度近似验算公式为 $\\dfrac{v}{l} \\approx \\dfrac{M_k l}{10 E I_x} \\le \\dfrac{[v]}{l}$，式中 $M_k$ 按荷载____计算。",
+    "answer": [
+      "腹板",
+      ["翼缘", "受压翼缘"],
+      "标准值"
+    ],
+    "explanation": "对照教材 p.190 与 p.196 手写总结：腹板高则 $I_x, W_x$ 大（省材提刚度抗弯）；翼缘宽则 $i_y$ 大（提整体稳定）；刚度验算属于正常使用极限状态，必用荷载标准值。"
   }
 ]

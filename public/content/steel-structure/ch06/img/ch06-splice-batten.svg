@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+  </defs>
+
+  <!-- Titles & Divider -->
+  <text x="165" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#13202C">13栓钢板拼接截面判别 (习题6.2)</text>
+  <line x1="330" y1="16" x2="330" y2="304" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="485" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#13202C">2[32a 缀板式格构柱 (习题6.6)</text>
+
+  <!-- Left: 13-bolt double splice plate -->
+  <!-- Main plate (-400x20) -->
+  <rect x="44" y="64" width="128" height="104" fill="#F1F5F9" stroke="#13202C" stroke-width="1.6"/>
+  <rect x="176" y="64" width="118" height="104" fill="#F1F5F9" stroke="#13202C" stroke-width="1.6"/>
+  <!-- Splice plate (-400x12 x2) -->
+  <rect x="64" y="60" width="210" height="112" fill="none" stroke="#1B4FD8" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <!-- Splice gap -->
+  <line x1="174" y1="60" x2="174" y2="172" stroke="#13202C" stroke-width="1.5"/>
+
+  <!-- Section lines 1-1, 2-2, 3-3 -->
+  <line x1="84" y1="44" x2="84" y2="188" stroke="#B85D19" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="84" y="40" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">1-1 (3孔)</text>
+
+  <line x1="116" y1="44" x2="116" y2="188" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="116" y="198" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">2-2 (5孔)</text>
+
+  <line x1="148" y1="44" x2="148" y2="188" stroke="#1B4FD8" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="152" y="40" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1B4FD8">3-3 (5孔)</text>
+
+  <!-- Bolts left side: 3 + 5 + 5 -->
+  <g fill="#13202C">
+    <circle cx="84" cy="76" r="2.8"/><circle cx="84" cy="116" r="2.8"/><circle cx="84" cy="156" r="2.8"/>
+    <circle cx="116" cy="76" r="2.8"/><circle cx="116" cy="96" r="2.8"/><circle cx="116" cy="116" r="2.8"/><circle cx="116" cy="136" r="2.8"/><circle cx="116" cy="156" r="2.8"/>
+    <circle cx="148" cy="76" r="2.8"/><circle cx="148" cy="96" r="2.8"/><circle cx="148" cy="116" r="2.8"/><circle cx="148" cy="136" r="2.8"/><circle cx="148" cy="156" r="2.8"/>
+    <!-- Right mirror bolts -->
+    <circle cx="200" cy="76" r="2.8"/><circle cx="200" cy="96" r="2.8"/><circle cx="200" cy="116" r="2.8"/><circle cx="200" cy="136" r="2.8"/><circle cx="200" cy="156" r="2.8"/>
+    <circle cx="232" cy="76" r="2.8"/><circle cx="232" cy="96" r="2.8"/><circle cx="232" cy="116" r="2.8"/><circle cx="232" cy="136" r="2.8"/><circle cx="232" cy="156" r="2.8"/>
+    <circle cx="264" cy="76" r="2.8"/><circle cx="264" cy="116" r="2.8"/><circle cx="264" cy="156" r="2.8"/>
+  </g>
+
+  <!-- Tension arrows -->
+  <line x1="44" y1="116" x2="14" y2="116" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o)"/>
+  <text x="12" y="106" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B85D19">N</text>
+  <line x1="294" y1="116" x2="320" y2="116" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o)"/>
+  <text x="306" y="106" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B85D19">N</text>
+
+  <!-- Left Summary Box -->
+  <rect x="18" y="210" width="298" height="94" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="228" font-family="sans-serif" font-size="10.5" fill="#B85D19" font-weight="bold">• 主板 1-1: 受力 N，削弱3孔 (An1=6680 mm²)</text>
+  <text x="28" y="246" font-family="sans-serif" font-size="10.5" fill="#0F766E" font-weight="bold">• 主板 2-2: 已传走 3/13·N，受力 10/13·N (5孔)</text>
+  <text x="28" y="264" font-family="sans-serif" font-size="10.5" fill="#1B4FD8" font-weight="bold">• 拼接板 3-3: 受力全N，削弱5孔 (最不利!)</text>
+  <text x="28" y="282" font-family="sans-serif" font-size="10" fill="#475569">主板 -400×20，双盖板 -400×12，d₀=22mm</text>
+  <text x="28" y="297" font-family="sans-serif" font-size="10" fill="#475569">验算 N/An ≤ f=215 且 ≤ 0.7fu=259 N/mm²</text>
+
+  <!-- Right Top: 2[32a Section -->
+  <!-- Axes -->
+  <line x1="354" y1="98" x2="516" y2="98" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="7,3,2,3"/>
+  <text x="518" y="102" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0F766E">y (实轴)</text>
+  <line x1="435" y1="42" x2="435" y2="152" stroke="#1B4FD8" stroke-width="1.2" stroke-dasharray="7,3,2,3"/>
+  <text x="440" y="48" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1B4FD8">x (虚轴)</text>
+
+  <!-- Left channel (toes inward) -->
+  <path d="M 380,66 L 404,66 L 404,74 L 388,74 L 388,122 L 404,122 L 404,130 L 380,130 Z" fill="#CBD5E1" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Right channel (toes inward) -->
+  <path d="M 490,66 L 466,66 L 466,74 L 482,74 L 482,122 L 466,122 L 466,130 L 490,130 Z" fill="#CBD5E1" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Batten lines top & bottom -->
+  <line x1="380" y1="62" x2="490" y2="62" stroke="#B85D19" stroke-width="2"/>
+  <line x1="380" y1="134" x2="490" y2="134" stroke="#B85D19" stroke-width="2"/>
+  <!-- 1-1 axis on left channel -->
+  <line x1="390" y1="54" x2="390" y2="142" stroke="#B85D19" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="392" y="54" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#B85D19">1-1轴</text>
+  <!-- b=350 dimension -->
+  <line x1="380" y1="146" x2="490" y2="146" stroke="#475569" stroke-width="1"/>
+  <text x="435" y="158" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">b = 350 mm (2[32a)</text>
+
+  <!-- Right Bottom: Elevation of Battens -->
+  <rect x="376" y="176" width="10" height="120" fill="#E2E8F0" stroke="#13202C" stroke-width="1.5"/>
+  <rect x="464" y="176" width="10" height="120" fill="#E2E8F0" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Battens h=280 -->
+  <rect x="378" y="186" width="94" height="22" fill="#FDE68A" fill-opacity="0.7" stroke="#B85D19" stroke-width="1.4"/>
+  <rect x="378" y="264" width="94" height="22" fill="#FDE68A" fill-opacity="0.7" stroke="#B85D19" stroke-width="1.4"/>
+  <text x="425" y="201" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#13202C">缀板 280</text>
+  <text x="425" y="279" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#13202C">缀板 280</text>
+  <!-- l1=870 dimension -->
+  <line x1="484" y1="208" x2="484" y2="264" stroke="#B85D19" stroke-width="1.2"/>
+  <line x1="478" y1="208" x2="490" y2="208" stroke="#B85D19" stroke-width="1"/>
+  <line x1="478" y1="264" x2="490" y2="264" stroke="#B85D19" stroke-width="1"/>
+  <text x="492" y="239" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">l₁=870 (净距)</text>
+
+  <!-- Right Warning Box -->
+  <rect x="502" y="174" width="124" height="124" rx="4" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="510" y="192" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">缀板柱双控限值</text>
+  <text x="510" y="210" font-family="sans-serif" font-size="10" fill="#13202C">λ₀ₓ = √(λₓ² + λ₁²)</text>
+  <text x="510" y="227" font-family="sans-serif" font-size="10" fill="#13202C">λ₁ = 870/24 = 36.3</text>
+  <text x="510" y="244" font-family="sans-serif" font-size="10" fill="#0F766E">λ₁ ≤ 40 (满足)</text>
+  <text x="510" y="261" font-family="sans-serif" font-size="10" font-weight="bold" fill="#DC2626">λ₁ ≤ 0.5λmax=31.1</text>
+  <text x="510" y="278" font-family="sans-serif" font-size="10" font-weight="bold" fill="#DC2626">36.3 &gt; 31.1 不安全!</text>
+  <text x="510" y="293" font-family="sans-serif" font-size="9.5" fill="#475569">需减小净距 l₁</text>
+</svg>
