@@ -137,6 +137,10 @@ select:focus-visible {
   padding-inline: clamp(16px, 4vw, 44px);
 }
 
+.app-shell.examples-shell {
+  max-width: 1120px;
+}
+
 .page-fade-enter-active {
   transition: opacity 120ms ease-out;
 }

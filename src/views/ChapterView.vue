@@ -6,6 +6,7 @@ import { renderInline, renderMarkdown } from '../lib/markdown'
 import { computeChapterMastery, hasAnsweredQuestion, store } from '../lib/storage'
 import { isCardDue, todayStr } from '../lib/srs'
 import ImageLightbox from '../components/ImageLightbox.vue'
+import ChapterExamples from '../components/ChapterExamples.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -13,7 +14,6 @@ const router = useRouter()
 const courseId = computed(() => route.params.courseId)
 const chapterId = computed(() => route.params.chapterId)
 
-const activeTab = ref('notes') // 'notes' | 'quiz' | 'cards'
 const loading = ref(true)
 const course = ref(null)
 const notesRaw = ref('')
@@ -39,15 +39,22 @@ async function fetchChapter() {
 
 onMounted(fetchChapter)
 watch([courseId, chapterId], fetchChapter)
-watch([courseId, chapterId, () => route.query.tab], ([, chapter, tab]) => {
-  if (!chapter) return
-  activeTab.value = tab === 'quiz' ? 'quiz' : 'notes'
+watch([courseId, chapterId, () => route.query.tab], () => {
   selectedType.value = 'all'
-}, { immediate: true })
+})
 
 const chapterMeta = computed(() =>
   (course.value?.chapters || []).find((ch) => ch.id === chapterId.value)
 )
+const activeTab = computed(() => {
+  const tab = route.query.tab
+  if (tab === 'examples' && chapterMeta.value?.exampleCount) return tab
+  return tab === 'quiz' || tab === 'cards' ? tab : 'notes'
+})
+
+function showTab(tab) {
+  router.replace({ query: { tab: tab === 'notes' ? undefined : tab } })
+}
 
 const headings = computed(() => {
   const list = []
@@ -159,18 +166,29 @@ function startCards(mode) {
     </header>
 
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn" :class="{ active: activeTab === 'notes' }" @click="activeTab = 'notes'">
+      <button type="button" class="tab-btn" :class="{ active: activeTab === 'notes' }" @click="showTab('notes')">
         知识点
       </button>
-      <button type="button" class="tab-btn" :class="{ active: activeTab === 'quiz' }" @click="activeTab = 'quiz'">
+      <button
+        v-if="chapterMeta?.exampleCount"
+        type="button"
+        class="tab-btn"
+        :class="{ active: activeTab === 'examples' }"
+        @click="showTab('examples')"
+      >
+        例题 ({{ chapterMeta.exampleCount }})
+      </button>
+      <button type="button" class="tab-btn" :class="{ active: activeTab === 'quiz' }" @click="showTab('quiz')">
         刷题 ({{ quizStats.total }})
       </button>
-      <button type="button" class="tab-btn" :class="{ active: activeTab === 'cards' }" @click="activeTab = 'cards'">
+      <button type="button" class="tab-btn" :class="{ active: activeTab === 'cards' }" @click="showTab('cards')">
         闪卡 ({{ cardStats.total }})
       </button>
     </div>
 
     <div v-if="loading" class="card muted">正在加载本章内容...</div>
+
+    <ChapterExamples v-else-if="activeTab === 'examples'" :key="chapterId" :course-id="courseId" :chapter-id="chapterId" />
 
     <!-- Tab 1: Notes -->
     <template v-else-if="activeTab === 'notes'">

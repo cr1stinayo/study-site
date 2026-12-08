@@ -39,6 +39,7 @@ function priorityStars(p = 2) {
 }
 
 const review = computed(() => courseData.value?.review)
+const exampleChapters = computed(() => chapterRows.value.filter((ch) => ch.exampleCount))
 const chapterGroups = computed(() => [
   { title: review.value ? '必修章节' : '章节目录', chapters: chapterRows.value.filter((ch) => !ch.supplementary) },
   { title: '选修备查 · 结构力学习题集', supplementary: true, chapters: chapterRows.value.filter((ch) => ch.supplementary) }
@@ -87,6 +88,20 @@ const practiceQuery = computed(() => review.value
           >
             {{ courseId === 'advanced-math' ? '模拟考试' : '基础自测' }}
           </button>
+        </div>
+      </section>
+
+      <section v-if="exampleChapters.length" class="card stack-xs">
+        <h2 class="section-title">课件例题</h2>
+        <div class="row wrap example-links">
+          <router-link
+            v-for="ch in exampleChapters"
+            :key="ch.id"
+            :to="{ path: `/c/${courseId}/${ch.id}`, query: { tab: 'examples' } }"
+            class="btn btn-soft btn-sm"
+          >
+            第{{ Number(ch.id.slice(2)) }}章例题
+          </router-link>
         </div>
       </section>
 
@@ -155,6 +170,10 @@ const practiceQuery = computed(() => review.value
 .section-title {
   margin: 0;
   font-size: 16px;
+}
+
+.example-links {
+  gap: 8px;
 }
 
 .supplementary summary {

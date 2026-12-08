@@ -17,7 +17,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="app-shell" :class="{ 'focus-mode': hideNav, 'home-shell': route.path === '/' }">
+  <main
+    class="app-shell"
+    :class="{
+      'focus-mode': hideNav,
+      'home-shell': route.path === '/',
+      'examples-shell': route.params.courseId === 'steel-structure' && route.query.tab === 'examples'
+    }"
+  >
     <router-view v-slot="{ Component }">
       <transition name="page-fade" mode="out-in">
         <component :is="Component" />

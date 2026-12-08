@@ -45,6 +45,10 @@ export async function loadChapterNotes(courseId, chapterId) {
   return await fetchText(`${courseId}/${chapterId}/notes.md`, '')
 }
 
+export async function loadChapterExamples(courseId, chapterId) {
+  return await fetchJson(`${courseId}/${chapterId}/examples.json`)
+}
+
 export async function loadChapterQuestions(courseId, chapterId) {
   const list = (await fetchJson(`${courseId}/${chapterId}/questions.json`, [])) || []
   return list.map((q) => ({ ...q, courseId, chapterId }))
