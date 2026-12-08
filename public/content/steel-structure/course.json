@@ -13,25 +13,29 @@
       "id": "ch04",
       "title": "第4章 钢结构的连接（焊缝与螺栓）",
       "subtitle": "概念 + 角焊缝/对接焊缝/螺栓群强度验算流程",
-      "priority": 3
+      "priority": 3,
+      "exampleCount": 5
     },
     {
       "id": "ch06",
       "title": "第6章 轴心受力构件",
       "subtitle": "失稳模式、格构式换算长细比 + 轴拉/轴压稳定与刚度验算",
-      "priority": 3
+      "priority": 3,
+      "exampleCount": 5
     },
     {
       "id": "ch07",
       "title": "第7章 受弯构件（梁）",
       "subtitle": "整体稳定影响因素、加劲肋配置 + 梁强度/刚度/稳定验算",
-      "priority": 3
+      "priority": 3,
+      "exampleCount": 6
     },
     {
       "id": "ch08",
       "title": "第8章 拉弯和压弯构件",
       "subtitle": "等效弯矩系数、实腹/格构式压弯构件强度与平面内外稳定",
-      "priority": 3
+      "priority": 3,
+      "exampleCount": 5
     }
   ]
 }
