@@ -6,7 +6,6 @@ import ProgressRing from '../components/ProgressRing.vue'
 
 const catalog = ref([])
 const loading = ref(true)
-const showExtendGuide = ref(false)
 
 onMounted(async () => {
   catalog.value = await loadGlobalCatalog()
@@ -42,16 +41,7 @@ const items = computed(() =>
   <div class="stack-md">
     <header class="topbar">
       <h1 class="topbar-title" style="font-size: 20px;">全部课程</h1>
-      <button type="button" class="btn btn-secondary btn-sm" @click="showExtendGuide = !showExtendGuide">
-        {{ showExtendGuide ? '收起说明' : '如何添加新课' }}
-      </button>
     </header>
-
-    <section v-if="showExtendGuide" class="card-subtle stack-xs small">
-      <strong>零代码扩展新课程（土力学 / 混凝土 / 日语等）</strong>
-      <div>1. 在 <code>public/content/</code> 下新建课程文件夹（如 <code>soil-mechanics</code>），参考 <code>_templates/</code> 放入 <code>course.json</code> 和章节文件。</div>
-      <div>2. 在 <code>public/content/courses.json</code> 中追加一条课程元数据，刷新页面即可自动加载。</div>
-    </section>
 
     <div v-if="loading" class="card muted">加载中...</div>
 
