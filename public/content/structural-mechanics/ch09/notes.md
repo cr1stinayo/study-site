@@ -42,6 +42,8 @@ $$[t] = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha 
 
 ![](img/ch09-coding.svg)
 
+![含内铰门式刚架先处理法位移总码与等效结点荷载](img/ch09-portal-frame.svg)
+
 ### 位移总码编制要点（先处理法）
 1. **支座为零位移**：固定端或固定铰支座处被约束为零的位移分量**直接编为 $0$**，不列入总未知量。
 2. **忽略轴向变形时的简化**：若刚架各杆不计轴向变形（$EA\to\infty$），杆件沿轴线长度不变，则：

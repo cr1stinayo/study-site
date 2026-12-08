@@ -159,6 +159,7 @@
     "outlineRef": "考试说明计算重点6)：压弯构件强度和稳定验算",
     "difficulty": 3,
     "source": "AI按2026考试说明编写（请对照讲义例题核对系数）",
+    "image": "img/ch08-beam-column.svg",
     "stem": "某无侧移框架柱采用焊接工字形截面 $\\text{H}400\\times 300\\times 10\\times 14$（Q235 钢，$f = 215\\text{ N/mm}^2$，$\\varepsilon_k = 1.0$，绕 $x$ 轴属 $b$ 类截面，绕 $y$ 轴属 $c$ 类截面）。截面几何特征：$A = 12120\\text{ mm}^2$，$W_x = 1.780\\times 10^6\\text{ mm}^3$，$i_x = 171.4\\text{ mm}$，$i_y = 72.1\\text{ mm}$。柱的计算长度 $l_{0x} = 6000\\text{ mm}$，$l_{0y} = 4200\\text{ mm}$。柱承受轴心压力设计值 $N = 1150\\text{ kN}$，两端作用同向单曲率弯矩（无横向荷载），柱顶 $M_1 = 135\\text{ kN}\\cdot\\text{m}$，柱底 $M_2 = 67.5\\text{ kN}\\cdot\\text{m}$。试验算该柱的强度、局部稳定、弯矩作用平面内稳定及平面外稳定。",
     "steps": [
       {
@@ -188,6 +189,7 @@
     "outlineRef": "考试说明计算重点6)：单轴对称压弯构件稳定验算",
     "difficulty": 3,
     "source": "AI按2026考试说明编写（请对照讲义例题核对系数）",
+    "image": "img/ch08-beam-column.svg",
     "stem": "某双角钢（近似按 T 形截面计）Q235 压弯构件（$f = 215\\text{ N/mm}^2$，$\\varepsilon_k = 1.0$），截面参数为：$A = 6220\\text{ mm}^2$，翼缘侧受压抵抗矩 $W_{1x} = 7.149\\times 10^5\\text{ mm}^3$，腹板趾端受拉侧抵抗矩 $W_{2x} = 2.424\\times 10^5\\text{ mm}^3$，$i_x = 93.44\\text{ mm}$，$i_y = 50.96\\text{ mm}$；板件满足 S2 级要求（按 2026 考试说明取 $\\gamma_{1x} = 1.05$，$\\gamma_{2x} = 1.20$）。绕 $x$ 轴属 $b$ 类截面、$l_{0x} = 4000\\text{ mm}$；绕 $y$ 轴属 $c$ 类截面、$l_{0y} = 3000\\text{ mm}$。构件承受轴压力设计值 $N = 400\\text{ kN}$，两端作用相等同向弯矩 $M_x = 65\\text{ kN}\\cdot\\text{m}$（翼缘受压、腹板趾端受拉）。试验算该 T 形构件的弯矩作用平面内稳定（含两侧边缘）及平面外稳定。",
     "steps": [
       {
@@ -238,6 +240,7 @@
     "outlineRef": "老师通知必做：教材例8-2（中间设侧向支承的压弯柱全套验算）",
     "difficulty": 3,
     "source": "教材例8-2（老师通知必做）",
+    "image": "img/ch08-beam-column.svg",
     "stem": "某 Q235 钢焰切边焊接工字形截面压弯构件（两翼缘 $320\\times 12\\text{ mm}$、腹板 $640\\times 10\\text{ mm}$，两轴均属 $b$ 类截面，$f = 215\\text{ N/mm}^2$），两端铰支、全长 $15\\text{ m}$，在中间 $1/3$ 长度处（$B、C$ 点）设有侧向支承（即 $l_{0x} = 15\\text{ m}, l_{0y} = 5\\text{ m}$），无削弱。柱承受轴心压力设计值 $N = 900\\text{ kN}$、跨中横向集中力设计值 $F = 100\\text{ kN}$。截面参数为：$A = 140.8\\text{ cm}^2, I_x = 103475\\text{ cm}^4, W_{1x} = 3117\\text{ cm}^3, i_x = 27.11\\text{ cm}, i_y = 6.82\\text{ cm}$。试验算该构件的强度与整体稳定承载力。",
     "steps": [
       {
@@ -295,6 +298,7 @@
     "outlineRef": "老师通知必做：教材例8-4（压弯构件局部稳定验算）",
     "difficulty": 2,
     "source": "教材例8-4（老师通知必做）",
+    "image": "img/ch08-beam-column.svg",
     "stem": "条件同教材例 8-2：某 Q235 钢焊接工字形截面压弯构件（两翼缘 $320\\times 12\\text{ mm}$，腹板 $640\\times 10\\text{ mm}$，$A = 140.8\\text{ cm}^2, I_x = 103475\\text{ cm}^4, \\varepsilon_k = 1.0$），承受轴心压力设计值 $N = 900\\text{ kN}$、最大弯矩设计值 $M_x = 375\\text{ kN}\\cdot\\text{m}$。试验算此压弯构件的局部稳定并确定截面宽厚比等级。",
     "steps": [
       {
@@ -320,6 +324,7 @@
     "outlineRef": "教材课后重点：习题 8.1（HN400×200×8×13 偏心受压柱承载力验算）",
     "difficulty": 3,
     "source": "教材课后习题8.1",
+    "image": "img/ch08-beam-column.svg",
     "stem": "有一两端铰接长度 $l = 4\\text{ m}$ 的偏心受压柱，采用 Q235 热轧窄翼缘 H 型钢 $\\text{HN}400\\times 200\\times 8\\times 13$（$r = 16\\text{ mm}, A = 8412\\text{ mm}^2, I_x = 2.37\\times 10^8\\text{ mm}^4, W_x = 1.19\\times 10^6\\text{ mm}^3, i_x = 168\\text{ mm}, i_y = 45.4\\text{ mm}$；绕 $x$ 轴属 $a$ 类、绕 $y$ 轴属 $b$ 类截面，$f = 215\\text{ N/mm}^2, \\varepsilon_k = 1.0$），承受轴压力设计值 $N = 490\\text{ kN}$，两端偏心距相同（同向单曲率），皆为 $e = 200\\text{ mm}$。试验算该柱的承载力是否满足要求。",
     "steps": [
       {
@@ -357,22 +362,27 @@
       "老师点名例题",
       "平面内稳定"
     ],
-    "outlineRef": "课件例8.2 · 平面内稳定",
+    "outlineRef": "课件例8.2 · 压弯柱平面内稳定",
     "difficulty": 2,
     "source": "课件例8.2（PDF 第48页，改编自测）",
-    "stem": "某 Q235 压弯柱 $N=174.2$ kN、$M_x=386.6$ kN·m，$A=13670$ mm²，$W_{1x}=2.00\\times10^6$ mm³，$\\lambda_x=72.7$，$E=206000$ MPa。给定 $\\varphi_x=0.825,\\ \\gamma_x=1.05,\\ \\beta_{mx}=1.0$，求平面内稳定验算应力并与 $f=215$ MPa 比较。",
-    "answer": "$N^\\prime_{Ex}\\approx4781$ kN，验算应力约 $205.1<215$ MPa，满足。",
-    "explanation": "先算 $N^\\prime_{Ex}=\\pi^2EA/(1.1\\lambda_x^2)$，再代入 $N/(\\varphi_xA)+\\beta_{mx}M_x/[\\gamma_x W_{1x}(1-0.8N/N^\\prime_{Ex})]$。",
+    "image": "img/ch08-beam-column.svg",
+    "stem": "某双轴对称实腹式 Q235 压弯钢柱（$f = 215\\text{ MPa}$，$E = 2.06\\times 10^5\\text{ MPa}$），承受轴心压力设计值 $N = 174.2\\text{ kN}$、绕强轴最大弯矩设计值 $M_x = 386.6\\text{ kN}\\cdot\\text{m}$。已知毛截面面积 $A = 13670\\text{ mm}^2$，受压翼缘侧毛截面抵抗矩 $W_{1x} = 2.00\\times 10^6\\text{ mm}^3$，平面内长细比 $\\lambda_x = 72.7$，对应轴心受压稳定系数 $\\varphi_x = 0.825$，截面塑性发展系数 $\\gamma_x = 1.05$，平面内等效弯矩系数 $\\beta_{mx} = 1.0$。试计算欧拉参数 $N'_{Ex}$ 与弯矩作用平面内整体稳定验算应力，并判断是否满足要求。",
     "steps": [
       {
-        "title": "计算过程",
-        "content": "先算 $N^\\prime_{Ex}=\\pi^2EA/(1.1\\lambda_x^2)$，再代入 $N/(\\varphi_xA)+\\beta_{mx}M_x/[\\gamma_x W_{1x}(1-0.8N/N^\\prime_{Ex})]$。"
+        "title": "① 计算考虑抗力分项系数的欧拉临界力参数 $N'_{Ex}$",
+        "content": "注意公式分母包含抗力分项系数 **$1.1$**：\n$$N'_{Ex} = \\frac{\\pi^2 E A}{1.1 \\lambda_x^2} = \\frac{\\pi^2 \\times 2.06\\times 10^5 \\times 13670}{1.1 \\times 72.7^2} = 4.7805\\times 10^6\\text{ N} \\approx 4781\\text{ kN}$$"
       },
       {
-        "title": "结果",
-        "content": "$N^\\prime_{Ex}\\approx4781$ kN，验算应力约 $205.1<215$ MPa，满足。"
+        "title": "② 分别计算轴压稳定项与二阶放大弯矩项应力",
+        "content": "- **轴心受压稳定应力项**（分母乘 $\\varphi_x$）：\n  $$\\sigma_1 = \\frac{N}{\\varphi_x A} = \\frac{174.2 \\times 10^3}{0.825 \\times 13670} = 15.45\\text{ MPa}$$\n- **二阶效应弯矩放大因子**：\n  $$1 - 0.8\\frac{N}{N'_{Ex}} = 1 - 0.8 \\times \\frac{174.2}{4780.5} = 1 - 0.02915 = 0.9708$$\n- **弯曲稳定应力项**（含 $\\beta_{mx}, \\gamma_x$ 及二阶放大分母）：\n  $$\\sigma_2 = \\frac{\\beta_{mx} M_x}{\\gamma_x W_{1x} (1 - 0.8 N / N'_{Ex})} = \\frac{1.0 \\times 386.6 \\times 10^6}{1.05 \\times 2.00\\times 10^6 \\times 0.9708} = 189.62\\text{ MPa}$$"
+      },
+      {
+        "title": "③ 叠加平面内稳定应力并与 $f$ 对比判定",
+        "content": "$$\\sigma = \\sigma_1 + \\sigma_2 = 15.45 + 189.62 = 205.07 \\approx 205.1\\text{ MPa} \\le f = 215\\text{ MPa}$$\n该柱弯矩作用平面内整体稳定**满足要求**。"
       }
-    ]
+    ],
+    "answer": "$N'_{Ex} \\approx 4781\\text{ kN}$，平面内稳定验算应力约 $205.1\\text{ MPa} < f = 215\\text{ MPa}$，满足要求。",
+    "explanation": "背熟公式位置避免张冠李戴：① $\\varphi_x$ 只放在第一项轴压分母 $\\varphi_x A$ 中；② $N'_{Ex} = \\pi^2 EA / (1.1\\lambda_x^2)$ 必须除 $1.1$；③ 二阶弯矩放大项 $(1 - 0.8N/N'_{Ex})$ 与塑性发展系数 $\\gamma_x$ 都在第二项弯矩分母中（而平面外稳定公式中既没有二阶项也没有 $\\gamma_x$！）。"
   },
   {
     "id": "steel-ch08-review-lateral-restraint",

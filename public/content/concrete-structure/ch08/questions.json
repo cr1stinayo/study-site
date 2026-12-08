@@ -112,12 +112,16 @@
     "stem": "某矩形截面偏心受拉构件 $b \\times h = 250\\text{ mm} \\times 400\\text{ mm}$，$a_s = a_s' = 40\\text{ mm}$（$h_0 = 360\\text{ mm}$），采用 C30 混凝土（$f_c = 14.3\\text{ N/mm}^2,\\; f_t = 1.43\\text{ N/mm}^2$）、HRB400 钢筋（$f_y = f_y' = 360\\text{ N/mm}^2,\\; \\xi_b = 0.518$）。试按以下两种内力工况分别求所需纵向钢筋面积：（1）**工况 A**：$N = 500\\text{ kN}$，$M = 40\\text{ kN}\\cdot\\text{m}$；（2）**工况 B**：$N = 300\\text{ kN}$，$M = 120\\text{ kN}\\cdot\\text{m}$（取 $A_s'$ 按构造配置不计入受压）。",
     "steps": [
       {
-        "title": "① 工况 A 计算（判别为小偏心受拉）",
-        "content": "- 偏心距：$e_0 = \\dfrac{M}{N} = \\dfrac{40 \\times 10^6}{500 \\times 10^3} = 80.0\\text{ mm} \\le \\dfrac{h}{2} - a_s' = 200 - 40 = 160.0\\text{ mm}$，故属**小偏心受拉**。\n- 力臂距离：$e = 160.0 - 80.0 = 80.0\\text{ mm}$，$e' = 160.0 + 80.0 = 240.0\\text{ mm}$。\n- 两侧钢筋面积（全截面受拉，无混凝土项）：\n$$A_s = \\frac{N e'}{f_y (h_0 - a_s')} = \\frac{500 \\times 10^3 \\times 240.0}{360 \\times (360 - 40)} = 1041.7\\text{ mm}^2$$\n$$A_s' = \\frac{N e}{f_y' (h_0 - a_s')} = \\frac{500 \\times 10^3 \\times 80.0}{360 \\times (360 - 40)} = 347.2\\text{ mm}^2$$"
+        "title": "① 判别大小偏心受拉界限值 $\\dfrac{h}{2} - a_s'$",
+        "content": "截面半高到钢筋合力点距离为 $\\dfrac{h}{2} - a_s' = 200 - 40 = 160.0\\text{ mm}$（两侧钢筋间距 $h_0 - a_s' = 360 - 40 = 320\\text{ mm}$）：\n- 工况 A：$e_0 = \\dfrac{40\\times 10^6}{500\\times 10^3} = 80.0\\text{ mm} \\le 160.0\\text{ mm}$，轴拉力作用在两侧钢筋之间，属**小偏心受拉**（全截面受拉开裂）；\n- 工况 B：$e_0 = \\dfrac{120\\times 10^6}{300\\times 10^3} = 400.0\\text{ mm} > 160.0\\text{ mm}$，轴拉力作用在钢筋外侧，属**大偏心受拉**（一侧受拉、一侧受压）。"
       },
       {
-        "title": "② 工况 B 计算（判别为大偏心受拉）",
-        "content": "- 偏心距：$e_0 = \\dfrac{M}{N} = \\dfrac{120 \\times 10^6}{300 \\times 10^3} = 400.0\\text{ mm} > 160.0\\text{ mm}$，故属**大偏心受拉**。\n- 偏心距至受拉筋距离：$e = e_0 - \\left(\\dfrac{h}{2} - a_s\\right) = 400.0 - 160.0 = 240.0\\text{ mm}$。\n- 取 $A_s' = 0$（仅用混凝土受压）：\n$$\\alpha_s = \\frac{N e}{\\alpha_1 f_c b h_0^2} = \\frac{300 \\times 10^3 \\times 240.0}{1.0 \\times 14.3 \\times 250 \\times 360^2} = 0.1554 \\le \\alpha_{s,\\max} = 0.384$$\n$$\\xi = 1 - \\sqrt{1 - 2 \\times 0.1554} = 0.1704 \\le 0.518, \\qquad x = \\xi h_0 = 0.1704 \\times 360 = 61.34\\text{ mm}$$\n- 所需受拉钢筋面积（**受拉筋承担混凝土压力与轴拉力之和**）：\n$$A_s = \\frac{\\alpha_1 f_c b x + N}{f_y} = \\frac{14.3 \\times 250 \\times 61.34 + 300 \\times 10^3}{360} = 1440.4\\text{ mm}^2$$\n（受压侧仍需按最小配筋率配置架立构造筋 $A_{s,\\min} = 0.20\\% \\times 250 \\times 400 = 200\\text{ mm}^2$，如 $2\\text{C}12 = 226\\text{ mm}^2$。）"
+        "title": "② 工况 A（小偏心受拉）：按两侧钢筋力矩平衡求 $A_s$ 与 $A_s'$",
+        "content": "轴力至远侧钢筋 $A_s'$ 距离 $e' = 160.0 + 80.0 = 240.0\\text{ mm}$，至近侧钢筋 $A_s$ 距离 $e = 160.0 - 80.0 = 80.0\\text{ mm}$（混凝土全开裂不参与工作）：\n$$A_s = \\frac{N e'}{f_y (h_0 - a_s')} = \\frac{500 \\times 10^3 \\times 240.0}{360 \\times 320} = 1041.7\\text{ mm}^2$$\n$$A_s' = \\frac{N e}{f_y' (h_0 - a_s')} = \\frac{500 \\times 10^3 \\times 80.0}{360 \\times 320} = 347.2\\text{ mm}^2$$"
+      },
+      {
+        "title": "③ 工况 B（大偏心受拉）：求混凝土受压区高度 $x$ 与受拉钢筋 $A_s$",
+        "content": "轴力至近侧受拉筋 $A_s$ 的距离 $e = e_0 - \\left(\\dfrac{h}{2} - a_s\\right) = 400.0 - 160.0 = 240.0\\text{ mm}$。取 $A_s' = 0$（仅计混凝土受压）：\n$$\\alpha_s = \\frac{N e}{\\alpha_1 f_c b h_0^2} = \\frac{300 \\times 10^3 \\times 240.0}{1.0 \\times 14.3 \\times 250 \\times 360^2} = 0.1554 \\le \\alpha_{s,\\max} = 0.384$$\n$$\\xi = 1 - \\sqrt{1 - 2 \\times 0.1554} = 0.1698 \\le 0.518, \\qquad x = \\xi h_0 = 0.1698 \\times 360 = 61.14\\text{ mm}$$\n所需受拉钢筋面积（**注意大偏拉是 $+N$**，受拉筋同时平衡混凝土压力与外轴拉力）：\n$$A_s = \\frac{\\alpha_1 f_c b x + N}{f_y} = \\frac{14.3 \\times 250 \\times 61.14 + 300 \\times 10^3}{360} = 1440.4\\text{ mm}^2$$\n（受压侧另按最小配筋率构造配 $A_{s,\\min} = 0.20\\% \\times 250 \\times 400 = 200\\text{ mm}^2$，如 $2\\text{C}12$。）"
       }
     ],
     "answer": "（1）小偏拉：$A_s = 1041.7\\text{ mm}^2$，$A_s' = 347.2\\text{ mm}^2$；（2）大偏拉：$A_s = 1440.4\\text{ mm}^2$（受压侧构造配 $2\\text{C}12$）。",

@@ -14,6 +14,8 @@
 
 ![](img/ch10-sdof.svg)
 
+![单自由度体系典型母题图解：比例算法 vs 柔度法图乘 vs 一般算法](img/ch10-frames-beams.svg)
+
 1. **基本公式**：
    - **柔度法**：$\omega = \sqrt{\dfrac{1}{m\delta_{11}}}$，$T = \dfrac{2\pi}{\omega} = 2\pi\sqrt{m\delta_{11}}$（或以重力 $G=mg$ 表示：$\omega = \sqrt{\dfrac{g}{\Delta_{\text{st}}}}$）。
    - **刚度法**：$\omega = \sqrt{\dfrac{k}{m}}$，$T = 2\pi\sqrt{\dfrac{m}{k}}$，其中 $k = \dfrac{1}{\delta_{11}}$。

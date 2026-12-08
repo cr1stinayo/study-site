@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#13202C">第6章 受扭构件图解：核心截面几何参数 (A_cor, u_cor) 与剪扭相关性折减系数 β_t</text>
+  <line x1="20" y1="33" x2="620" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Pure Torsion Rectangular Section & Core Dimensions -->
+  <text x="160" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1B4FD8">① 受扭核心截面与“封闭箍+周边对称纵筋”</text>
+
+  <!-- Outer concrete rectangle b x h -->
+  <rect x="78" y="68" width="110" height="168" fill="#F8FAFC" stroke="#13202C" stroke-width="1.8"/>
+  <!-- Core area A_cor enclosed by stirrup inner skin -->
+  <rect x="92" y="82" width="82" height="140" fill="#DBEAFE" fill-opacity="0.55" stroke="#1B4FD8" stroke-width="2.2"/>
+  <!-- 6 symmetric longitudinal torsion bars (4 corners + 2 mid-height) -->
+  <circle cx="97" cy="87" r="4" fill="#B85D19"/>
+  <circle cx="169" cy="87" r="4" fill="#B85D19"/>
+  <circle cx="97" cy="152" r="4" fill="#B85D19"/>
+  <circle cx="169" cy="152" r="4" fill="#B85D19"/>
+  <circle cx="97" cy="217" r="4" fill="#B85D19"/>
+  <circle cx="169" cy="217" r="4" fill="#B85D19"/>
+
+  <!-- Dimension labels -->
+  <text x="133" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B4FD8">A_cor</text>
+  <text x="133" y="158" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#13202C">b_cor × h_cor</text>
+  <line x1="78" y1="248" x2="188" y2="248" stroke="#13202C" stroke-width="1.1"/>
+  <text x="133" y="261" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#13202C">b (b_cor 按箍筋内表面计)</text>
+  <line x1="62" y1="82" x2="62" y2="222" stroke="#1B4FD8" stroke-width="1.1"/>
+  <text x="56" y="154" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1B4FD8">h_cor</text>
+
+  <text x="200" y="92" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1B4FD8">封闭受扭箍筋 A_st1</text>
+  <text x="200" y="108" font-family="sans-serif" font-size="9.5" fill="#475569">(末端135°弯钩)</text>
+  <text x="200" y="136" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">受扭纵筋 A_stl</text>
+  <text x="200" y="152" font-family="sans-serif" font-size="9.5" fill="#475569">(沿周边均匀对称布置)</text>
+  <text x="200" y="182" font-family="sans-serif" font-size="10" fill="#0F766E" font-weight="bold">W_t = b²(3h - b)/6</text>
+  <text x="200" y="198" font-family="sans-serif" font-size="10" fill="#13202C">u_cor = 2(b_cor+h_cor)</text>
+
+  <rect x="20" y="270" width="286" height="40" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="28" y="286" font-family="sans-serif" font-size="10" fill="#13202C">纯扭公式: T ≤ 0.35f_t W_t + 1.2√ζ · f_yv (A_st1/s) A_cor</text>
+  <text x="28" y="302" font-family="sans-serif" font-size="10" fill="#B85D19" font-weight="bold">纵箍强度比 ζ = (f_y A_stl)/(f_yv u_cor A_st1/s) ∈ [0.6, 1.7]</text>
+
+  <line x1="316" y1="44" x2="316" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Right: Trilinear Shear-Torsion Interaction Diagram (beta_t) -->
+  <text x="478" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">② 混凝土剪扭承载力三折线相关关系 (β_t)</text>
+
+  <!-- Axes: Horizontal T_c / T_c0, Vertical V_c / V_c0 -->
+  <line x1="364" y1="216" x2="584" y2="216" stroke="#13202C" stroke-width="1.5" marker-end="url(#arr-b)"/>
+  <line x1="364" y1="216" x2="364" y2="74" stroke="#13202C" stroke-width="1.5" marker-end="url(#arr-b)"/>
+  <text x="580" y="232" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">抗扭比 β_t = T_c / T_c0</text>
+  <text x="372" y="80" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">抗剪比 1.5 - β_t = V_c / V_c0</text>
+
+  <!-- Trilinear polygon: (0, 1.0) -> (0.5, 1.0) -> (1.0, 0.5) -> (1.0, 0) -->
+  <!-- Let scale 1.0 = 120px: x0=364, y0=216 => 0.5 is +60, 1.0 is +120 (let's make 1.0 = 150px on x, 116px on y) -->
+  <polygon points="364,100 444,100 524,158 524,216 364,216" fill="#ECFDF5" stroke="#0F766E" stroke-width="2.2"/>
+  <line x1="444" y1="100" x2="444" y2="216" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="364" y1="158" x2="524" y2="158" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
+  <circle cx="444" cy="100" r="3.5" fill="#0F766E"/>
+  <circle cx="524" cy="158" r="3.5" fill="#B85D19"/>
+
+  <text x="356" y="104" text-anchor="end" font-family="sans-serif" font-size="10" font-weight="bold" fill="#13202C">1.0</text>
+  <text x="356" y="162" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">0.5</text>
+  <text x="444" y="230" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">0.5</text>
+  <text x="524" y="230" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#13202C">1.0</text>
+  <text x="494" y="124" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">(1.5-β_t) + β_t = 1.5</text>
+
+  <rect x="330" y="242" width="292" height="68" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="338" y="258" font-family="sans-serif" font-size="10" fill="#13202C" font-weight="bold">• 剪扭截面限制: V/(b h₀) + T/(0.8 W_t) ≤ 0.25 β_c f_c</text>
+  <text x="338" y="275" font-family="sans-serif" font-size="10" fill="#1B4FD8" font-weight="bold">• β_t = 1.5 / [ 1 + 0.5 (V W_t)/(T b h₀) ] (限 0.5 ≤ β_t ≤ 1.0)</text>
+  <text x="338" y="292" font-family="sans-serif" font-size="10" fill="#0F766E">• 混凝土分担: V_c = (1.5 - β_t)·0.7 f_t b h₀ ； T_c = β_t·0.35 f_t W_t</text>
+  <text x="338" y="305" font-family="sans-serif" font-size="9.5" fill="#475569">• 钢筋按“弯+扭纵筋面积叠加、剪+扭箍筋面积叠加”分别配筋后合并</text>
+</svg>

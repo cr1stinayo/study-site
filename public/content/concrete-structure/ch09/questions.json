@@ -156,6 +156,7 @@
     "outlineRef": "9.2.3 我国规范裂缝宽度计算",
     "difficulty": 2,
     "source": "AI按GB 50010规范编写",
+    "image": "img/ch09-crack-deflection.svg",
     "stem": "某室内一类环境 C30 矩形截面简支梁，$b \\times h = 250\\text{ mm} \\times 500\\text{ mm}$，$h_0 = 460\\text{ mm}$，最外层纵筋保护层厚度 $c_s = 25\\text{ mm}$，梁底配置单排 HRB400 钢筋 $4\\text{C}22$（$A_s = 1520\\text{ mm}^2$，$d_{eq} = 22\\text{ mm}$，$E_s = 2.0 \\times 10^5\\text{ N/mm}^2$）。已知 C30 轴心抗拉强度标准值 $f_{tk} = 2.01\\text{ N/mm}^2$，荷载准永久组合跨中弯矩 $M_q = 90.0\\text{ kN}\\cdot\\text{m}$。试验算该梁最大裂缝宽度 $w_{\\max}$ 是否满足允许限值 $[w_{\\lim}] = 0.30\\text{ mm}$。",
     "steps": [
       {
@@ -184,6 +185,7 @@
     "outlineRef": "GB/T 50010 第 3.4.3、7.2.1～7.2.5 条",
     "difficulty": 3,
     "source": "AI按GB 50010规范编写",
+    "image": "img/ch09-crack-deflection.svg",
     "stem": "某普通钢筋混凝土矩形简支梁承受全跨均布荷载，$b=250\\,\\text{mm}$，$h=500\\,\\text{mm}$，$h_0=460\\,\\text{mm}$，$A_s=1520\\,\\text{mm}^2$，跨度 $l_0=6.0\\,\\text{m}$。取 $E_c=3.0\\times10^4\\,\\text{N/mm}^2$，$E_s=2.0\\times10^5\\,\\text{N/mm}^2$，$f_{tk}=2.01\\,\\text{N/mm}^2$。已知准永久组合跨中弯矩 $M_q=90.0\\,\\text{kN}\\cdot\\text{m}$，标准组合弯矩 $M_k=120.0\\,\\text{kN}\\cdot\\text{m}$。无受压纵筋，取长期影响系数 $\\theta=2.0$。按 GB/T 50010-2010（2024 年版）验算最大挠度，限值取 $24.0\\,\\text{mm}$。",
     "steps": [
       {

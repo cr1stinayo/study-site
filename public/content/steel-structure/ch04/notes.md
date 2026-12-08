@@ -9,6 +9,8 @@
 
 ![双角钢三面围焊内力分配与螺栓群连接受力对比](img/ch04-angle-bracket.svg)
 
+![牛腿三面围焊扭剪、T形斜拉角焊缝与双角钢牛腿两肢栓群图解](img/ch04-eccentric-welds-bolts.svg)
+
 ---
 
 ## 老师点名例题 · 第4章

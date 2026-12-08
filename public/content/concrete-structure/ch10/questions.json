@@ -175,15 +175,20 @@
     "outlineRef": "10.6 预应力轴心受拉构件计算",
     "difficulty": 2,
     "source": "AI按GB 50010规范编写",
+    "image": "img/ch10-prestress.svg",
     "stem": "某先张法预应力混凝土轴心受拉构件截面尺寸 $b \\times h = 200\\text{ mm} \\times 200\\text{ mm}$（$A = 40000\\text{ mm}^2$），采用 C40 混凝土（$f_{tk} = 2.39\\text{ N/mm}^2,\\; E_c = 3.25 \\times 10^4\\text{ N/mm}^2$），配置钢绞线 $A_p = 400\\text{ mm}^2$（$f_{py} = 1320\\text{ N/mm}^2,\\; E_p = 1.95 \\times 10^5\\text{ N/mm}^2$），已求得扣除全部预应力损失后的有效预应力 $\\sigma_{pe} = 800\\text{ N/mm}^2$，简化取有效预压应力 $\\sigma_{pc\\text{II}} = \\dfrac{\\sigma_{pe} A_p}{A}$。试求：（1）换算截面面积 $A_0$ 及混凝土有效预压应力 $\\sigma_{pc\\text{II}}$；（2）构件的消压荷载 $N_0$、开裂荷载 $N_{\\text{cr}}$ 与正截面极限受拉承载力 $N_u$。",
     "steps": [
       {
-        "title": "① 计算换算截面面积 A_0 与混凝土有效预压应力 σ_pcII",
+        "title": "① 计算换算截面面积 $A_0$ 与混凝土有效预压应力 $\\sigma_{pc\\text{II}}$",
         "content": "$$\\alpha_E = \\frac{E_p}{E_c} = \\frac{1.95 \\times 10^5}{3.25 \\times 10^4} = 6.0$$\n$$A_0 = A + \\alpha_E A_p = 40000 + 6.0 \\times 400 = 42400\\text{ mm}^2$$\n$$\\sigma_{pc\\text{II}} = \\frac{\\sigma_{pe} A_p}{A} = \\frac{800 \\times 400}{40000} = 8.00\\text{ N/mm}^2$$"
       },
       {
-        "title": "② 分别求消压荷载 N_0、开裂荷载 N_cr 与极限承载力 N_u",
-        "content": "- **消压荷载 $N_0$**（混凝土预压应力恰好减为零）：\n$$N_0 = \\sigma_{pc\\text{II}} A_0 = 8.00 \\times 42400 = 339.20\\text{ kN}$$\n- **开裂荷载 $N_{\\text{cr}}$**（混凝土达到 $f_{tk} = 2.39\\text{ N/mm}^2$）：\n$$N_{\\text{cr}} = (\\sigma_{pc\\text{II}} + f_{tk}) A_0 = (8.00 + 2.39) \\times 42400 = 440.54\\text{ kN}$$\n- **正截面受拉极限承载力 $N_u$**（混凝土退出工作，预应力筋达 $f_{py}$）：\n$$N_u = f_{py} A_p = 1320 \\times 400 = 528.00\\text{ kN} > N_{\\text{cr}}$$"
+        "title": "② 计算使用阶段消压荷载 $N_0$ 与开裂荷载 $N_{\\text{cr}}$",
+        "content": "- **消压荷载 $N_0$**（外拉力使混凝土预压应力恰好抵消为零）：\n$$N_0 = \\sigma_{pc\\text{II}} A_0 = 8.00 \\times 42400 = 339.20\\text{ kN}$$\n- **开裂荷载 $N_{\\text{cr}}$**（消压后混凝土继续受拉达到标准抗拉强度 $f_{tk} = 2.39\\text{ N/mm}^2$）：\n$$N_{\\text{cr}} = (\\sigma_{pc\\text{II}} + f_{tk}) A_0 = (8.00 + 2.39) \\times 42400 = 440.54\\text{ kN}$$"
+      },
+      {
+        "title": "③ 计算正截面受拉极限承载力 $N_u$ 并比较三阶段荷载",
+        "content": "达到承载能力极限状态时，全截面混凝土早已开裂退出工作，全部外拉力由预应力筋承担并达到抗拉设计强度 $f_{py}$：\n$$N_u = f_{py} A_p = 1320 \\times 400 = 528.00\\text{ kN}$$\n满足 $N_u (528.0) > N_{\\text{cr}} (440.54) > N_0 (339.20)$，具有充分抗裂度与延性安全储备。"
       }
     ],
     "answer": "（1）$A_0 = 42400\\text{ mm}^2$，$\\sigma_{pc\\text{II}} = 8.00\\text{ N/mm}^2$；（2）$N_0 = 339.20\\text{ kN}$，$N_{\\text{cr}} = 440.54\\text{ kN}$，$N_u = 528.00\\text{ kN}$。",

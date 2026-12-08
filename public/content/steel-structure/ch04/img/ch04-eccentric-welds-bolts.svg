@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="23" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#13202C">第4章 进阶节点图解：牛腿三面围焊扭剪 · T形斜拉角焊缝 · 双角钢牛腿两肢栓群</text>
+  <line x1="20" y1="32" x2="620" y2="32" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Panel 1 (Left): Bracket 3-sided fillet weld torsion+shear (习题 4.2) -->
+  <text x="110" y="50" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1B4FD8">① 牛腿三面围焊扭剪 (习题4.2)</text>
+  <!-- Column flange -->
+  <rect x="24" y="64" width="20" height="172" fill="#E2E8F0" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Bracket plate -->
+  <polygon points="44,82 184,82 184,196 124,218 44,218" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <!-- 3-sided weld [ shape -->
+  <polyline points="122,82 44,82 44,218 122,218" fill="none" stroke="#B85D19" stroke-width="4"/>
+  <!-- Weld group centroid O -->
+  <circle cx="63" cy="150" r="3" fill="#0F766E"/>
+  <text x="68" y="146" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0F766E">O(x₀)</text>
+  <line x1="44" y1="150" x2="188" y2="150" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Critical point A -->
+  <circle cx="122" cy="82" r="3.5" fill="#B85D19"/>
+  <text x="127" y="76" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">A(最不利)</text>
+  <!-- Force F -->
+  <line x1="176" y1="58" x2="176" y2="96" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="184" y="74" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1B4FD8">F</text>
+  <!-- Eccentricity e -->
+  <line x1="63" y1="236" x2="176" y2="236" stroke="#475569" stroke-width="1.1"/>
+  <line x1="63" y1="154" x2="63" y2="240" stroke="#64748B" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <line x1="176" y1="98" x2="176" y2="240" stroke="#64748B" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <text x="119" y="249" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#13202C">e = (l_wh - x₀) + e₁</text>
+  <rect x="18" y="258" width="186" height="50" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="24" y="274" font-family="sans-serif" font-size="10" fill="#13202C">I_p = I_x + I_y , M = F·e</text>
+  <text x="24" y="290" font-family="sans-serif" font-size="10" fill="#B85D19" font-weight="bold">τ_y = F/A_w + M·x_A/I_p (同向加)</text>
+  <text x="24" y="303" font-family="sans-serif" font-size="9.5" fill="#475569">√(τ_Mx² + τ_y²) ≤ f_f^w</text>
+
+  <line x1="212" y1="44" x2="212" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Panel 2 (Middle): T-joint oblique pull F with eccentricity e (课件例 4.4) -->
+  <text x="318" y="50" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E">② T形焊缝斜拉偏心 (课件例4.4)</text>
+  <!-- Column flange -->
+  <rect x="228" y="64" width="16" height="172" fill="#E2E8F0" stroke="#13202C" stroke-width="1.5"/>
+  <!-- T-plate -->
+  <rect x="244" y="84" width="84" height="132" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Dual vertical fillet welds -->
+  <line x1="244" y1="84" x2="244" y2="216" stroke="#B85D19" stroke-width="4.5"/>
+  <text x="251" y="98" font-family="sans-serif" font-size="9.5" fill="#B85D19" font-weight="bold">2条竖缝 l_w=384</text>
+  <!-- Centroid axis -->
+  <line x1="224" y1="150" x2="395" y2="150" stroke="#64748B" stroke-width="1" stroke-dasharray="4,2"/>
+  <circle cx="244" cy="150" r="2.8" fill="#13202C"/>
+  <!-- Action point shifted up by e=50 -->
+  <line x1="244" y1="120" x2="352" y2="120" stroke="#0F766E" stroke-width="1" stroke-dasharray="3,2"/>
+  <circle cx="328" cy="120" r="3" fill="#0F766E"/>
+  <!-- Eccentricity e=50 -->
+  <line x1="306" y1="120" x2="306" y2="150" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="284" y="138" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">e=50</text>
+  <!-- Oblique force F and components N=0.6F, V=0.8F -->
+  <line x1="328" y1="120" x2="386" y2="172" stroke="#13202C" stroke-width="2.2" marker-end="url(#arr-o)"/>
+  <text x="390" y="176" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#B85D19">F</text>
+  <line x1="328" y1="120" x2="384" y2="120" stroke="#1B4FD8" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <text x="364" y="112" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1B4FD8">N=0.6F</text>
+  <line x1="328" y1="120" x2="328" y2="174" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arr-t)"/>
+  <text x="334" y="172" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">V=0.8F</text>
+  <rect x="220" y="258" width="196" height="50" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="226" y="274" font-family="sans-serif" font-size="10" fill="#13202C">M = N·e = 0.6F×50 = 30F (N·mm)</text>
+  <text x="226" y="290" font-family="sans-serif" font-size="10" fill="#1B4FD8" font-weight="bold">σ_f = N/A_e + M/W_e , τ_f = V/A_e</text>
+  <text x="226" y="303" font-family="sans-serif" font-size="9.5" fill="#B85D19">√[(σ_f/1.22)² + τ_f²] ≤ f_f^w</text>
+
+  <line x1="424" y1="44" x2="424" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Panel 3 (Right): Double-angle bracket 2-leg HS bolts (习题 4.10) -->
+  <text x="532" y="50" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#B85D19">③ 双角钢牛腿两肢栓群 (习题4.10)</text>
+  <!-- Column flange -->
+  <rect x="440" y="64" width="16" height="172" fill="#E2E8F0" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Angle limb 2 against column & Angle limb 1 clamping bracket -->
+  <rect x="456" y="80" width="10" height="140" fill="#DBEAFE" stroke="#1B4FD8" stroke-width="1.4"/>
+  <rect x="466" y="80" width="58" height="140" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.4"/>
+  <!-- Bracket plate extending right -->
+  <polygon points="524,96 604,96 604,186 524,208" fill="#F8FAFC" stroke="#13202C" stroke-width="1.4"/>
+  <!-- Limb 2 bolts (horizontal into column, nf=1, 2 cols x m rows) -->
+  <line x1="436" y1="94" x2="470" y2="94" stroke="#1B4FD8" stroke-width="2"/>
+  <line x1="436" y1="118" x2="470" y2="118" stroke="#1B4FD8" stroke-width="2"/>
+  <line x1="436" y1="142" x2="470" y2="142" stroke="#1B4FD8" stroke-width="2"/>
+  <line x1="436" y1="166" x2="470" y2="166" stroke="#1B4FD8" stroke-width="2"/>
+  <line x1="436" y1="190" x2="470" y2="190" stroke="#1B4FD8" stroke-width="2"/>
+  <!-- Limb 1 bolts (1 col x n rows clamping bracket plate, nf=2) -->
+  <circle cx="496" cy="94" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <circle cx="496" cy="118" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <circle cx="496" cy="142" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <circle cx="496" cy="166" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <circle cx="496" cy="190" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <!-- Load F at 200 mm from column -->
+  <line x1="586" y1="62" x2="586" y2="96" stroke="#B85D19" stroke-width="2.2" marker-end="url(#arr-o)"/>
+  <text x="594" y="78" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#B85D19">F</text>
+  <!-- Dimensions 55 and 145 (total 200) -->
+  <line x1="456" y1="234" x2="496" y2="234" stroke="#475569" stroke-width="1.1"/>
+  <line x1="496" y1="234" x2="586" y2="234" stroke="#475569" stroke-width="1.1"/>
+  <line x1="456" y1="222" x2="456" y2="239" stroke="#64748B" stroke-width="0.9"/>
+  <line x1="496" y1="196" x2="496" y2="239" stroke="#64748B" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <line x1="586" y1="98" x2="586" y2="239" stroke="#64748B" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <text x="476" y="247" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">55</text>
+  <text x="541" y="247" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0F766E">e₁=145 (总200)</text>
+  <rect x="432" y="258" width="194" height="50" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="438" y="274" font-family="sans-serif" font-size="10" fill="#0F766E" font-weight="bold">肢①夹牛腿板: n_f=2, 单列偏心受剪</text>
+  <text x="438" y="290" font-family="sans-serif" font-size="10" fill="#1B4FD8" font-weight="bold">肢②贴柱翼缘: n_f=1, 2列拉剪联合</text>
+  <text x="438" y="303" font-family="sans-serif" font-size="9.5" fill="#475569">N_v/N_v^b + N_t/(0.8P) ≤ 1.0</text>
+</svg>

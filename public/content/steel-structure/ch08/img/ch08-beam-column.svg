@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="23" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#13202C">第8章 压弯构件核心图解：平面内外稳定分段 · 腹板应力梯度 α₀ · 等效弯矩系数</text>
+  <line x1="20" y1="32" x2="620" y2="32" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Half: In-plane vs Out-of-plane lateral supports (例 8-2 / 课件例 8.6) -->
+  <text x="160" y="50" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1B4FD8">① 设中间侧向支承压弯柱计算长度与分段 (例8-2)</text>
+
+  <!-- Column vertical line A-B-C-D -->
+  <line x1="92" y1="74" x2="92" y2="244" stroke="#13202C" stroke-width="3"/>
+  <!-- Top & bottom pins -->
+  <polygon points="92,74 84,62 100,62" fill="#FFFFFF" stroke="#13202C" stroke-width="1.6"/>
+  <polygon points="92,244 84,256 100,256" fill="#FFFFFF" stroke="#13202C" stroke-width="1.6"/>
+  <!-- Axial force N -->
+  <line x1="92" y1="44" x2="92" y2="60" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o)"/>
+  <text x="104" y="56" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B85D19">N</text>
+  <!-- Mid-height transverse load F -->
+  <line x1="44" y1="159" x2="88" y2="159" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="34" y="163" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B4FD8">F</text>
+  <!-- In-plane buckled curve (full length l_0x) -->
+  <path d="M 92,74 Q 124,159 92,244" fill="none" stroke="#1B4FD8" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+  <!-- Lateral supports at B and C (out-of-plane) -->
+  <circle cx="92" cy="130" r="3.2" fill="#0F766E"/>
+  <line x1="96" y1="130" x2="122" y2="130" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="125" y="133" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">侧向支承 B</text>
+
+  <circle cx="92" cy="188" r="3.2" fill="#0F766E"/>
+  <line x1="96" y1="188" x2="122" y2="188" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="125" y="191" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">侧向支承 C</text>
+
+  <!-- Dimension l_0x on left -->
+  <line x1="28" y1="74" x2="28" y2="244" stroke="#1B4FD8" stroke-width="1.2"/>
+  <line x1="23" y1="74" x2="33" y2="74" stroke="#1B4FD8" stroke-width="1"/>
+  <line x1="23" y1="244" x2="33" y2="244" stroke="#1B4FD8" stroke-width="1"/>
+  <text x="24" y="136" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1B4FD8" transform="rotate(-90 24,136)">平面内全长 l₀ₓ</text>
+
+  <!-- Moment diagram Mx on right of column -->
+  <line x1="204" y1="74" x2="204" y2="244" stroke="#475569" stroke-width="1.3"/>
+  <polygon points="204,74 268,159 204,244" fill="#FEEBC8" fill-opacity="0.7" stroke="#B85D19" stroke-width="1.6"/>
+  <!-- Shaded middle segment BC -->
+  <polygon points="204,130 246,130 268,159 246,188 204,188" fill="#CCFBF1" fill-opacity="0.75" stroke="#0F766E" stroke-width="1.4"/>
+  <line x1="200" y1="130" x2="252" y2="130" stroke="#0F766E" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="200" y1="188" x2="252" y2="188" stroke="#0F766E" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="272" y="163" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">M_max</text>
+  <text x="234" y="106" font-family="sans-serif" font-size="10" fill="#475569">Mₓ 图</text>
+  <text x="210" y="212" font-family="sans-serif" font-size="9.5" fill="#0F766E" font-weight="bold">控制区段 BC (l₀ᵧ)</text>
+
+  <rect x="18" y="262" width="290" height="48" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="25" y="278" font-family="sans-serif" font-size="10" fill="#1B4FD8" font-weight="bold">平面内(弯曲屈曲): N/(φₓA) + βₘₓMₓ/[γₓW₁ₓ(1-0.8N/N'ₑₓ)] ≤ f</text>
+  <text x="25" y="294" font-family="sans-serif" font-size="10" fill="#0F766E" font-weight="bold">平面外(弯扭屈曲): N/(φᵧA) + η·βₜₓMₓ/(φ_b W₁ₓ) ≤ f (无 γₓ!)</text>
+  <text x="25" y="306" font-family="sans-serif" font-size="9.5" fill="#475569">N'ₑₓ = π²EA / (1.1λₓ²) [带1.1] ； 欧拉临界力 N_cr 不带 1.1</text>
+
+  <line x1="318" y1="44" x2="318" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Right Top: Web Elastic Stress Gradient alpha_0 (例 8-4) -->
+  <text x="478" y="50" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#B85D19">② 腹板边缘应力梯度 α₀ 与局部稳定 (例8-4)</text>
+
+  <!-- I-section -->
+  <rect x="340" y="68" width="54" height="10" fill="#E2E8F0" stroke="#13202C" stroke-width="1.4"/>
+  <rect x="363" y="78" width="8" height="84" fill="#F8FAFC" stroke="#13202C" stroke-width="1.4"/>
+  <rect x="340" y="162" width="54" height="10" fill="#E2E8F0" stroke="#13202C" stroke-width="1.4"/>
+  <!-- h0 dimension -->
+  <line x1="330" y1="78" x2="330" y2="162" stroke="#475569" stroke-width="1"/>
+  <text x="326" y="123" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">h₀</text>
+
+  <!-- Stress distribution across web h0: compression (+) top, tension (-) bottom -->
+  <line x1="422" y1="78" x2="422" y2="162" stroke="#13202C" stroke-width="1.4"/>
+  <polygon points="422,78 476,78 422,138 402,162 422,162" fill="#FEEBC8" fill-opacity="0.75" stroke="#B85D19" stroke-width="1.4"/>
+  <text x="480" y="84" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">+σ_max (压正)</text>
+  <text x="430" y="164" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1B4FD8">σ_min &lt; 0 (拉负)</text>
+
+  <text x="492" y="108" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">α₀ = (σ_max - σ_min)/σ_max</text>
+  <text x="492" y="125" font-family="sans-serif" font-size="10" fill="#475569">• 用腹板边缘(±h₀/2)弹性应力</text>
+  <text x="492" y="141" font-family="sans-serif" font-size="10" fill="#475569">• S1~S3级: 工字形 γₓ=1.05</text>
+  <text x="492" y="157" font-family="sans-serif" font-size="10" fill="#B85D19">• S4/S5或直接动载: γₓ=1.0</text>
+
+  <line x1="330" y1="184" x2="624" y2="184" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Right Bottom: Equivalent Moment Factor beta_m & Single-symmetric T-section -->
+  <text x="478" y="202" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E">③ 等效弯矩系数 β_m 与 T 形单轴对称补验</text>
+  <rect x="330" y="212" width="294" height="98" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="338" y="229" font-family="sans-serif" font-size="10" fill="#13202C">• 端弯矩无横向荷载 (同向曲率 M₂/M₁ &gt; 0，反向双曲率 &lt; 0)：</text>
+  <text x="346" y="245" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1B4FD8">平面内 βₘₓ = 0.6 + 0.4(M₂/M₁) ≥ 0.4 ；平面外 βₜₓ = 0.65 + 0.35(M₂/M₁)</text>
+  <text x="338" y="263" font-family="sans-serif" font-size="10" fill="#13202C">• 有端移动或悬臂柱：βₘₓ = 1.0 ；跨中单集中力：βₘₓ = 1 - 0.36N/N_cr</text>
+  <text x="338" y="281" font-family="sans-serif" font-size="10" fill="#B85D19" font-weight="bold">• 单轴对称 T 形截面受拉侧补验 (例8.4 / 题8-012)：</text>
+  <text x="346" y="298" font-family="sans-serif" font-size="10" fill="#0F766E">| N/A - βₘₓMₓ / [γ₂ₓ W₂ₓ (1 - 1.25 N/N'ₑₓ)] | ≤ f (轴力不除 φₓ!)</text>
+</svg>

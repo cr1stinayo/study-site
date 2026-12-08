@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#13202C">第9章 提纲二-3 图解：含内铰门式刚架先处理法位移总码与等效结点荷载 (例1)</text>
+  <line x1="20" y1="33" x2="620" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Original Frame with Non-nodal Loads -->
+  <text x="155" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#13202C">① 原结构与非结点荷载 (不计轴向变形)</text>
+  <!-- Portal Frame ABCD -->
+  <line x1="78" y1="90" x2="78" y2="232" stroke="#13202C" stroke-width="2.6"/>
+  <line x1="78" y1="90" x2="232" y2="90" stroke="#13202C" stroke-width="2.6"/>
+  <line x1="232" y1="90" x2="232" y2="232" stroke="#13202C" stroke-width="2.6"/>
+  <!-- Fixed supports A and D -->
+  <line x1="58" y1="232" x2="98" y2="232" stroke="#13202C" stroke-width="2.4"/>
+  <line x1="212" y1="232" x2="252" y2="232" stroke="#13202C" stroke-width="2.4"/>
+  <!-- Hinge at C -->
+  <circle cx="232" cy="90" r="5" fill="#FFFFFF" stroke="#B85D19" stroke-width="2.2"/>
+  <!-- Labels A, B, C, D & Element numbers -->
+  <text x="64" y="247" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#13202C">A(固端)</text>
+  <text x="58" y="84" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1B4FD8">B(刚结)</text>
+  <text x="238" y="82" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#B85D19">C(铰结)</text>
+  <text x="218" y="247" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#13202C">D(固端)</text>
+  <text x="86" y="196" font-family="sans-serif" font-size="10.5" fill="#475569">① 柱 l₁</text>
+  <text x="148" y="106" font-family="sans-serif" font-size="10.5" fill="#475569">② 梁 l₂</text>
+  <text x="240" y="170" font-family="sans-serif" font-size="10.5" fill="#475569">③ 柱</text>
+
+  <!-- Mid-span loads F_P -->
+  <line x1="36" y1="161" x2="74" y2="161" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o)"/>
+  <text x="28" y="155" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B85D19">F_P</text>
+  <line x1="155" y1="58" x2="155" y2="86" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o)"/>
+  <text x="163" y="70" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B85D19">F_P</text>
+
+  <rect x="22" y="258" width="270" height="50" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="30" y="275" font-family="sans-serif" font-size="10" fill="#13202C">正方向约定：水平向右(+x)、竖直向上(+y)、逆时针(+θ)</text>
+  <text x="30" y="292" font-family="sans-serif" font-size="10" fill="#B85D19" font-weight="bold">关键坑点：铰结点 C 处左右两杆转角不相等，须分别编码！</text>
+
+  <line x1="312" y1="44" x2="312" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Right: Global DOF Coding Delta_1..Delta_4 & Equivalent Loads -->
+  <text x="476" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1B4FD8">② 独立位移总码 Δ₁~Δ₄ 与等效荷载 {P}</text>
+  <!-- Portal Frame ABCD -->
+  <line x1="382" y1="96" x2="382" y2="226" stroke="#13202C" stroke-width="2.4"/>
+  <line x1="382" y1="96" x2="542" y2="96" stroke="#13202C" stroke-width="2.4"/>
+  <line x1="542" y1="96" x2="542" y2="226" stroke="#13202C" stroke-width="2.4"/>
+  <line x1="364" y1="226" x2="400" y2="226" stroke="#13202C" stroke-width="2.2"/>
+  <line x1="524" y1="226" x2="560" y2="226" stroke="#13202C" stroke-width="2.2"/>
+  <circle cx="542" cy="96" r="5" fill="#FFFFFF" stroke="#B85D19" stroke-width="2.2"/>
+
+  <!-- Delta_1 (shared horizontal sway at B and C) -->
+  <line x1="342" y1="96" x2="376" y2="96" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="336" y="88" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B4FD8">Δ₁</text>
+  <line x1="549" y1="96" x2="583" y2="96" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="586" y="100" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B4FD8">Δ₁(同码)</text>
+
+  <!-- Delta_2 (CCW rotation at B) -->
+  <path d="M 398,108 A 18,18 0 1,0 370,82" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-t)"/>
+  <text x="394" y="78" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">Δ₂</text>
+
+  <!-- Delta_3 (beam left of hinge C) & Delta_4 (column below hinge C) -->
+  <path d="M 526,82 A 16,16 0 0,0 524,110" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <text x="500" y="114" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">Δ₃(梁C端)</text>
+  <path d="M 556,116 A 16,16 0 0,0 528,118" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <text x="552" y="132" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">Δ₄(柱C端)</text>
+
+  <rect x="328" y="242" width="294" height="66" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="336" y="258" font-family="sans-serif" font-size="10" fill="#13202C">定位向量: λ⁽¹⁾=[0,0,0, 1,0,2]ᵀ , λ⁽²⁾=[1,0,2, 1,0,3]ᵀ , λ⁽³⁾=[1,0,4, 0,0,0]ᵀ</text>
+  <text x="336" y="275" font-family="sans-serif" font-size="10" fill="#0F766E" font-weight="bold">B端等效弯矩叠加: +F_P l₁/8 (柱AB逆时针) - F_P l₂/8 (梁BC顺时针)</text>
+  <text x="336" y="292" font-family="sans-serif" font-size="10" fill="#1B4FD8" font-weight="bold">等效荷载向量 {P} = [ F_P/2 , F_P(l₁-l₂)/8 , +F_P l₂/8 , 0 ]ᵀ</text>
+</svg>

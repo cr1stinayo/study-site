@@ -213,6 +213,7 @@
     "outlineRef": "提纲二-4",
     "difficulty": 2,
     "source": "习题答案第10章 第10题",
+    "image": "img/ch10-frames-beams.svg",
     "stem": "一单柱刚架，柱高 $4\\,\\text{m}$、柱脚固定，柱顶连接刚性横梁，横梁另一端设有可水平滑动的竖向支座，柱顶转角受约束。横梁处集中重量 $W=10\\,\\text{kN}$，体系总侧移刚度 $k=1.02\\times10^4\\,\\text{kN/m}$，无阻尼自振圆频率取 $\\omega=100\\,\\text{s}^{-1}$。马达转速 $500\\,\\text{r/min}$，对横梁施加水平简谐力，幅值 $2\\,\\text{kN}$。求稳态位移动力系数、振幅及柱端最大动弯矩。",
     "steps": [
       {
@@ -241,15 +242,20 @@
     "outlineRef": "提纲一-20",
     "difficulty": 2,
     "source": "结构动力计算·柔度法练习",
+    "image": "img/ch10-frames-beams.svg",
     "stem": "一 L 形刚架的柱脚固定，竖柱高 $l$，柱顶刚接一根长 $l$ 的水平悬臂。两杆抗弯刚度均为 $EI$，自由端集中质量为 $m$。仅考虑集中质量的竖向振动与杆件弯曲变形，忽略杆件自重、轴向和剪切变形。用柔度法求无阻尼自振圆频率 $\\omega$ 和周期 $T$。",
     "steps": [
       {
-        "title": "① 求单位力柔度",
-        "content": "在悬臂端施加竖向单位力。悬臂段弯矩为三角形，竖柱段弯矩大小恒为 $l$。两段弯曲柔度相加：\n\n$$\\delta_{11}=\\frac{l^3}{3EI}+\\frac{l^3}{EI}=\\frac{4l^3}{3EI}.$$ "
+        "title": "① 在质点振动方向施加单位力 $\\bar{F}_P = 1$ 并绘单位弯矩图 $\\bar{M}$",
+        "content": "在水平悬臂自由端沿竖向施加向下单位力 $\\bar{F}_P = 1$（见中栏图②）：\n- **水平悬臂段（长 $l$）**：弯矩呈直角三角形分布，自由端为 $0$，刚结点处最大值为 $l$；\n- **竖直立柱段（高 $l$）**：由刚结点传递力偶，全柱弯矩呈**常数矩形分布**，大小恒为 $\\bar{M} = l$（**极易漏算柱段弯曲变形！**）。"
       },
       {
-        "title": "② 求频率和周期",
-        "content": "$$\\omega=\\sqrt{\\frac{1}{m\\delta_{11}}}=\\sqrt{\\frac{3EI}{4ml^3}},\\qquad T=\\frac{2\\pi}{\\omega}=2\\pi\\sqrt{\\frac{4ml^3}{3EI}}.$$ "
+        "title": "② 分段图乘求质点竖向柔度系数 $\\delta_{11}$",
+        "content": "将水平悬臂三角形与竖柱矩形分别自乘叠加：\n$$\\delta_{11} = \\sum \\int \\frac{\\bar{M}^2}{EI}\\,\\mathrm{d}s = \\frac{1}{EI}\\left[\\left(\\frac{1}{2}\\cdot l \\cdot l\\right)\\cdot \\frac{2}{3}l + (l \\cdot l)\\cdot l\\right] = \\frac{l^3}{3EI} + \\frac{l^3}{EI} = \\frac{4l^3}{3EI}$$"
+      },
+      {
+        "title": "③ 代入柔度法公式求自振圆频率 $\\omega$ 与周期 $T$",
+        "content": "$$\\omega = \\sqrt{\\frac{1}{m\\delta_{11}}} = \\sqrt{\\frac{3EI}{4ml^3}}, \\qquad T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{4ml^3}{3EI}}$$"
       }
     ],
     "answer": "$\\omega=\\sqrt{3EI/(4ml^3)}$，$T=2\\pi\\sqrt{4ml^3/(3EI)}$。",
@@ -481,6 +487,7 @@
     "outlineRef": "提纲二-4",
     "difficulty": 2,
     "source": "提纲配套 · 独立练习",
+    "image": "img/ch10-frames-beams.svg",
     "stem": "无质量等截面悬臂梁长 $L$，自由端集中质量 $m$ 只能竖向振动。竖向简谐力的幅值为 $F_0$，作用在梁跨中；无阻尼，荷载圆频率为自振圆频率的 $1/2$。求自由端稳态振幅和固定端最大动弯矩。",
     "steps": [
       {
@@ -496,7 +503,7 @@
         "content": "固定端最大动弯矩的大小为 $F_0 L/2+(5F_0/48)L=29F_0L/48$。"
       }
     ],
-    "answer": "$A=5F_0L^3/(36EI)$，$|M_\\max|=29F_0L/48$。",
+    "answer": "$A=5F_0L^3/(36EI)$，$|M_{\\max}|=29F_0L/48$。",
     "explanation": "先把动力系数用于质点位移。跨中荷载和端部惯性力的力臂不同，固定端动弯矩要把二者分别计入。"
   }
 ]

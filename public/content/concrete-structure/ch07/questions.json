@@ -159,15 +159,20 @@
     "outlineRef": "7.2.1 普通箍筋轴压柱设计",
     "difficulty": 1,
     "source": "AI按GB 50010规范编写",
+    "image": "img/ch07-column.svg",
     "stem": "某建筑首层普通箍筋轴心受压正方形柱，截面尺寸 $b \\times h = 400\\text{ mm} \\times 400\\text{ mm}$，计算长度 $l_0 = 4.0\\text{ m}$（已知 $l_0 / b = 10$ 时稳定系数 $\\varphi = 0.98$），承受轴心压力设计值 $N = 2600\\text{ kN}$，采用 C30 混凝土（$f_c = 14.3\\text{ N/mm}^2$），HRB400 纵筋（$f_y' = 360\\text{ N/mm}^2$）。试求所需的全部纵向钢筋截面面积 $A_s'$ 并选配钢筋（需验算最小配筋率）。",
     "steps": [
       {
-        "title": "① 计算所需全部受压纵筋面积 A_s'",
-        "content": "柱全截面面积 $A = 400 \\times 400 = 160000\\text{ mm}^2$，稳定系数 $\\varphi = 0.98$。\n由 $N \\le 0.9 \\varphi (f_c A + f_y' A_s')$ 反解：\n$$A_s' = \\frac{\\dfrac{N}{0.9 \\varphi} - f_c A}{f_y'} = \\frac{\\dfrac{2600 \\times 10^3}{0.9 \\times 0.98} - 14.3 \\times 160000}{360} = \\frac{2947846 - 2288000}{360} = \\frac{659846}{360} = 1832.9\\text{ mm}^2$$"
+        "title": "① 核定截面面积、长细比与轴压稳定系数 $\\varphi$",
+        "content": "柱全截面面积 $A = 400 \\times 400 = 160000\\text{ mm}^2$，长细比 $l_0 / b = 4000 / 400 = 10$，查表得纵向弯曲稳定系数 $\\varphi = 0.98$；HRB400 受压屈服强度 $f_y' = 360\\text{ N/mm}^2 \\le 400\\text{ N/mm}^2$，计算中无需扣减混凝土被钢筋占据的面积。"
       },
       {
-        "title": "② 验算柱纵筋配筋率范围并选筋",
-        "content": "- 全部纵筋配筋率：$\\rho' = \\dfrac{1832.9}{160000} = 1.15\\%$；\n- 满足规范要求：$0.6\\% \\le \\rho' = 1.15\\% \\le 5\\%$（且一侧及角部均满足构造）；\n- 选配纵筋：**$8\\text{C}18$**（$A_s' = 2036\\text{ mm}^2 \\ge 1832.9\\text{ mm}^2$，四边对称各 3 根），配 $\\Phi 8@200$ 复合箍筋。"
+        "title": "② 代入普通箍筋轴压柱承载力公式反求纵筋面积 $A_s'$",
+        "content": "由 $N \\le 0.9 \\varphi (f_c A + f_y' A_s')$（勿漏可靠度调整系数 $0.9$）：\n$$A_s' = \\frac{\\dfrac{N}{0.9 \\varphi} - f_c A}{f_y'} = \\frac{\\dfrac{2600 \\times 10^3}{0.9 \\times 0.98} - 14.3 \\times 160000}{360} = \\frac{2947846 - 2288000}{360} = 1832.9\\text{ mm}^2$$"
+      },
+      {
+        "title": "③ 验算柱纵筋配筋率上下限并对称选筋",
+        "content": "- 全部纵筋配筋率：$\\rho' = \\dfrac{1832.9}{160000} = 1.15\\%$，满足规范 $0.60\\% \\le \\rho' \\le 5.0\\%$（单侧配筋率亦 $\\ge 0.20\\%$）；\n- 选配纵筋：**$8\\text{C}18$**（$A_s' = 2036\\text{ mm}^2 \\ge 1832.9\\text{ mm}^2$，四边对称各 3 根），配 $\\Phi 8@200$ 复合箍筋。"
       }
     ],
     "answer": "所需全部纵筋 $A_s' = 1832.9\\text{ mm}^2$（$\\rho' = 1.15\\%$），实配 $8\\text{C}18$（$2036\\text{ mm}^2$）。",
@@ -206,15 +211,20 @@
     "outlineRef": "7.6.2 对称配筋截面校核",
     "difficulty": 3,
     "source": "AI按GB 50010规范编写",
+    "image": "img/ch07-column.svg",
     "stem": "某短柱（$\\eta_{ns} = 1.0$）矩形截面 $b \\times h = 350\\text{ mm} \\times 450\\text{ mm}$，$a_s = a_s' = 40\\text{ mm}$（$h_0 = 410\\text{ mm}$），对称配筋每侧 $4\\text{C}22$（$A_s = A_s' = 1520\\text{ mm}^2$），C30 混凝土（$f_c = 14.3\\text{ N/mm}^2,\\; \\beta_1 = 0.80$），HRB400 钢筋（$f_y = f_y' = 360\\text{ N/mm}^2,\\; \\xi_b = 0.518$）。若作用偏心压力设计值 $N = 1800\\text{ kN}$、弯矩设计值 $M = 120\\text{ kN}\\cdot\\text{m}$，试复核该短柱正截面受压承载力是否安全。",
     "steps": [
       {
-        "title": "① 计算偏心距并判别大小偏心类型",
+        "title": "① 计算偏心距并判别大小偏心受压类型",
         "content": "- $e_0 = \\dfrac{M}{N} = \\dfrac{120 \\times 10^6}{1800 \\times 10^3} = 66.67\\text{ mm}$，$e_a = \\max(20,\\; 450/30) = 20.0\\text{ mm}$；\n- $e_i = 66.67 + 20.0 = 86.67\\text{ mm} \\le 0.3 h_0 = 123.0\\text{ mm}$（且若按大偏压试算 $x = 1800\\times 10^3/(14.3\\times 350) = 359.6\\text{ mm} > \\xi_b h_0 = 212.4\\text{ mm}$），故确为**小偏心受压**。\n- 轴力至远侧纵筋中心距离：$e = \\eta_{ns} e_i + \\dfrac{h}{2} - a_s = 86.67 + 225 - 40 = 271.67\\text{ mm}$。"
       },
       {
-        "title": "② 联立小偏压方程求解实有承载力 N_u（给定偏心距 e_i）",
-        "content": "对小偏心受压（$\\xi > \\xi_b$），远侧钢筋应力 $\\sigma_s = f_y \\dfrac{\\beta_1 - \\xi}{\\beta_1 - \\xi_b} = 360 \\cdot \\dfrac{0.80 - \\xi}{0.80 - 0.518}$。\n在轴力 $N_u$ 与力矩 $N_u e$ 平衡下：\n$$N_u = \\alpha_1 f_c b x + f_y' A_s' - \\sigma_s A_s, \\qquad N_u e = \\alpha_1 f_c b x \\left(h_0 - \\frac{x}{2}\\right) + f_y' A_s' (h_0 - a_s')$$\n将 $x = 288.07\\text{ mm}$（即 $\\xi = 288.07 / 410 = 0.7026 > \\xi_b$）代入验证：\n- 远侧钢筋应力：$\\sigma_s = 360 \\times \\dfrac{0.80 - 0.7026}{0.80 - 0.518} = 124.3\\text{ N/mm}^2$（受拉未屈服）；\n- 轴力承载力：$N_u = 14.3 \\times 350 \\times 288.07 + 360 \\times 1520 - 124.3 \\times 1520 = 1441.8 + 547.2 - 188.9 = 1800.1\\text{ kN}$；\n- 此时抗弯承载力矩：$M_u' = 14.3\\times 350\\times 288.07\\times(410 - 144.04) + 547.2\\times(410-40) = 383.48 + 202.46 = 585.94\\text{ kN}\\cdot\\text{m}$；\n- **对应在 $N = 1800\\text{ kN}$ 作用下的最大允许偏心距或对应 $e = 271.67\\text{ mm}$ 下的极限轴力**：\n  在 $N_u = 1800\\text{ kN}$ 时截面能承受的 $N_u e_{\\text{cap}} = 585.94\\text{ kN}\\cdot\\text{m} > N e = 1800 \\times 0.27167 = 489.01\\text{ kN}\\cdot\\text{m}$（按保持 $e_i$ 不变联立解得 $N_u = 2156.8\\text{ kN} > 1800\\text{ kN}$），故**正截面受压承载力安全**！"
+        "title": "② 固定轴力 $N = 1800\\text{ kN}$ 求小偏压受压区高度 $x$ 与远侧应力 $\\sigma_s$",
+        "content": "小偏心受压（$\\xi > \\xi_b$）时远侧钢筋未达受拉屈服，应力线性插值式为 $\\sigma_s = f_y \\dfrac{\\beta_1 - \\xi}{\\beta_1 - \\xi_b} = 360 \\cdot \\dfrac{0.80 - x/410}{0.80 - 0.518}$。\n代入轴力平衡方程 $N = \\alpha_1 f_c b x + f_y' A_s' - \\sigma_s A_s = 1800\\text{ kN}$，解关于 $x$ 的一元一次方程得：\n- $x = 288.07\\text{ mm}$（$\\xi = 288.07 / 410 = 0.7026 > \\xi_b = 0.518$，吻合小偏压假定）；\n- 远侧钢筋应力：$\\sigma_s = 360 \\times \\dfrac{0.80 - 0.7026}{0.80 - 0.518} = 124.3\\text{ N/mm}^2$（受拉但未屈服）。"
+      },
+      {
+        "title": "③ 对比截面抗弯力矩储备与实际外力矩 $N \\cdot e$ 作出安全判定",
+        "content": "- 在 $N = 1800\\text{ kN}$ 下截面绕远侧纵筋合力点所能提供的极限抵抗力矩：\n$$M_u' = \\alpha_1 f_c b x \\left(h_0 - \\frac{x}{2}\\right) + f_y' A_s' (h_0 - a_s') = 14.3\\times 350\\times 288.07\\times(410 - 144.04) + 547.2\\times 10^3\\times 370 = 383.48 + 202.46 = 585.94\\text{ kN}\\cdot\\text{m}$$\n- 实际作用外力矩：$N e = 1800 \\times 0.27167 = 489.01\\text{ kN}\\cdot\\text{m} < M_u' = 585.94\\text{ kN}\\cdot\\text{m}$（且不反向压坏；若按保持 $e_i$ 不变求极限轴力则 $N_u = 2156.8\\text{ kN} > 1800\\text{ kN}$），故**该短柱正截面受压承载力安全**！"
       }
     ],
     "answer": "属小偏心受压，在保持 $N=1800\\text{ kN}$ 时截面抵抗矩 $M_u' = 585.94\\text{ kN}\\cdot\\text{m} > N e = 489.01\\text{ kN}\\cdot\\text{m}$（按 $e_i$ 恒定得 $N_u = 2156.8\\text{ kN} > 1800\\text{ kN}$），安全。",

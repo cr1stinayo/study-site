@@ -39,6 +39,7 @@
     "outlineRef": "四-2 (8分)",
     "difficulty": 3,
     "source": "2023级A1(B卷)真题",
+    "image": "img/ch06-area-volume.svg",
     "stem": "过点 $P(1,0)$ 作抛物线 $L: y=\\sqrt{x-2}$ 的切线，求：（1）切线方程；（2）由抛物线、切线及 $x$ 轴所围图形 $D$ 的面积；（3）$D$ 分别绕 $x$ 轴、$y$ 轴旋转一周所成立体的体积。",
     "steps": [
       {
@@ -101,6 +102,7 @@
     "outlineRef": "四-2 (8分)",
     "difficulty": 3,
     "source": "2023级A1(A卷)真题",
+    "image": "img/ch06-area-volume.svg",
     "stem": "过点 $(0,1)$ 作曲线 $L: y = \\ln x$ 的切线，切点为 $A$，又 $L$ 与 $x$ 轴交于点 $B$，区域 $D$ 由 $L$ 与直线 $AB$ 围成，求区域 $D$ 的面积及 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。",
     "steps": [
       {
@@ -187,6 +189,7 @@
     "outlineRef": "四-2 (10分)",
     "difficulty": 3,
     "source": "2022级A1(B卷)真题",
+    "image": "img/ch06-area-volume.svg",
     "stem": "设曲线为 $y=\\ln x$。（1）求该曲线过原点的切线方程；（2）求由上述切线与曲线及 $x$ 轴所围平面图形的面积；（3）求（2）中平面图形绕 $y$ 轴旋转一周所生成的旋转体的体积。",
     "steps": [
       {
@@ -245,15 +248,20 @@
     "outlineRef": "四-2 (10分)",
     "difficulty": 2,
     "source": "2022级A1(A卷)真题",
+    "image": "img/ch06-area-volume.svg",
     "stem": "设 $D$ 为 $y=x^2$ 及 $y=x+2$ 所围成的图形，（1）求 $D$ 的面积；（2）求 $D$ 绕 $x$ 轴旋转所生成旋转体的体积。",
     "steps": [
       {
-        "title": "① 求交点并计算平面图形面积",
-        "content": "联立方程组 $\\begin{cases}y=x^2,\\\\ y=x+2,\\end{cases}$ 解得两曲线交点为 $(-1,1)$ 和 $(2,4)$。在 $[-1,2]$ 上 $x+2 \\ge x^2$，故面积为：\n\n$$S(D) = \\int_{-1}^2 [(x+2)-x^2]\\,dx = \\left(\\frac{x^2}{2}+2x-\\frac{x^3}{3}\\right)\\Big|_{-1}^2 = \\frac{9}{2}$$"
+        "title": "① 联立方程求两曲线交点并判断上下边界",
+        "content": "联立方程组 $\\begin{cases}y=x^2,\\\\ y=x+2,\\end{cases}$ 得 $x^2 - x - 2 = 0$，解得交点为 $(-1,1)$ 和 $(2,4)$。在区间 $[-1,2]$ 上恒有直线位于抛物线上方（$x+2 \\ge x^2 \\ge 0$）。"
       },
       {
-        "title": "② 计算绕 $x$ 轴旋转体体积",
-        "content": "在 $[-1,2]$ 上直线与抛物线均在 $x$ 轴上方（非负），用圆环法公式：\n\n$$V = \\pi\\int_{-1}^2\\Big[(x+2)^2-(x^2)^2\\Big]\\,dx = \\pi\\left[\\frac{(x+2)^3}{3}-\\frac{x^5}{5}\\right]\\Big|_{-1}^2 = \\pi\\left(21-\\frac{33}{5}\\right) = \\frac{72}{5}\\pi$$"
+        "title": "② 计算平面区域 $D$ 的面积 $S(D)$",
+        "content": "$$S(D) = \\int_{-1}^2 [(x+2)-x^2]\\,dx = \\left(\\frac{x^2}{2}+2x-\\frac{x^3}{3}\\right)\\Big|_{-1}^2 = \\frac{9}{2}$$"
+      },
+      {
+        "title": "③ 应用垫圈法计算绕 $x$ 轴旋转体体积 $V$",
+        "content": "在 $[-1,2]$ 上两边界均在 $x$ 轴上方（非负），外半径平方减内半径平方：\n\n$$V = \\pi\\int_{-1}^2\\Big[(x+2)^2-(x^2)^2\\Big]\\,dx = \\pi\\left[\\frac{(x+2)^3}{3}-\\frac{x^5}{5}\\right]\\Big|_{-1}^2 = \\pi\\left(21-\\frac{33}{5}\\right) = \\frac{72}{5}\\pi$$"
       }
     ],
     "answer": "（1）$S(D)=\\dfrac{9}{2}$；（2）$V=\\dfrac{72}{5}\\pi$",
@@ -269,6 +277,7 @@
     "outlineRef": "三 (10分)",
     "difficulty": 2,
     "source": "2021级A(I)(B卷)真题",
+    "image": "img/ch06-area-volume.svg",
     "stem": "设 $D$ 是由曲线 $y=4-x^2$ 与直线 $y=x+2$ 所围成的平面图形。求 $D$ 的面积以及 $D$ 绕 $x$ 轴旋转一周所生成的旋转体体积。",
     "steps": [
       {
@@ -328,12 +337,16 @@
     "stem": "已知 $y=y(x)$ 在 $(-\\infty,+\\infty)$ 具有连续导数，且满足 $\\int_0^x y(t)\\cos t\\,dt=y(x)+\\sin x$，求 $y(x)$。",
     "steps": [
       {
-        "title": "① 两边求导化为一阶线性微分方程",
-        "content": "原式两边关于 $x$ 求导得 $y(x)\\cos x=y'(x)+\\cos x$，整理为 $y'-y\\cos x=-\\cos x$。"
+        "title": "① 令 $x=0$ 提取隐含初值条件",
+        "content": "在原积分方程 $\\displaystyle\\int_0^x y(t)\\cos t\\,dt = y(x) + \\sin x$ 中令 $x = 0$，左端积分上下限重合为 $0$，得 $0 = y(0) + 0 \\implies y(0) = 0$。"
       },
       {
-        "title": "② 求通解并代入初值确定特解",
-        "content": "由一阶线性微分方程通解公式得 $y(x)=e^{-\\int(-\\cos x)\\,dx}\\left[\\int(-\\cos x)e^{\\int(-\\cos x)\\,dx}\\,dx+C\\right]=e^{\\sin x}\\left(-\\int e^{-\\sin x}\\cos x\\,dx+C\\right)=Ce^{\\sin x}+1$。在原方程中令 $x=0$ 得 $y(0)=0$，代入得 $C=-1$，故 $y(x)=1-e^{\\sin x}$。"
+        "title": "② 两边对 $x$ 求导化为标准一阶线性微分方程",
+        "content": "原式两边关于 $x$ 求导得 $y(x)\\cos x = y'(x) + \\cos x$，整理为标准形式：\n$$y' - (\\cos x) y = -\\cos x$$"
+      },
+      {
+        "title": "③ 求通解并代入初值确定特解",
+        "content": "由一阶线性微分方程通解公式：\n$$y(x) = e^{-\\int(-\\cos x)\\,dx}\\left[\\int(-\\cos x)e^{\\int(-\\cos x)\\,dx}\\,dx + C\\right] = e^{\\sin x}\\left(-\\int e^{-\\sin x}\\cos x\\,dx + C\\right) = Ce^{\\sin x} + 1$$\n代入 $y(0) = 0$ 得 $C + 1 = 0 \\implies C = -1$，故 $y(x) = 1 - e^{\\sin x}$。"
       }
     ],
     "answer": "$y(x)=1-e^{\\sin x}$",
@@ -350,6 +363,7 @@
     "outlineRef": "三-2 (9分)",
     "difficulty": 2,
     "source": "2021级A(I)(A卷)真题",
+    "image": "img/ch06-area-volume.svg",
     "stem": "设曲线 $y=\\sqrt{x}$ 在点 $(1,1)$ 处的切线与曲线 $y=\\sqrt{x}$ 以及直线 $x=0$，$x=2$ 所围成的平面区域为 $D$。（1）求 $D$ 的面积；（2）$D$ 绕 $x$ 轴旋转一周所生成的旋转体体积。",
     "steps": [
       {
@@ -381,12 +395,16 @@
     "stem": "若函数 $y=y(x)$ 是微分方程 $y''-4y'+3y=0$ 的解，且在 $x=0$ 处 $y(x)$ 取得极值 $3$，求 $y=y(x)$。",
     "steps": [
       {
-        "title": "① 求特征根与微分方程通解",
-        "content": "特征方程为 $r^2-4r+3=0$，解得特征根 $r_1=1,\\ r_2=3$，故通解为 $y(x)=C_1e^x+C_2e^{3x}$，其导数为 $y'(x)=C_1e^x+3C_2e^{3x}$。"
+        "title": "① 求特征根与齐次微分方程通解",
+        "content": "特征方程为 $r^2 - 4r + 3 = 0$，解得两个不等实根 $r_1 = 1,\\; r_2 = 3$，故通解为：\n$$y(x) = C_1 e^x + C_2 e^{3x}$$"
       },
       {
-        "title": "② 利用极值条件确定常数",
-        "content": "因 $y(x)$ 在 $x=0$ 处取得极值 $3$，故 $y(0)=3$ 且 $y'(0)=0$。代入通解及导数式得 $\\begin{cases}C_1+C_2=3,\\\\ C_1+3C_2=0,\\end{cases}$ 解得 $C_1=\\dfrac{9}{2},\\ C_2=-\\dfrac{3}{2}$，所以 $y(x)=\\dfrac{9}{2}e^x-\\dfrac{3}{2}e^{3x}$。"
+        "title": "② 将极值条件转化为两个初值方程",
+        "content": "求导得 $y'(x) = C_1 e^x + 3C_2 e^{3x}$。因二阶可导函数 $y(x)$ 在 $x = 0$ 处取得极值 $3$，由费马引理知必满足：\n$$y(0) = 3, \\qquad y'(0) = 0$$"
+      },
+      {
+        "title": "③ 联立求解任意常数并检验极值存在性",
+        "content": "代入得 $\\begin{cases}C_1 + C_2 = 3,\\\\ C_1 + 3C_2 = 0,\\end{cases}$ 解得 $C_1 = \\dfrac{9}{2},\\; C_2 = -\\dfrac{3}{2}$（且此时 $y''(0) = C_1 + 9C_2 = -9 < 0$，确为极大值 $3$），故所求特解为：\n$$y(x) = \\frac{9}{2}e^x - \\frac{3}{2}e^{3x}$$"
       }
     ],
     "answer": "$y(x)=\\dfrac{9}{2}e^x-\\dfrac{3}{2}e^{3x}$",

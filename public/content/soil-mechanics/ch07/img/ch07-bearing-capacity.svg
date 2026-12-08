@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#13202C">第7章 地基承载力图解：太沙基三区滑动面与极限承载力 · GB 50007 深宽修正重度取值</text>
+  <line x1="20" y1="33" x2="620" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Terzaghi Bearing Capacity Failure Zones & Superposition -->
+  <text x="160" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1B4FD8">① 太沙基条形浅基础极限平衡三区与三项叠加</text>
+
+  <!-- Ground line & Base depth line -->
+  <line x1="24" y1="90" x2="296" y2="90" stroke="#475569" stroke-width="1.4"/>
+  <line x1="24" y1="126" x2="296" y2="126" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Footing width b -->
+  <rect x="122" y="74" width="76" height="52" fill="#E2E8F0" stroke="#13202C" stroke-width="1.8"/>
+  <rect x="150" y="58" width="20" height="16" fill="#CBD5E1" stroke="#13202C" stroke-width="1.5"/>
+  <text x="160" y="106" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">基础宽 b</text>
+  <!-- Surcharge q = gamma * d on both sides -->
+  <line x1="42" y1="100" x2="42" y2="122" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arr-b)"/>
+  <line x1="74" y1="100" x2="74" y2="122" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arr-b)"/>
+  <line x1="106" y1="100" x2="106" y2="122" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arr-b)"/>
+  <text x="74" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">两侧超载 q = γd</text>
+
+  <!-- Zone I (Active / Rigid Elastic Wedge under base) -->
+  <polygon points="122,126 198,126 160,174" fill="#DBEAFE" stroke="#1B4FD8" stroke-width="1.6"/>
+  <text x="160" y="147" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1B4FD8">Ⅰ压密核</text>
+
+  <!-- Zone II (Radial Log-Spiral Shear) & Zone III (Rankine Passive) on Right & Left -->
+  <path d="M 160,174 Q 205,212 246,162 L 198,126 Z" fill="#FEEBC8" fill-opacity="0.75" stroke="#B85D19" stroke-width="1.5"/>
+  <polygon points="198,126 246,162 288,126" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+  <path d="M 160,174 Q 115,212 74,162 L 122,126 Z" fill="#FEEBC8" fill-opacity="0.75" stroke="#B85D19" stroke-width="1.5"/>
+  <polygon points="122,126 74,162 32,126" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="212" y="176" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">Ⅱ径向剪</text>
+  <text x="252" y="142" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">Ⅲ被动区</text>
+
+  <rect x="18" y="230" width="286" height="80" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="26" y="248" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">太沙基条形基础极限承载力公式：</text>
+  <text x="26" y="267" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B85D19">p_u = (1/2)γ b N_γ  +  q N_q  +  c N_c</text>
+  <text x="26" y="285" font-family="sans-serif" font-size="9.5" fill="#475569">• 三项依次代表：基底下土自重项、两侧埋深超载项、滑面黏聚力项</text>
+  <text x="26" y="301" font-family="sans-serif" font-size="9.5" fill="#1B4FD8">• 容许承载力 p_a = p_u / F_s (常取安全系数 F_s = 2.5~3.0)</text>
+
+  <line x1="316" y1="44" x2="316" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Right: GB 50007 Width & Depth Correction with Groundwater Table -->
+  <text x="478" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">② GB 50007 深宽修正与地下水位重度区分</text>
+
+  <!-- Ground surface -->
+  <line x1="336" y1="84" x2="616" y2="84" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Upper soil above base (gamma_m) -->
+  <rect x="336" y="84" width="280" height="62" fill="#FEF3C7" fill-opacity="0.45"/>
+  <!-- Groundwater at base level & submerged soil below base (gamma') -->
+  <rect x="336" y="146" width="280" height="72" fill="#DBEAFE" fill-opacity="0.55"/>
+  <line x1="336" y1="146" x2="616" y2="146" stroke="#1B4FD8" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <!-- Footing -->
+  <polygon points="458,84 490,84 490,124 532,124 532,146 416,146 416,124 458,124" fill="#E2E8F0" stroke="#13202C" stroke-width="1.7"/>
+
+  <!-- Depth d label -->
+  <line x1="362" y1="84" x2="362" y2="146" stroke="#B85D19" stroke-width="1.3"/>
+  <text x="368" y="118" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">埋深 d &gt; 0.5m</text>
+  <text x="538" y="114" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">基底以上: γ_m (加权平均)</text>
+  <text x="474" y="166" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1B4FD8">▽ 地下水位以下基底持力层：取浮重度 γ = γ' = γ_sat - γ_w</text>
+  <text x="474" y="186" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#13202C">基础底宽 b (&lt;3m按3m计，&gt;6m按6m计；砂土&lt;3m按实际b)</text>
+
+  <rect x="330" y="230" width="292" height="80" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="338" y="248" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">规范修正后地基承载力特征值公式：</text>
+  <text x="338" y="267" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">f_a = f_ak + η_b γ (b - 3) + η_d γ_m (d - 0.5)</text>
+  <text x="338" y="285" font-family="sans-serif" font-size="9.5" fill="#B85D19" font-weight="bold">• 高频陷阱：宽度项的 γ 是“基底以下”土重度(水下必用浮重度 γ')！</text>
+  <text x="338" y="301" font-family="sans-serif" font-size="9.5" fill="#475569">• 深度项的 γ_m 是“基底以上”各层土厚度加权平均重度(水下层亦取 γ')。</text>
+</svg>

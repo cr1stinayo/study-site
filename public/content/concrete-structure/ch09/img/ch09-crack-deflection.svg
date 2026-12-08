@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#13202C">第9章 正常使用验算图解：有效受拉区 A_te 与裂缝宽度 w_max · 短期/长期刚度挠度</text>
+  <line x1="20" y1="33" x2="620" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Effective Tension Area Ate = 0.5bh & Crack Width Mechanism -->
+  <text x="160" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1B4FD8">① 有效受拉面积 A_te 与裂缝间距 l_cr</text>
+
+  <!-- Rectangular section showing Ate = lower half 0.5 b h -->
+  <rect x="38" y="72" width="76" height="148" fill="#F8FAFC" stroke="#13202C" stroke-width="1.7"/>
+  <rect x="38" y="146" width="76" height="74" fill="#DBEAFE" fill-opacity="0.7" stroke="#1B4FD8" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <circle cx="56" cy="202" r="4" fill="#B85D19"/>
+  <circle cx="76" cy="202" r="4" fill="#B85D19"/>
+  <circle cx="96" cy="202" r="4" fill="#B85D19"/>
+  <text x="76" y="176" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1B4FD8">A_te = 0.5bh</text>
+  <text x="76" y="236" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#13202C">c_s (最外层纵筋外缘保护层)</text>
+
+  <!-- Cracked beam elevation segment showing l_cr and psi -->
+  <rect x="136" y="84" width="164" height="72" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Two cracks -->
+  <path d="M 168,156 L 172,134 L 167,114" fill="none" stroke="#B85D19" stroke-width="2"/>
+  <path d="M 264,156 L 260,132 L 265,112" fill="none" stroke="#B85D19" stroke-width="2"/>
+  <!-- Rebar line -->
+  <line x1="130" y1="144" x2="306" y2="144" stroke="#1B4FD8" stroke-width="2.4"/>
+  <!-- Crack spacing l_cr -->
+  <line x1="168" y1="172" x2="264" y2="172" stroke="#475569" stroke-width="1.2"/>
+  <text x="216" y="186" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#13202C">l_cr = 1.9c_s + 0.08 d_eq/ρ_te</text>
+  <!-- Steel stress curve between cracks (max at cracks, lower in middle -> psi) -->
+  <path d="M 168,200 Q 216,222 264,200" fill="none" stroke="#B85D19" stroke-width="1.6"/>
+  <text x="216" y="213" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#B85D19">裂缝间混凝土参与受拉 (ψ &lt; 1)</text>
+
+  <rect x="20" y="246" width="286" height="64" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="28" y="262" font-family="sans-serif" font-size="10" fill="#13202C">• σ_sq = M_q / (0.87 h₀ A_s) ； ρ_te = A_s / (0.5bh) (若&lt;0.01取0.01)</text>
+  <text x="28" y="279" font-family="sans-serif" font-size="10" fill="#1B4FD8" font-weight="bold">• ψ = 1.1 - 0.65 f_tk / (ρ_te σ_sq) [用标准值 f_tk，限 0.2~1.0]</text>
+  <text x="28" y="296" font-family="sans-serif" font-size="10" fill="#B85D19" font-weight="bold">• w_max = α_cr ψ (σ_sq / E_s) (1.9c_s + 0.08 d_eq / ρ_te) ≤ w_lim</text>
+
+  <line x1="316" y1="44" x2="316" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Right: Short-term Stiffness B_s -> Long-term Stiffness B & Deflection -->
+  <text x="478" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">② 短期刚度 B_s → 长期刚度 B 与跨中挠度 f</text>
+
+  <!-- Simply supported deflected beam -->
+  <line x1="352" y1="96" x2="604" y2="96" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M 352,96 Q 478,148 604,96" fill="none" stroke="#0F766E" stroke-width="2.6"/>
+  <polygon points="352,96 344,110 360,110" fill="#FFFFFF" stroke="#13202C" stroke-width="1.6"/>
+  <polygon points="604,96 596,110 612,110" fill="#FFFFFF" stroke="#13202C" stroke-width="1.6"/>
+  <!-- Mid-span deflection f -->
+  <line x1="478" y1="96" x2="478" y2="122" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <text x="486" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B85D19">f ≤ f_lim</text>
+  <text x="478" y="146" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">最小刚度原则：同号弯矩段取弯矩最大截面刚度 B 按等刚度梁算</text>
+
+  <rect x="330" y="160" width="292" height="150" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="338" y="178" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1B4FD8">1. 短期刚度 B_s（注意此式用 ρ = A_s / (b h₀)，不是 ρ_te！）：</text>
+  <text x="348" y="196" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">B_s = (E_s A_s h₀²) / (1.15ψ + 0.2 + 6 α_E ρ)</text>
+  <text x="338" y="218" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0F766E">2. 计入收缩徐变的长期刚度 B（准永久组合 M_q）：</text>
+  <text x="348" y="236" font-family="sans-serif" font-size="10" fill="#13202C">• 按 GB/T 50010(2024)/简化准永久组合：B = B_s / θ (ρ'=0 时 θ=2.0)</text>
+  <text x="348" y="252" font-family="sans-serif" font-size="10" fill="#475569">• 标准组合+准永久组合通式：B = M_k / [ M_q(θ-1)+M_k ] · B_s</text>
+  <text x="338" y="274" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">3. 均布荷载简支梁跨中挠度：</text>
+  <text x="348" y="294" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">f = (5 / 48) · (M l₀²) / B ≤ [f_lim]  (注意 l₀ 换算为 mm!)</text>
+</svg>
