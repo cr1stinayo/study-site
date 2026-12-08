@@ -312,5 +312,45 @@
       "标准值"
     ],
     "explanation": "对照教材 p.190 与 p.196 手写总结：腹板高则 $I_x, W_x$ 大（省材提刚度抗弯）；翼缘宽则 $i_y$ 大（提整体稳定）；刚度验算属于正常使用极限状态，必用荷载标准值。"
+  },
+  {
+    "id": "steel-ch07-review-lateral-stability",
+    "type": "calc",
+    "tags": [
+      "第7章",
+      "老师点名例题",
+      "梁整体稳定"
+    ],
+    "outlineRef": "课件例7-5 · 梁整体稳定",
+    "difficulty": 2,
+    "source": "课件例7-5（PDF 第93–95页，改编自测）",
+    "stem": "某焊接梁的 $M_{\\max}=1026.738$ kN·m，$W_x=5.71\\times10^6$ mm³，$f=215$ MPa。已算得未修正的 $\\varphi_b=1.15$。求修正系数，判断整体稳定是否满足。",
+    "answer": "$\\varphi_b^\\prime\\approx0.825$，整体稳定应力约 $218.0>215$ MPa，未通过。",
+    "explanation": "$\\varphi_b>0.6$ 时修正为 $1.07-0.282/\\varphi_b$，再用 $M_{\\max}/(\\varphi_b^\\prime W_x)$ 比较。按题给限值判定，$218.0$ MPa 已超过 $215$ MPa。",
+    "steps": [
+      {
+        "title": "计算过程",
+        "content": "$\\varphi_b>0.6$ 时修正为 $1.07-0.282/\\varphi_b$，再用 $M_{\\max}/(\\varphi_b^\\prime W_x)$ 比较。按题给限值判定，$218.0$ MPa 已超过 $215$ MPa。"
+      },
+      {
+        "title": "结果",
+        "content": "$\\varphi_b^\\prime\\approx0.825$，整体稳定应力约 $218.0>215$ MPa，未通过。"
+      }
+    ]
+  },
+  {
+    "id": "steel-ch07-review-cantilever-stiffeners",
+    "type": "short",
+    "tags": [
+      "第7章",
+      "老师点名例题",
+      "腹板加劲肋"
+    ],
+    "outlineRef": "课件例7-7 · 腹板加劲肋",
+    "difficulty": 2,
+    "source": "课件例7-7（PDF 第130页，改编自测）",
+    "stem": "带伸臂的 Q355B 焊接梁腹板 $h_0=1750$ mm，$t_w=12$ mm，取 $f_y=355$ MPa。按课件例 7-7 的判别规则，应布置哪两种腹板加劲肋？纵向肋放在哪一侧？",
+    "answer": "配置横向与纵向加劲肋，纵向肋放在受压区，距受压侧约 $h_0/5$ 至 $h_0/4$。",
+    "explanation": "$h_0/t_w=145.8>170\\sqrt{235/355}\\approx138.3$。按当地弯矩正负确定受压翼缘，伸臂支座附近尤其要看负弯矩。"
   }
 ]

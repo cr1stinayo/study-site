@@ -51,7 +51,7 @@ const chapterMeta = computed(() =>
 
 const headings = computed(() => {
   const list = []
-  const lines = String(notesRaw.value || '').split('\n')
+  const lines = String(notesRaw.value || '').split(/\r?\n/)
   lines.forEach((line, idx) => {
     const m = line.match(/^##\s+(.+)$/)
     if (m) {

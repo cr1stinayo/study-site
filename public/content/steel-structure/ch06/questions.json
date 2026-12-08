@@ -483,5 +483,55 @@
     ],
     "answer": "刚度满足（$\\lambda_{\\max}=51.3<150$）；虽然 $\\lambda_y < \\lambda_x$，但 $c$ 类 $\\varphi_y=0.785 < b$ 类 $\\varphi_x=0.850$（由 $y$ 轴控制），整体稳定 $159.2\\le 205\\text{ N/mm}^2$（比值 $0.78<1$），局部稳定合格。",
     "explanation": "这是你目录第一页手写的课堂全题！注意两个核心细节：① $t_f=20 > 16\\text{ mm}$ 须取 $f=205$；② $x$ 为 $b$ 类、$y$ 为 $c$ 类时切忌直接挑长细比大的轴，必须分别查出 $\\varphi_x$ 和 $\\varphi_y$ 取较小值！"
+  },
+  {
+    "id": "steel-ch06-review-splice-net-section",
+    "type": "calc",
+    "tags": [
+      "第6章",
+      "老师点名例题",
+      "轴拉净截面"
+    ],
+    "outlineRef": "课件例6.2 · 轴拉净截面",
+    "difficulty": 2,
+    "source": "课件例6.2（PDF 第33–36页，改编自测）",
+    "stem": "宽 $400$ mm、厚 $20$ mm 的主板受轴拉力 $1350$ kN。沿传力方向到达截面 2–2 前已有 3 个螺栓分担轴力，一侧共 13 个螺栓并按等力分担。截面 2–2 穿过 5 个孔，孔径 $22$ mm。求该截面净面积及净截面应力。",
+    "answer": "$A_n=5800$ mm²，$\\sigma_n\\approx179.1$ MPa。",
+    "explanation": "$A_n=(400-5\\times22)\\times20=5800$ mm²。剩余轴力 $N_2=(13-3)N/13\\approx1038.5$ kN，因此 $\\sigma_n=N_2/A_n\\approx179.1$ MPa。",
+    "steps": [
+      {
+        "title": "计算过程",
+        "content": "$A_n=(400-5\\times22)\\times20=5800$ mm²。剩余轴力 $N_2=(13-3)N/13\\approx1038.5$ kN，因此 $\\sigma_n=N_2/A_n\\approx179.1$ MPa。"
+      },
+      {
+        "title": "结果",
+        "content": "$A_n=5800$ mm²，$\\sigma_n\\approx179.1$ MPa。"
+      }
+    ]
+  },
+  {
+    "id": "steel-ch06-review-box-capacity",
+    "type": "calc",
+    "tags": [
+      "第6章",
+      "老师点名例题",
+      "轴压反求承载力"
+    ],
+    "outlineRef": "课件例6.7 · 轴压反求承载力",
+    "difficulty": 2,
+    "source": "课件例6.7（PDF 第110–112页，改编自测）",
+    "stem": "Q235 焊接箱形轴压柱的毛面积为 $38400$ mm²，$l_{0x}=l_{0y}=10$ m，$i_x=249.9$ mm、$i_y=240.1$ mm。两轴均为 b 类。表给 $\\lambda/\\varepsilon_k$ 为 $40$、$50$ 时 $\\varphi$ 分别为 $0.899$、$0.856$。若 $f=215$ MPa，求按整体稳定可承受的最大轴力。",
+    "answer": "$y$ 轴控制，$N_{\\max}\\approx7364$ kN。",
+    "explanation": "$\\lambda_y=10000/240.1\\approx41.6$，两轴类别相同，按较大长细比查得 $\\varphi\\approx0.892$。用 $N_{\\max}=\\varphi Af$ 反求。",
+    "steps": [
+      {
+        "title": "计算过程",
+        "content": "$\\lambda_y=10000/240.1\\approx41.6$，两轴类别相同，按较大长细比查得 $\\varphi\\approx0.892$。用 $N_{\\max}=\\varphi Af$ 反求。"
+      },
+      {
+        "title": "结果",
+        "content": "$y$ 轴控制，$N_{\\max}\\approx7364$ kN。"
+      }
+    ]
   }
 ]
