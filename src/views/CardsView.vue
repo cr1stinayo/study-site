@@ -17,7 +17,7 @@ const courseDaysMap = ref({})
 
 async function loadDeck() {
   loading.value = true
-  const { course, chapter, mode = 'due' } = route.query
+  const { course, chapter, mode = 'due', scope } = route.query
   const courses = await loadCourses()
   const map = {}
   for (const c of courses) {
@@ -31,6 +31,7 @@ async function loadDeck() {
   } else if (course) {
     const full = await loadAllCourseData(course)
     for (const ch of full?.chapters || []) {
+      if (scope === 'required' && ch.supplementary) continue
       pool.push(...ch.cards.map((card) => ({ ...card, chapterTitle: ch.title })))
     }
   } else {

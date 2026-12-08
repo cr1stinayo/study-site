@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { loadAllCourseData, loadCourses } from '../lib/content'
 import { computeChapterMastery, getDaysLeft, getExamDate, hasAnsweredQuestion, store } from '../lib/storage'
 import { isCardDue, todayStr } from '../lib/srs'
+import CourseReview from '../components/CourseReview.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -36,6 +37,15 @@ const chapterRows = computed(() => {
 function priorityStars(p = 2) {
   return p >= 3 ? '⭐⭐⭐ 重点' : p === 2 ? '⭐⭐ 常规' : '⭐ 备查'
 }
+
+const review = computed(() => courseData.value?.review)
+const chapterGroups = computed(() => [
+  { title: review.value ? '必修章节' : '章节目录', chapters: chapterRows.value.filter((ch) => !ch.supplementary) },
+  { title: '选修备查 · 结构力学习题集', supplementary: true, chapters: chapterRows.value.filter((ch) => ch.supplementary) }
+].filter((group) => group.chapters.length))
+const practiceQuery = computed(() => review.value
+  ? { course: courseId.value, scope: 'required' }
+  : { course: courseId.value })
 </script>
 
 <template>
@@ -51,22 +61,24 @@ function priorityStars(p = 2) {
     <div v-if="loading" class="card muted">正在加载课程章节...</div>
 
     <template v-else-if="courseData">
+      <CourseReview v-if="review" :course-id="courseId" :review="review" />
+
       <section class="card stack-sm">
         <div v-if="courseData.examInfo" class="small muted">{{ courseData.examInfo }}</div>
         <div class="action-grid">
           <button
             type="button"
             class="btn btn-primary"
-            @click="router.push({ path: '/quiz', query: { course: courseId, mode: 'random' } })"
+            @click="router.push({ path: '/quiz', query: { ...practiceQuery, mode: 'random' } })"
           >
-            全课随机刷题
+            {{ review ? '必修随机刷题' : '全课随机刷题' }}
           </button>
           <button
             type="button"
             class="btn btn-soft"
-            @click="router.push({ path: '/cards', query: { course: courseId, mode: 'due' } })"
+            @click="router.push({ path: '/cards', query: { ...practiceQuery, mode: 'due' } })"
           >
-            到期闪卡
+            {{ review ? '必修闪卡' : '到期闪卡' }}
           </button>
           <button
             type="button"
@@ -78,39 +90,50 @@ function priorityStars(p = 2) {
         </div>
       </section>
 
-      <section class="stack-sm">
-        <h2 style="margin: 0; font-size: 16px;">章节目录</h2>
+      <component
+        :is="group.supplementary ? 'details' : 'section'"
+        v-for="group in chapterGroups"
+        :key="group.title"
+        :class="group.supplementary ? 'card supplementary' : 'stack-sm'"
+      >
+        <summary v-if="group.supplementary">{{ group.title }}</summary>
+        <h2 v-else class="section-title">{{ group.title }}</h2>
+        <div class="stack-sm" :class="{ 'supplementary-body': group.supplementary }">
+          <p v-if="group.supplementary" class="small muted">
+            第 11–12 章可作拓展复习。选修考核范围以任课老师通知为准。
+          </p>
 
-        <router-link
-          v-for="ch in chapterRows"
-          :key="ch.id"
-          :to="`/c/${courseId}/${ch.id}`"
-          class="card ch-card stack-xs"
-        >
-          <div class="row-between">
-            <strong style="font-size: 15px;">{{ ch.title }}</strong>
-            <span class="tag" :class="ch.priority >= 3 ? 'tag-accent' : ''">
-              {{ priorityStars(ch.priority) }}
-            </span>
-          </div>
-
-          <div v-if="ch.subtitle" class="small muted">{{ ch.subtitle }}</div>
-
-          <div class="progress-bar">
-            <div class="progress-fill" :style="{ width: `${ch.mastery}%` }" />
-          </div>
-
-          <div class="row-between small muted tabular">
-            <span>已做 {{ ch.doneQ }}/{{ ch.questions.length }} 题 · 闪卡待复 {{ ch.dueC }}/{{ ch.cards.length }}</span>
-            <span>
-              <span v-if="ch.wrongQ" style="color: var(--err); font-weight: 600; margin-right: 8px;">
-                错题 {{ ch.wrongQ }}
+          <router-link
+            v-for="ch in group.chapters"
+            :key="ch.id"
+            :to="`/c/${courseId}/${ch.id}`"
+            class="card ch-card stack-xs"
+          >
+            <div class="row-between">
+              <strong style="font-size: 15px;">{{ ch.title }}</strong>
+              <span class="tag" :class="ch.priority >= 3 ? 'tag-accent' : ''">
+                {{ priorityStars(ch.priority) }}
               </span>
-              掌握 {{ ch.mastery }}%
-            </span>
-          </div>
-        </router-link>
-      </section>
+            </div>
+
+            <div v-if="ch.subtitle" class="small muted">{{ ch.subtitle }}</div>
+
+            <div class="progress-bar">
+              <div class="progress-fill" :style="{ width: `${ch.mastery}%` }" />
+            </div>
+
+            <div class="row-between small muted tabular">
+              <span>已做 {{ ch.doneQ }}/{{ ch.questions.length }} 题 · 闪卡待复 {{ ch.dueC }}/{{ ch.cards.length }}</span>
+              <span>
+                <span v-if="ch.wrongQ" style="color: var(--err); font-weight: 600; margin-right: 8px;">
+                  错题 {{ ch.wrongQ }}
+                </span>
+                掌握 {{ ch.mastery }}%
+              </span>
+            </div>
+          </router-link>
+        </div>
+      </component>
     </template>
 
     <div v-else class="card muted">未找到该课程数据。</div>
@@ -127,6 +150,29 @@ function priorityStars(p = 2) {
 .action-grid .btn {
   padding: 0 8px;
   font-size: 14px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.supplementary summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.supplementary summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.supplementary-body {
+  margin-top: 8px;
+}
+
+.supplementary-body p {
+  margin: 0;
 }
 
 .ch-card {

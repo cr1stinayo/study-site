@@ -32,7 +32,7 @@ function shuffle(arr) {
 async function buildQueue() {
   const requestId = ++loadId
   loading.value = true
-  const { course, chapter, mode = 'order', type = 'all' } = route.query
+  const { course, chapter, mode = 'order', type = 'all', scope, review } = route.query
   let pool = []
   let chapters = []
 
@@ -43,10 +43,27 @@ async function buildQueue() {
     ])
     pool = questions
     chapters = manifest?.chapters || []
+    const current = chapters.find((item) => item.id === chapter)
+    if (current) {
+      chapters = chapters.filter((item) => Boolean(item.supplementary) === Boolean(current.supplementary))
+    }
   } else if (course) {
     const full = await loadAllCourseData(course)
     for (const ch of full?.chapters || []) {
+      if (ch.supplementary && (scope === 'required' || review)) continue
       pool.push(...ch.questions)
+    }
+    if (review) {
+      const questionById = new Map(pool.map((q) => [q.id, q]))
+      const groups = full?.review?.practice || []
+      if (review === 'mixed') {
+        pool = groups.flatMap((group) => shuffle(group.questions.map((id) => questionById.get(id)).filter(Boolean)).slice(0, 1))
+      } else {
+        const ids = review === 'warmup'
+          ? [full?.review?.warmup]
+          : groups.find((group) => group.id === review)?.questions || []
+        pool = ids.map((id) => questionById.get(id)).filter(Boolean)
+      }
     }
   } else {
     const catalog = await loadGlobalCatalog()
@@ -104,6 +121,7 @@ const currentAttempt = computed(() => attempts.value[currentIdx.value])
 const skippedCount = computed(() => queue.value.length - sessionStats.value.correct - sessionStats.value.wrong - sessionStats.value.vague)
 const chapterDestination = computed(() => {
   const { course, chapter } = route.query
+  if (route.query.review && course) return { path: `/c/${course}` }
   const index = courseChapters.value.findIndex((item) => item.id === chapter)
   if (index < 0) return null
   const nextChapter = courseChapters.value[index + 1]

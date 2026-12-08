@@ -1,53 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310">
-  <rect width="640" height="310" fill="#FFFFFF"/>
-  <text x="20" y="26" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">平行弦桁架影响线：上弦承载 vs 下弦承载对比（3m×6=18m, h=4m）</text>
-
-  <!-- Truss geometry -->
-  <g stroke="#13202C" stroke-width="2" fill="none">
-    <!-- Top chord -->
-    <line x1="80" y1="60" x2="560" y2="60"/>
-    <!-- Bottom chord -->
-    <line x1="80" y1="120" x2="560" y2="120"/>
-    <!-- Verticals (6 panels, dx=80) -->
-    <line x1="80" y1="60" x2="80" y2="120"/>
-    <line x1="160" y1="60" x2="160" y2="120"/>
-    <line x1="240" y1="60" x2="240" y2="120"/>
-    <line x1="320" y1="60" x2="320" y2="120"/>
-    <line x1="400" y1="60" x2="400" y2="120"/>
-    <line x1="480" y1="60" x2="480" y2="120"/>
-    <line x1="560" y1="60" x2="560" y2="120"/>
-    <!-- Diagonals (Pratt/Howe alternating) -->
-    <line x1="80" y1="120" x2="160" y2="60"/>
-    <line x1="160" y1="60" x2="240" y2="120"/>
-    <line x1="240" y1="60" x2="320" y2="120" stroke="#1B4FD8" stroke-width="3"/>
-    <line x1="320" y1="120" x2="400" y2="60"/>
-    <line x1="400" y1="60" x2="480" y2="120"/>
-    <line x1="480" y1="120" x2="560" y2="60"/>
-    <!-- Supports -->
-    <polygon points="80,120 70,136 90,136" fill="#FFFFFF"/>
-    <polygon points="560,120 550,136 570,136" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 174" role="img" aria-labelledby="title">
+  <title id="title">第 8.7 题，错列平行弦桁架</title>
+  <rect width="600" height="174" fill="#fff"/>
+  <g fill="none" stroke="#243548" stroke-width="2" stroke-linejoin="round">
+    <path d="M54 40H540V112H54V40 M54 112l81-72 81 72 81-72 81 72 81-72 81 72"/>
+    <path d="M54 112l-11 16h22z M540 112l-11 15h22z M40 129h28 M527 132h26"/>
+    <path d="M54 142v16m486-16v16M54 150h486 M553 40h21m-21 72h21 M565 40v27m0 21v24" stroke="#68798a" stroke-width="1"/>
+    <path d="M216 112h162" stroke="#a54f1a" stroke-width="4"/>
+    <path d="M216 112l81-72" stroke="#1b4fd8" stroke-width="4"/>
   </g>
-  <!-- Highlighted chord bar 1 (top chord 2-3) and diagonal 2 -->
-  <line x1="240" y1="60" x2="320" y2="60" stroke="#B85D19" stroke-width="4"/>
-  <text x="280" y="52" font-size="12" fill="#B85D19" font-weight="bold" text-anchor="middle">上弦杆 1</text>
-  <text x="292" y="96" font-size="12" fill="#1B4FD8" font-weight="bold">斜杆 2</text>
-  <text x="240" y="136" font-size="11" fill="#4E6072" text-anchor="middle">C</text>
-  <text x="320" y="136" font-size="11" fill="#4E6072" text-anchor="middle">D</text>
-
-  <!-- Influence line for FN1 (top chord vs bottom chord) -->
-  <text x="20" y="164" font-size="13" font-weight="bold" fill="#B85D19" font-family="sans-serif">F_N1（上弦杆）：矩心 D 在下弦 → 上弦承载直线段在 CD 间连接，下弦承载拐点在 D！</text>
-  <line x1="80" y1="210" x2="560" y2="210" stroke="#7B8C9E" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <!-- Bottom chord loaded (dashed orange): peak at D(320) = -9/8 -->
-  <polyline points="80,210 320,174 560,210" fill="none" stroke="#B85D19" stroke-width="2" stroke-dasharray="6 4"/>
-  <!-- Top chord loaded (solid blue): trapezoidal between C(240) and D(320), height 3/4 -->
-  <polyline points="80,210 240,186 320,186 560,210" fill="none" stroke="#1B4FD8" stroke-width="2.5"/>
-  <text x="320" y="170" font-size="11" fill="#B85D19" text-anchor="middle">-9/8 (下弦承载)</text>
-  <text x="280" y="201" font-size="11" fill="#1B4FD8" text-anchor="middle">-3/4 (上弦承载)</text>
-
-  <!-- Influence line for FN2 (diagonal) -->
-  <text x="20" y="242" font-size="13" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">F_N2（斜杆）：无论上弦或下弦承载，仅结点 C-D 间为线性过渡（完全相同）</text>
-  <line x1="80" y1="274" x2="560" y2="274" stroke="#7B8C9E" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <polyline points="80,274 240,294 320,250 560,274" fill="none" stroke="#1B4FD8" stroke-width="2.5"/>
-  <text x="240" y="305" font-size="11" fill="#1B4FD8" text-anchor="middle">-5/12</text>
-  <text x="320" y="246" font-size="11" fill="#1B4FD8" text-anchor="middle">+5/6</text>
+  <g fill="#fff" stroke="#243548" stroke-width="1.5">
+    <circle cx="54" cy="40" r="3"/><circle cx="135" cy="40" r="3"/><circle cx="297" cy="40" r="3"/>
+    <circle cx="459" cy="40" r="3"/><circle cx="540" cy="40" r="3"/><circle cx="54" cy="112" r="3"/>
+    <circle cx="216" cy="112" r="3"/><circle cx="378" cy="112" r="3"/><circle cx="540" cy="112" r="3"/>
+  </g>
+  <g fill="#243548" text-anchor="middle" font-family="sans-serif" font-size="13">
+    <text x="42" y="112">A</text><text x="553" y="112">B</text>
+    <text x="135" y="31">C</text><text x="297" y="31">D</text>
+    <text x="216" y="129">E</text><text x="378" y="129">F</text>
+    <text x="297" y="143" fill="#a54f1a" font-weight="bold">1</text>
+    <text x="271" y="83" fill="#1b4fd8" font-weight="bold">2</text>
+    <text x="297" y="166">18 m</text><text x="565" y="82">4 m</text>
+  </g>
 </svg>

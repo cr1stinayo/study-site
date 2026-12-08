@@ -4,49 +4,47 @@
   <text x="20" y="26" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">多跨静定梁机动法影响线示例（例8.3 / 习题8-4 示意）</text>
   <!-- Multi-span beam A-B-C-D-E with hinge at C -->
   <g stroke="#13202C" stroke-width="2.5" fill="none">
-    <line x1="60" y1="80" x2="580" y2="80"/>
+    <line x1="60" y1="80" x2="540" y2="80"/>
     <!-- Pin A -->
     <polygon points="60,80 48,100 72,100" fill="#FFFFFF"/>
     <line x1="42" y1="100" x2="78" y2="100"/>
     <!-- Roller B -->
-    <polygon points="240,80 228,96 252,96" fill="#FFFFFF"/>
-    <line x1="224" y1="102" x2="256" y2="102"/>
+    <polygon points="220,80 208,96 232,96" fill="#FFFFFF"/>
+    <line x1="204" y1="102" x2="236" y2="102"/>
     <!-- Roller D -->
-    <polygon points="440,80 428,96 452,96" fill="#FFFFFF"/>
-    <line x1="424" y1="102" x2="456" y2="102"/>
-    <!-- Roller E -->
-    <polygon points="580,80 568,96 592,96" fill="#FFFFFF"/>
-    <line x1="564" y1="102" fill="#FFFFFF" x2="596" y2="102"/>
+    <polygon points="380,80 368,96 392,96" fill="#FFFFFF"/>
+    <line x1="364" y1="102" x2="396" y2="102"/>
     <!-- Hinge C -->
-    <circle cx="340" cy="80" r="5" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="2.5"/>
+    <circle cx="300" cy="80" r="5" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="2.5"/>
   </g>
   <g font-size="13" fill="#13202C" font-family="sans-serif" text-anchor="middle">
     <text x="60" y="66">A</text>
-    <text x="240" y="66">B</text>
-    <text x="340" y="66" fill="#1B4FD8" font-weight="bold">C(铰)</text>
-    <text x="440" y="66">D</text>
-    <text x="580" y="66">E</text>
+    <text x="220" y="66">B</text>
+    <text x="300" y="66" fill="#1B4FD8" font-weight="bold">C(铰)</text>
+    <text x="380" y="66">D</text>
+    <text x="540" y="66">E</text>
     <text x="150" y="72" fill="#4E6072" font-size="12">基本部分 AB</text>
-    <text x="290" y="72" fill="#4E6072" font-size="12">伸臂 BC</text>
-    <text x="460" y="72" fill="#4E6072" font-size="12">附属部分 CE</text>
+    <text x="260" y="72" fill="#4E6072" font-size="12">伸臂 BC</text>
+    <text x="455" y="72" fill="#4E6072" font-size="12">附属部分 CE</text>
   </g>
 
   <!-- Influence line 1: MB (量值在基本部分AB边界B处) -->
   <text x="20" y="138" font-size="13" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 支座截面弯矩 M_B 影响线（B处切断，转角 δZ=1）：</text>
-  <line x1="60" y1="168" x2="580" y2="168" stroke="#7B8C9E" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="60" y1="168" x2="540" y2="168" stroke="#7B8C9E" stroke-width="1.5" stroke-dasharray="4 3"/>
   <!-- M_B influence line: 0 on AB, rises linearly from B(0) to C(-2 or -a) and back to 0 at D, continues past D to E -->
-  <polyline points="60,168 240,168 340,136 440,168 580,204" fill="none" stroke="#1B4FD8" stroke-width="2.5"/>
-  <polygon points="240,168 340,136 440,168" fill="#1B4FD8" fill-opacity="0.12"/>
-  <polygon points="440,168 580,204 580,168" fill="#C93B2B" fill-opacity="0.10"/>
-  <text x="340" y="130" font-size="12" fill="#1B4FD8" text-anchor="middle">-a (上侧受拉为负)</text>
+  <polyline points="60,168 220,168 300,136 380,168 540,232" fill="none" stroke="#1B4FD8" stroke-width="2.5"/>
+  <polygon points="220,168 300,136 380,168" fill="#1B4FD8" fill-opacity="0.12"/>
+  <polygon points="380,168 540,232 540,168" fill="#C93B2B" fill-opacity="0.10"/>
+  <text x="300" y="130" font-size="12" fill="#1B4FD8" text-anchor="middle">-a (上侧受拉为负)</text>
   <text x="150" y="185" font-size="12" fill="#4E6072" text-anchor="middle">基本部分其余段=0</text>
-  <text x="530" y="188" font-size="12" fill="#C93B2B" text-anchor="middle">+</text>
+  <text x="480" y="191" font-size="12" fill="#C93B2B" text-anchor="middle">+</text>
 
   <!-- Influence line 2: F_RD (量值在附属部分支座D) -->
-  <text x="20" y="236" font-size="13" font-weight="bold" fill="#177A48" font-family="sans-serif">② 支座反力 F_RD 影响线（基本部分AB与BC全为0，仅附属部分CE非零）：</text>
-  <line x1="60" y1="274" x2="580" y2="274" stroke="#7B8C9E" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <polyline points="60,274 340,274 440,242 580,274" fill="none" stroke="#177A48" stroke-width="2.5"/>
-  <polygon points="340,274 440,242 580,274" fill="#177A48" fill-opacity="0.12"/>
-  <text x="440" y="236" font-size="12" fill="#177A48" text-anchor="middle">1</text>
-  <text x="200" y="292" font-size="12" fill="#4E6072" text-anchor="middle">荷载在基本部分 AC 上移动时，对附属部分反力无影响（纵坐标=0）</text>
+  <text x="20" y="227" font-size="13" font-weight="bold" fill="#177A48" font-family="sans-serif">② 支座反力 F_RD 影响线（基本部分AB与BC全为0，仅附属部分CE非零）：</text>
+  <line x1="60" y1="274" x2="540" y2="274" stroke="#7B8C9E" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polyline points="60,274 300,274 380,260 540,232" fill="none" stroke="#177A48" stroke-width="2.5"/>
+  <polygon points="300,274 380,260 540,232 540,274" fill="#177A48" fill-opacity="0.12"/>
+  <text x="380" y="255" font-size="12" fill="#177A48" text-anchor="middle">1</text>
+  <text x="540" y="225" font-size="12" fill="#177A48" text-anchor="middle">3</text>
+  <text x="200" y="294" font-size="12" fill="#4E6072" text-anchor="middle">荷载在基本部分 AC 上移动时，对附属部分反力无影响（纵坐标=0）</text>
 </svg>

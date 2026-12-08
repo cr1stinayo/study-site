@@ -49,12 +49,12 @@
    $$\mu = \frac{1}{1 - \dfrac{\theta^2}{\omega^2}}$$
    - **当 $\theta < \omega$**：$\mu > 1$，动位移与荷载**同向**，且大于静位移；若 $\theta \ll \omega$（$\theta/\omega < 0.2$），$\mu \approx 1$，可视为静力荷载。
    - **当 $\theta > \omega$**：$\mu < 0$，动位移与荷载**反向**；若 $\theta \gg \omega$，$\mu \to 0$，质点几乎静止在平衡位置附近微幅振动。
-   - **当 $\theta = \omega$**：$\mu \to \infty$，发生**共振**！工程上应避开共振区：$0.75 < \dfrac{\theta}{\omega} < 1.25$。
+   - **当 $\theta = \omega$**：发生无阻尼共振，稳态放大系数公式在此处失效，响应幅值随时间增大。
 
 2. **动内力计算（一般算法 vs 比例算法——重点！）**：
    - **当动力荷载直接作用在质点上时（最常考）**：惯性力 $F_I$ 与 $F_P$ 作用在同一点、按同比例放大！因此结构各处**所有截面的动位移与动内力均具有相同的动力系数 $\mu$**，直接用静力算例乘以 $|\mu|$ 即可（**比例算法**）：
      $$y_{\max} = |\mu|\cdot y_{\text{st}}, \qquad M_{\max} = |\mu|\cdot M_{\text{st}}$$
-   - **当动力荷载不作用在质点上时**：内力动力系数不等于位移动力系数，此时应先求质点动位移幅值 $A$ 和惯性力幅值 $F_I = m\theta^2 A$（注意 $\theta>\omega$ 时 $F_I$ 与 $F_P$ 反向；一般记 $F_I = m\omega^2 A$ 或列动静法平衡：$F_I = m\theta^2 y_{\max}$ 时需注意正负号！准确写法：**惯性力幅值 $F_I = m\theta^2 A$，若直接取 $A = \mu y_{\text{st}}$ 带正负号，则 $F_I$ 与 $F_P$ 同向叠加、或令稳态振动位移 $y(t)=A\sin\theta t \implies -m\ddot{y}=m\theta^2 A\sin\theta t$，故带符号的惯性力幅值恰为 $+m\theta^2 A$**！），再将荷载幅值 $F_P$ 与惯性力幅值 $F_I$ 同时作为静力荷载作用于结构，画出最大动弯矩图。
+   - **动力荷载和质点惯性力的位置或方向不同时**，用一般算法。先求外载幅值作用下的质点静位移 $y_{\text{st}}$，再求带符号的稳态系数 $A=\mu y_{\text{st}}$，使 $y(t)=A\sin\theta t$。惯性力 $-m\ddot{y}(t)=m\theta^2 A\sin\theta t$，使用荷载圆频率 $\theta$。把外载和惯性力的带符号系数各自施加在原位置，作静力叠加，内力结果取绝对值即为幅值。
 
 ---
 
@@ -66,7 +66,7 @@
 
 1. **自由振动微分方程**：
    - **柔度法**：
-     $$[M][\delta]\{\ddot{y}\} + \{y\} = \{0\} \implies \begin{cases} \delta_{11}m_1\ddot{y}_1 + \delta_{12}m_2\ddot{y}_2 + y_1 = 0 \\ \delta_{21}m_1\ddot{y}_1 + \delta_{22}m_2\ddot{y}_2 + y_2 = 0 \end{cases}$$
+     $$[\delta][M]\{\ddot{y}\} + \{y\} = \{0\} \implies \begin{cases} \delta_{11}m_1\ddot{y}_1 + \delta_{12}m_2\ddot{y}_2 + y_1 = 0 \\ \delta_{21}m_1\ddot{y}_1 + \delta_{22}m_2\ddot{y}_2 + y_2 = 0 \end{cases}$$
      频率方程（令 $\lambda = 1/\omega^2$）：
      $$(\delta_{11}m_1 - \lambda)(\delta_{22}m_2 - \lambda) - \delta_{12}\delta_{21}m_1 m_2 = 0$$
    - **刚度法**：

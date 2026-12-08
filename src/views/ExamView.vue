@@ -65,10 +65,11 @@ onBeforeUnmount(() => {
 })
 
 function buildPaper() {
-  const chapters = (course.value?.chapters || []).filter((ch) => (ch.priority ?? 2) >= 2 || ch.questions.length > 0)
+  const chapters = (course.value?.chapters || []).filter(
+    (ch) => !ch.supplementary && ((ch.priority ?? 2) >= 2 || ch.questions.length > 0)
+  )
   const pool = []
   for (const ch of chapters) {
-    // Prefer priority >= 2 chapters for Structural Mechanics unless pool is small
     for (const q of ch.questions) {
       pool.push({ ...q, chapterTitle: ch.title, priority: ch.priority ?? 2 })
     }
