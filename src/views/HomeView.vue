@@ -1,395 +1,98 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { loadGlobalCatalog } from '../lib/content'
-import { computeChapterMastery, getDaysLeft, getExamDate, store } from '../lib/storage'
+import { loadCourses, loadCourse } from '../lib/content'
+import { getDaysLeft, getExamDate, store } from '../lib/storage'
+import { readPlace } from '../lib/studyPlace'
 import { isCardDue, todayStr } from '../lib/srs'
-import ProgressRing from '../components/ProgressRing.vue'
-import ThemePicker from '../components/ThemePicker.vue'
+import BridgeScene from '../components/BridgeScene.vue'
 
-const router = useRouter()
-const loading = ref(true)
-const catalog = ref([])
-
-onMounted(async () => {
-  catalog.value = await loadGlobalCatalog()
-  loading.value = false
+const courses = ref([])
+const place = readPlace()
+const chapter = ref(null)
+const waiting = ref(true)
+const recent = computed(()=>courses.value.find(c=>c.id===place?.course))
+const exams = computed(()=>courses.value.map(c=>{
+  const date=getExamDate(c)
+  return {...c,date,left:getDaysLeft(date)}
+}).filter(c=>c.left!==null && c.left>=0).sort((a,b)=>a.left-b.left))
+const active = computed(()=>recent.value || courses.value.find(c=>c.id==='structural-mechanics') || exams.value[0] || courses.value[0])
+const guide = computed(()=>active.value?.id==='structural-mechanics' && !chapter.value)
+const lesson = computed(()=>Number.isInteger(place?.lesson) && place.lesson>=1 && place.lesson<=7 ? place.lesson : 1)
+const target = computed(()=>{
+  if(guide.value) return '/mechanics/'+lesson.value
+  if(!chapter.value) return '/c/'+active.value.id
+  return {path:'/c/'+active.value.id+'/'+chapter.value.id,query:{tab:place.tab}}
 })
-
-const courseCards = computed(() => {
-  const today = todayStr()
-  return catalog.value.map(({ meta, full }) => {
-    const chapters = full?.chapters || []
-    let totalQ = 0
-    let totalC = 0
-    let dueC = 0
-    let masterySum = 0
-
-    for (const ch of chapters) {
-      totalQ += ch.questions.length
-      totalC += ch.cards.length
-      dueC += ch.cards.filter((c) => isCardDue(store.cards[c.id], today)).length
-      masterySum += computeChapterMastery(ch.questions, ch.cards)
-    }
-
-    const mastery = chapters.length ? Math.round(masterySum / chapters.length) : 0
-    const examDate = getExamDate(meta)
-    const daysLeft = getDaysLeft(examDate)
-
-    return {
-      ...meta,
-      chapterCount: chapters.length,
-      totalQ,
-      totalC,
-      dueC,
-      mastery,
-      examDate,
-      daysLeft
-    }
-  })
-})
-
-const nearestExam = computed(() => {
-  const upcoming = courseCards.value
-    .filter((c) => c.daysLeft !== null && c.daysLeft >= 0)
-    .sort((a, b) => a.daysLeft - b.daysLeft)
-  return upcoming[0] || null
-})
-
-const totalDueCards = computed(() => courseCards.value.reduce((s, c) => s + c.dueC, 0))
-const totalWrongCount = computed(() => Object.keys(store.wrong || {}).length)
-
-function startTodayReview() {
-  if (totalDueCards.value > 0) {
-    router.push({ path: '/cards', query: { mode: 'due' } })
-  } else if (totalWrongCount.value > 0) {
-    router.push({ path: '/quiz', query: { mode: 'wrong' } })
-  } else {
-    const suggestedCourse = nearestExam.value || courseCards.value[0]
-    router.push(suggestedCourse ? `/c/${suggestedCourse.id}` : '/courses')
+const due = computed(()=>Object.values(store.cards).filter(c=>isCardDue(c,todayStr())).length)
+const wrong = computed(()=>Object.keys(store.wrong).length)
+onMounted(async()=>{
+  courses.value=await loadCourses()
+  if(recent.value && place.chapter){
+    const data=await loadCourse(recent.value.id)
+    chapter.value=data?.chapters?.find(ch=>ch.id===place.chapter)
   }
-}
+  waiting.value=false
+})
 </script>
-
 <template>
-  <div class="home-dashboard">
-    <header class="home-header">
-      <h1>土木期末复习站</h1>
-      <ThemePicker />
-    </header>
-
-    <section class="study-panel card" aria-label="备考看板">
-      <div class="exam-overview">
-        <div class="stack-xs">
-          <span class="small muted">{{ nearestExam ? '下一场考试' : '备考计划' }}</span>
-          <h2 class="exam-subject">{{ nearestExam?.name || (loading ? '正在加载…' : '暂无待考科目') }}</h2>
-          <time v-if="nearestExam" :datetime="nearestExam.examDate" class="small muted tabular">
-            {{ nearestExam.examDate }}
-          </time>
-        </div>
-        <p v-if="nearestExam" class="countdown-val tabular" aria-label="距离开考">
-          <span class="countdown-num">{{ nearestExam.daysLeft }}</span>
-          <span class="countdown-unit">天</span>
-        </p>
-      </div>
-
-      <div class="study-actions stack-md">
-        <dl class="review-metrics">
-          <div>
-            <dt>待复习闪卡</dt>
-            <dd class="tabular">{{ loading ? '—' : totalDueCards }}</dd>
-          </div>
-          <div>
-            <dt>待攻克错题</dt>
-            <dd class="tabular">{{ totalWrongCount }}</dd>
-          </div>
-        </dl>
-
-        <div class="row" style="gap: 8px;">
-          <button type="button" class="btn btn-primary" style="flex: 1;" :disabled="loading" @click="startTodayReview">
-            {{
-              totalDueCards > 0
-                ? '开始今日复习'
-                : totalWrongCount > 0
-                  ? '重做错题'
-                  : '进入课程复习'
-            }}
-          </button>
-          <button
-            v-if="totalDueCards > 0 && totalWrongCount > 0"
-            type="button"
-            class="btn btn-secondary"
-            @click="router.push({ path: '/quiz', query: { mode: 'wrong' } })"
-          >
-            先刷错题
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="course-panel stack-md">
-      <div class="row-between">
-        <h2 class="section-title">本学期课程</h2>
-        <router-link to="/courses" class="course-link small">查看全部</router-link>
-      </div>
-
-      <div v-if="loading" class="card muted">正在加载课程数据...</div>
-
-      <div v-else class="card course-list">
-        <router-link
-          v-for="course in courseCards"
-          :key="course.id"
-          :to="`/c/${course.id}`"
-          class="course-row"
-        >
-          <div class="course-badge" :style="{ backgroundColor: `${course.color}18`, color: course.color }">
-            <span>{{ course.icon || '📘' }}</span>
-          </div>
-
-          <div class="course-main">
-            <div class="row-between">
-              <strong class="course-name">{{ course.name }}</strong>
-              <span v-if="course.daysLeft !== null" class="tag tabular">
-                {{ course.daysLeft >= 0 ? `剩 ${course.daysLeft} 天` : '已过考试日' }}
-              </span>
-            </div>
-            <div class="small muted tabular">
-              {{ course.chapterCount }} 章 · {{ course.totalQ }} 题 · {{ course.totalC }} 张闪卡
-            </div>
-          </div>
-
-          <ProgressRing :value="course.mastery" :size="46" :stroke="4" />
-        </router-link>
-      </div>
-    </section>
-
-    <section class="study-shortcuts" v-if="courseCards.length" aria-label="学习工具">
-      <button
-        type="button"
-        class="shortcut-card"
-        @click="router.push({ path: '/cards', query: { mode: 'all' } })"
-      >
-        <div class="shortcut-title">全部闪卡速览</div>
-        <span aria-hidden="true">›</span>
-      </button>
-      <button
-        type="button"
-        class="shortcut-card"
-        @click="router.push(`/exam/${nearestExam?.id || courseCards[0].id}`)"
-      >
-        <div class="shortcut-title">限时练习</div>
-        <span aria-hidden="true">›</span>
-      </button>
-    </section>
-  </div>
+ <div class="desk">
+  <header class="row-between"><h1>期末复习</h1><router-link to="/courses">全部课程 ›</router-link></header>
+  <p v-if="waiting" class="muted">正在打开复习页…</p>
+  <router-link v-else-if="!active" class="card" to="/courses">暂时未能载入，打开课程列表</router-link>
+  <template v-else>
+   <section class="cover">
+    <div class="intro">
+     <span>{{recent?'上次学到':'从这里开始'}}</span>
+     <h2>{{active.name}}</h2>
+     <p>{{guide ? '第 '+lesson+' 讲 · '+['读懂影响线','多跨静定梁','平行弦桁架','最不利位置','矩阵集成','单自由度','双自由度'][lesson-1] : chapter?.title || '章节目录'}}</p>
+     <router-link :to="target" class="btn btn-primary">{{recent?'继续学习':'开始学习'}}</router-link>
+     <router-link class="contents" :to="{path:'/c/'+active.id,query:chapter && active.id==='structural-mechanics'?{tab:'notes'}:{}}">课程目录</router-link>
+    </div>
+    <BridgeScene/>
+   </section>
+   <div class="tools">
+    <router-link v-if="wrong" to="/quiz?mode=wrong"><b>重做错题</b><small>{{wrong}} 道待练</small></router-link>
+    <router-link v-else :to="{path:'/quiz',query:{course:active.id,mode:'random',scope:'required'}}"><b>随机练习</b><small>{{active.name}}</small></router-link>
+    <router-link to="/cards?mode=due"><b>复习闪卡</b><small>{{due ? due+' 张到期':'学习新卡'}}</small></router-link>
+    <router-link :to="'/exam/'+active.id"><b>限时自测</b><small>{{active.name}}</small></router-link>
+   </div>
+   <section class="schedule">
+    <div class="row-between"><h2>考试日程</h2><router-link to="/me">设置日期 ›</router-link></div>
+    <p v-if="!exams.length" class="muted">暂未设置接下来的考试。</p>
+    <router-link class="exam" v-for="c in exams" :key="c.id" :to="'/c/'+c.id">
+     <time :datetime="c.date">{{c.date.slice(5).replace('-',' / ')}}</time>
+     <strong>{{c.name}}</strong><span>{{c.left ? '还有 '+c.left+' 天':'今天'}}</span>
+    </router-link>
+   </section>
+   <router-link class="all-cards" to="/cards?mode=all">浏览全部闪卡 ›</router-link>
+  </template>
+ </div>
 </template>
-
 <style scoped>
-.home-dashboard {
-  display: grid;
-  grid-template-areas: 'header' 'study' 'courses' 'shortcuts';
-  gap: clamp(16px, 3vw, 28px);
-}
-
-.home-header {
-  grid-area: header;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-}
-
-.home-header h1 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(26px, 3.75vw, 43px);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: 0.025em;
-}
-
-.study-panel {
-  grid-area: study;
-  padding: 0;
-  overflow: hidden;
-}
-
-.exam-overview {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 145px;
-  padding: clamp(18px, 3vw, 28px);
-  color: var(--ink);
-  background: var(--hero-background);
-  border-bottom: 1px solid var(--border);
-}
-
-.exam-subject {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(21px, 3vw, 29px);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.countdown-val {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  margin: 0;
-  white-space: nowrap;
-}
-
-.countdown-num {
-  font-family: var(--font-display-numeric);
-  font-size: clamp(42px, 6vw, 64px);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--accent);
-}
-
-.countdown-unit {
-  font-size: 14px;
-  color: var(--ink-secondary);
-}
-
-.study-actions {
-  padding: clamp(16px, 3vw, 24px);
-}
-
-.review-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 0;
-}
-
-.review-metrics > div + div {
-  border-inline-start: 1px solid var(--border);
-  padding-inline-start: 18px;
-}
-
-.review-metrics dt {
-  color: var(--ink-secondary);
-  font-size: 13px;
-}
-
-.review-metrics dd {
-  margin: 2px 0 0;
-  font-size: 23px;
-  font-weight: 650;
-  line-height: 1.2;
-}
-
-.course-panel {
-  grid-area: courses;
-  min-width: 0;
-}
-
-.section-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.course-link {
-  color: var(--accent);
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.course-link:hover {
-  text-decoration: underline;
-}
-
-.course-list {
-  padding: 0 5px;
-}
-
-.course-row {
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 1.5vw, 14px);
-  padding: 12px clamp(7px, 2vw, 16px);
-  border-radius: var(--radius-md);
-}
-
-.course-row + .course-row {
-  border-top: 1px solid var(--border);
-  border-start-start-radius: 0;
-  border-start-end-radius: 0;
-}
-
-.course-row:hover {
-  background: var(--surface-subtle);
-}
-
-.course-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.course-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.course-name {
-  font-size: 16px;
-  line-height: 1.35;
-}
-
-.course-main .row-between {
-  flex-wrap: wrap;
-  gap: 3px 8px;
-}
-
-.study-shortcuts {
-  grid-area: shortcuts;
-  display: grid;
-  align-content: start;
-}
-
-.shortcut-card {
-  text-align: left;
-  display: flex;
-  min-height: 50px;
-  justify-content: space-between;
-  align-items: center;
-  padding-inline: 12px;
-  border-block-end: 1px solid var(--border);
-  color: var(--ink-secondary);
-}
-
-.shortcut-card:hover {
-  color: var(--accent);
-}
-
-.shortcut-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-@media (min-width: 820px) {
-  .home-dashboard {
-    grid-template-areas: 'header header' 'study courses' 'shortcuts courses';
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: start;
-  }
-
-  .home-header {
-    margin-block-end: 12px;
-  }
+.desk{display:grid;gap:20px;grid-template-areas:"head" "cover" "tools" "schedule" "cards";grid-template-columns:minmax(0,1fr)}
+header{grid-area:head}
+h1,h2,p{margin:0}
+h1{font-size:23px}
+h2{font-size:17px}
+header a,.schedule div a,.all-cards,.contents{color:var(--accent);font-weight:600;font-size:14px;padding-block:9px}
+.cover{grid-area:cover;overflow:hidden;border-radius:22px;background:var(--accent-soft);display:flex;flex-direction:column;justify-content:space-between}
+.intro{padding:23px 24px 0;z-index:1}
+.intro span,.intro p{color:var(--ink-secondary);font-size:14px}
+.intro h2{font-size:28px;margin:5px 0;font-family:var(--font-heading);font-weight:800}
+.intro .btn{margin:18px 18px 0 0;min-width:122px;vertical-align:baseline}
+.scene{margin-top:-6px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-area:tools}
+.tools a{display:grid;gap:5px;text-align:center;font-size:15px;padding:4px 0}
+.tools a+a{border-left:1px solid var(--border-strong)}
+small{color:var(--ink-muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.schedule{grid-area:schedule}
+.exam{display:flex;align-items:center;gap:15px;font-size:15px;padding:15px 0;border-bottom:1px solid var(--border)}
+time{font-size:14px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.exam span{margin-left:auto;color:var(--ink-muted);font-size:13px}
+.all-cards{grid-area:cards;justify-self:start}
+@media(min-width:800px){
+ .desk{grid-template-columns:1.08fr 1fr;grid-template-areas:"head head" "cover schedule" "tools cards";gap:28px 50px}
+ .intro{padding:32px 32px 0}
+ .exam{padding:22px 0}
 }
 </style>

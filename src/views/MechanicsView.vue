@@ -1,4 +1,5 @@
 <script setup>
+import { rememberPlace } from '../lib/studyPlace'
 import MechanicsSymbols from '../components/MechanicsSymbols.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -17,6 +18,7 @@ const done=ref([])
 const saved=ref(true)
 try { done.value=lessons.map((_,j)=>localStorage.getItem('sm:pass:'+j)==='yes') } catch { saved.value=false }
 watch(i,()=>{
+ rememberPlace({course, lesson:i.value+1})
  choice.value=-1
  recall.value=false
  all.value=false
@@ -44,10 +46,11 @@ a&0&0&-a&0&0\\
 <article class="guide">
  <header>
   <router-link :to="'/c/'+course">‹ 结构力学Ⅱ</router-link>
-  <button @click="show=!show" :aria-expanded="show">目录 · {{done.filter(Boolean).length}}/7 答对 {{show?'▴':'▾'}}</button>
+  <button @click="show=!show" :aria-expanded="show">第 {{i+1}} / 7 讲　目录 {{show?'▴':'▾'}}</button>
  </header>
- <nav aria-label="七讲进度"><router-link v-for="(l,j) in lessons" :key="j" :to="'/mechanics/'+(j+1)" :class="{on:j===i,done:done[j]}" :aria-label="l.short" :aria-current="j===i?'step':undefined">{{j+1}}</router-link></nav>
+ <div class="track" aria-hidden="true"><i v-for="(_,j) in lessons" :key="j" :class="{on:j===i,done:done[j]}"></i></div>
  <div v-if="show" class="menu card">
+  <span class="small muted">随堂题已答对 {{done.filter(Boolean).length}} / 7</span>
   <router-link v-for="(l,j) in lessons" :key="j" :to="'/mechanics/'+(j+1)" @click="show=false">{{j+1}}　{{l.title}} {{done[j]?'✓':''}}</router-link>
  </div>
  <div v-if="!saved" class="small muted">此浏览器无法保存进度，可以收藏本页。</div>
@@ -55,7 +58,7 @@ a&0&0&-a&0&0\\
   <h1>{{page.title}}</h1>
   <p>{{page.cue}}</p>
   <MechanicsFigure :i="i" :lesson="page"/>
-  <p class="gloss"><b>图里和题里的字母</b>　{{page.symbols}}</p>
+  <p class="gloss"><b>符号速查</b>　{{page.symbols}}</p>
   <section>
    <h2>卷面怎么写</h2>
    <strong class="chain">{{page.chain}}</strong>
@@ -117,7 +120,10 @@ a&0&0&-a&0&0\\
     <p>{{concepts[n][1]}}</p><router-link :to="practice(i,n)">只练这一点 ›</router-link>
    </div>
   </details>
-  <details>
+  <details class="reference">
+   <summary>更多资料</summary>
+   <MechanicsSymbols :chapter="chapter"/>
+   <details>
    <summary>26 个考点总览</summary>
    <button @click="all=!all">{{all?'收起全部答案':'展开全部答案'}}</button>
    <details v-for="(c,j) in concepts.slice(1)" :key="j" :open="all">
@@ -125,7 +131,7 @@ a&0&0&-a&0&0\\
     <router-link :to="practice(lessons.findIndex(l=>l.points.includes(j+1)),j+1)">专项练习 ›</router-link>
    </details>
   </details>
-  <MechanicsSymbols :chapter="chapter"/>
+  </details>
   <footer>
    <router-link :to="'/c/'+course+'/'+chapter">看完整讲义</router-link>
    <router-link v-if="i<6" class="btn btn-primary" :to="'/mechanics/'+(i+2)">下一讲 · {{lessons[i+1].short}}</router-link>
@@ -139,9 +145,10 @@ a&0&0&-a&0&0\\
 .guide{font-size:16px;line-height:1.8;overflow-wrap:anywhere}
 header,nav,footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:6px}
 header,footer{min-height:44px}
-nav a{flex:1;text-align:center;background:var(--surface);border-bottom:3px solid var(--border-strong);line-height:34px}
-nav .done{border-color:var(--ok);background:var(--ok-soft)}
-nav .on{border-color:var(--accent);color:var(--on-accent);background:var(--accent)}
+.track{display:flex;gap:4px;margin-top:4px}
+.track i{flex:1;height:4px;background:var(--border);border-radius:3px}
+.track .done{background:var(--ok)}
+.track .on{background:var(--accent);height:6px;margin-top:-1px}
 .menu a{display:block;padding:7px 0}
 h1{font-size:clamp(22px,5.9vw,30px);line-height:1.35;margin:24px 0 10px}
 h2{margin:0;font-size:19px}

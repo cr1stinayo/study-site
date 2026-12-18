@@ -1,4 +1,5 @@
 <script setup>
+import { rememberPlace } from '../lib/studyPlace'
 import MechanicsSymbols from '../components/MechanicsSymbols.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -23,7 +24,9 @@ const cards = ref([])
 const selectedType = ref('all')
 const lightboxSrc = ref('')
 
+let fetchId = 0
 async function fetchChapter() {
+  const key = ++fetchId
   loading.value = true
   const [c, n, q, cardsData] = await Promise.all([
     loadCourse(courseId.value),
@@ -31,6 +34,7 @@ async function fetchChapter() {
     loadChapterQuestions(courseId.value, chapterId.value),
     loadChapterCards(courseId.value, chapterId.value)
   ])
+  if (key !== fetchId) return
   course.value = c
   notesRaw.value = n
   questions.value = q
@@ -52,6 +56,11 @@ const activeTab = computed(() => {
   if (tab === 'examples' && chapterMeta.value?.exampleCount) return tab
   return tab === 'quiz' || tab === 'cards' ? tab : 'notes'
 })
+
+watch([chapterMeta,activeTab,loading], ([ch,tab,busy])=>{
+  if(ch && !busy) rememberPlace({course:courseId.value,chapter:ch.id,tab})
+})
+const toc = ref(null)
 
 function showTab(tab) {
   router.replace({ query: { tab: tab === 'notes' ? undefined : tab } })
@@ -87,6 +96,7 @@ function handleNotesClick(e) {
 }
 
 function jumpToHeading(id) {
+  if(toc.value) toc.value.open=false
   const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -159,7 +169,7 @@ function startCards(mode) {
 <template>
   <div class="stack-md">
     <header class="topbar">
-      <button type="button" class="topbar-back" @click="router.push(`/c/${courseId}`)">
+      <button type="button" class="topbar-back" @click="router.push({path:`/c/${courseId}`,query:courseId==='structural-mechanics'?{tab:'notes'}:{}})">
         ‹ {{ course?.name || '返回' }}
       </button>
       <h1 class="topbar-title">{{ chapterMeta?.title || chapterId }}</h1>
@@ -193,8 +203,8 @@ function startCards(mode) {
 
     <!-- Tab 1: Notes -->
     <template v-else-if="activeTab === 'notes'">
-      <section v-if="headings.length" class="card-subtle toc-box">
-        <div class="small" style="font-weight: 700; margin-bottom: 6px; color: var(--ink-secondary);">本节目录速跳</div>
+      <details ref="toc" v-if="headings.length" class="card-subtle toc-box">
+        <summary>本章目录 · {{headings.length}} 节</summary>
         <div class="toc-list">
           <button
             v-for="h in headings"
@@ -205,7 +215,7 @@ function startCards(mode) {
             v-html="renderInline(h.text, courseId, chapterId)"
           />
         </div>
-      </section>
+      </details>
 
       <MechanicsSymbols v-if="courseId==='structural-mechanics'" :chapter="chapterId"/>
       <article v-if="notesRaw" class="card md-body" v-html="notesHtml" @click="handleNotesClick" />
@@ -347,6 +357,12 @@ function startCards(mode) {
 </template>
 
 <style scoped>
+.toc-box summary{cursor:pointer;font-weight:650;color:var(--accent);font-size:14px}
+.toc-box[open] summary{margin-bottom:10px}
+.topbar{flex-wrap:wrap}
+.topbar-title{flex-basis:100%;order:3}
+@media(max-width:460px){.tabs .tab-btn{font-size:13px;padding-inline:0}}
+
 .toc-list {
   display: flex;
   flex-wrap: wrap;
