@@ -23,7 +23,10 @@
   {
     "id": "soil-ch04-002",
     "type": "single",
-    "tags": ["第4章", "基底压力"],
+    "tags": [
+      "第4章",
+      "基底压力"
+    ],
     "outlineRef": "4.3 基底压力分布及简化计算",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -40,7 +43,11 @@
   {
     "id": "soil-ch04-003",
     "type": "single",
-    "tags": ["第4章", "基底附加压力", "高频"],
+    "tags": [
+      "第4章",
+      "基底附加压力",
+      "高频"
+    ],
     "outlineRef": "4.3 基底附加压力",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -57,7 +64,11 @@
   {
     "id": "soil-ch04-004",
     "type": "single",
-    "tags": ["第4章", "有效应力原理", "高频"],
+    "tags": [
+      "第4章",
+      "有效应力原理",
+      "高频"
+    ],
     "outlineRef": "4.5 有效应力原理",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -74,7 +85,10 @@
   {
     "id": "soil-ch04-005",
     "type": "multi",
-    "tags": ["第4章", "附加应力"],
+    "tags": [
+      "第4章",
+      "附加应力"
+    ],
     "outlineRef": "4.4 地基附加应力",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -85,13 +99,20 @@
       "C. 集中荷载作用下，地基中各点竖向附加应力 $\\sigma_z$ 与地基变形模量 $E_0$ 无关",
       "D. 当深层存在坚硬岩层（上软下硬）时，上部土层会产生明显的应力扩散现象"
     ],
-    "answer": ["A", "B", "C"],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
     "explanation": "上软下硬（下卧硬层）时由于硬层限制侧向变形，在硬层顶面处竖向应力比均质半空间解更大，称为“应力集中”而非应力扩散，故 D 错。"
   },
   {
     "id": "soil-ch04-006",
     "type": "judge",
-    "tags": ["第4章", "偏心荷载"],
+    "tags": [
+      "第4章",
+      "偏心荷载"
+    ],
     "outlineRef": "4.3 基底压力计算",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -102,7 +123,10 @@
   {
     "id": "soil-ch04-007",
     "type": "judge",
-    "tags": ["第4章", "水位升降"],
+    "tags": [
+      "第4章",
+      "水位升降"
+    ],
     "outlineRef": "4.5 有效应力原理",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -113,29 +137,42 @@
   {
     "id": "soil-ch04-008",
     "type": "blank",
-    "tags": ["第4章", "角点法"],
+    "tags": [
+      "第4章",
+      "角点法"
+    ],
     "outlineRef": "4.4 地基附加应力",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
     "stem": "利用角点法计算长 $l$、宽 $b$ 的均布矩形荷载中心点下深度 $z$ 处的附加应力 $\\sigma_z$ 时，应将原矩形等分为 $4$ 个长 $l/2$、宽 $b/2$ 的小矩形，则 $\\sigma_z =$____$\\cdot \\alpha_c \\cdot p_0$（填系数）。",
-    "answer": ["4"],
+    "answer": [
+      "4"
+    ],
     "explanation": "中心点恰好是 4 个完全相同小矩形（尺寸 b/2 × l/2）的公共角点，故 σ_z = 4 · α_c · p_0。"
   },
   {
     "id": "soil-ch04-009",
     "type": "blank",
-    "tags": ["第4章", "有效应力原理"],
+    "tags": [
+      "第4章",
+      "有效应力原理"
+    ],
     "outlineRef": "4.5 有效应力原理",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
     "stem": "某饱和砂土层厚 $z = 4\\text{ m}$，浮重度 $\\gamma' = 10\\text{ kN/m}^3$，若存在水力梯度 $i = 0.3$ 的向上稳定渗流（$\\gamma_w = 10\\text{ kN/m}^3$），则砂层底面处的有效应力 $\\sigma' =$____$\\text{ kPa}$。",
-    "answer": ["28"],
+    "answer": [
+      "28"
+    ],
     "explanation": "向上渗流时 σ' = γ'z - γ_w i z = 10×4 - 10×0.3×4 = 40 - 12 = 28 kPa。"
   },
   {
     "id": "soil-ch04-010",
     "type": "short",
-    "tags": ["第4章", "简答"],
+    "tags": [
+      "第4章",
+      "简答"
+    ],
     "outlineRef": "4.3 基底压力计算",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -146,7 +183,10 @@
   {
     "id": "soil-ch04-011",
     "type": "short",
-    "tags": ["第4章", "应力扩散"],
+    "tags": [
+      "第4章",
+      "应力扩散"
+    ],
     "outlineRef": "4.4 地基附加应力",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -169,12 +209,16 @@
     "stem": "某水平地基土层分布如下：地面至深度 $2.0\\text{ m}$ 为杂填土，天然重度 $\\gamma_1 = 18.0\\text{ kN/m}^3$；地下水位位于地表下 $2.0\\text{ m}$ 处；$2.0\\text{ m} \\sim 6.0\\text{ m}$ 为饱和粉质黏土（透水），饱和重度 $\\gamma_{\\text{sat},2} = 19.6\\text{ kN/m}^3$；$6.0\\text{ m} \\sim 9.0\\text{ m}$ 为不透水岩层，重度 $\\gamma_3 = 22.0\\text{ kN/m}^3$（取 $\\gamma_w = 10.0\\text{ kN/m}^3$）。设孔隙水为静水，岩层内部无连通孔压。求 $z=2,6,9\\,\\text{m}$ 处竖向自重总应力，另求 $z=6\\,\\text{m}$ 饱和粉质黏土一侧的孔压与有效应力。",
     "steps": [
       {
-        "title": "① 逐层计算总应力",
-        "content": "水位处为 $18.0\\times2=36.0\\,\\text{kPa}$。岩层顶面为 $36.0+19.6\\times4=114.4\\,\\text{kPa}$，接触面上下总应力连续。岩层底面为 $114.4+22.0\\times3=180.4\\,\\text{kPa}$。"
+        "title": "① 计算水位面（$z = 2\\text{ m}$）与岩层顶面（$z = 6\\text{ m}$）总应力",
+        "content": "- 水位面 $z = 2.0\\text{ m}$ 处（天然重度）：$\\sigma_{v,2} = \\gamma_1 h_1 = 18.0 \\times 2.0 = 36.0\\text{ kPa}$；\n- 岩层顶面 $z = 6.0\\text{ m}$ 处（饱和重度）：$\\sigma_{v,6} = 36.0 + \\gamma_{\\text{sat},2} h_2 = 36.0 + 19.6 \\times 4.0 = 114.4\\text{ kPa}$（接触面上下总应力连续）。"
       },
       {
-        "title": "② 分解土层一侧的应力",
-        "content": "在 $z=6\\,\\text{m}$ 处，孔压 $u=10.0\\times4=40.0\\,\\text{kPa}$，所以 $\\sigma'_v=\\sigma_v-u=74.4\\,\\text{kPa}$。"
+        "title": "② 计算不透水岩层底面（$z = 9\\text{ m}$）总应力",
+        "content": "不透水岩层内部按岩层重度 $\\gamma_3 = 22.0\\text{ kN/m}^3$ 继续累加：\n$$\\sigma_{v,9} = \\sigma_{v,6} + \\gamma_3 h_3 = 114.4 + 22.0 \\times 3.0 = 180.4\\text{ kPa}$$"
+      },
+      {
+        "title": "③ 分解 $z = 6\\text{ m}$ 饱和粉质黏土一侧的孔压与有效应力",
+        "content": "静水条件下 $z = 6.0\\text{ m}$ 距地下水位水头 $h_w = 6.0 - 2.0 = 4.0\\text{ m}$：\n$$u = \\gamma_w h_w = 10.0 \\times 4.0 = 40.0\\text{ kPa}$$\n由太沙基有效应力原理得土骨架有效应力：\n$$\\sigma'_{v,6} = \\sigma_{v,6} - u = 114.4 - 40.0 = 74.4\\text{ kPa}$$（校核：$36.0 + (19.6 - 10.0)\\times 4.0 = 74.4\\text{ kPa}$。）"
       }
     ],
     "answer": "$z=2,6,9\\,\\text{m}$ 的总应力分别为 $36.0,114.4,180.4\\,\\text{kPa}$。$z=6\\,\\text{m}$ 土层一侧孔压为 $40.0\\,\\text{kPa}$，有效应力为 $74.4\\,\\text{kPa}$。",
@@ -183,7 +227,11 @@
   {
     "id": "soil-ch04-013",
     "type": "calc",
-    "tags": ["第4章", "偏心基底压力", "高频"],
+    "tags": [
+      "第4章",
+      "偏心基底压力",
+      "高频"
+    ],
     "outlineRef": "4.3 基底压力与基底附加压力",
     "difficulty": 2,
     "source": "AI按刘忠玉《土力学》目录编写（可对照教材例题微调）",
@@ -209,19 +257,27 @@
   {
     "id": "soil-ch04-014",
     "type": "calc",
-    "tags": ["第4章", "角点法", "有效应力"],
+    "tags": [
+      "第4章",
+      "角点法",
+      "有效应力"
+    ],
     "outlineRef": "4.4–4.5 角点法与渗流有效应力",
     "difficulty": 2,
     "source": "AI按刘忠玉《土力学》目录编写（可对照教材例题微调）",
     "stem": "（1）某矩形基础底面尺寸 $4\\text{ m} \\times 6\\text{ m}$，基底附加压力 $p_0 = 160\\text{ kPa}$，求基底中心下深度 $z = 3.0\\text{ m}$ 处的竖向附加应力 $\\sigma_z$（已知 $l/b = 1.5, z/b = 1.5$ 时角点附加应力系数 $\\alpha_c = 0.148$）；（2）另有厚 $z = 5.0\\text{ m}$ 的饱和砂土层，$\\gamma_{\\text{sat}} = 20.0\\text{ kN/m}^3, \\gamma_w = 10.0\\text{ kN/m}^3$，在自下而上的稳定渗流作用下（上下水头差 $\\Delta H = 2.0\\text{ m}$），求砂层底面处的总应力 $\\sigma$、孔隙水压力 $u$ 与有效应力 $\\sigma'$。",
     "steps": [
       {
-        "title": "① 用角点法求矩形中心下 z = 3.0 m 处附加应力",
-        "content": "过中心点将 $4\\text{ m} \\times 6\\text{ m}$ 矩形等分为 $4$ 个长 $l' = 3.0\\text{ m}$、宽 $b' = 2.0\\text{ m}$ 的全等小矩形，中心点为其公共角点。\n核对比例：$l'/b' = 3.0/2.0 = 1.5$，$z/b' = 3.0/2.0 = 1.5$，查得 $\\alpha_c = 0.148$：\n$$\\sigma_z = 4 \\cdot \\alpha_c \\cdot p_0 = 4 \\times 0.148 \\times 160 = 94.72\\text{ kPa}$$"
+        "title": "① 用角点法划分小矩形并求中心下 $z = 3.0\\text{ m}$ 处附加应力",
+        "content": "过基础中心将 $4\\text{ m} \\times 6\\text{ m}$ 等分为 $4$ 个长 $l' = 3.0\\text{ m}$、宽 $b' = 2.0\\text{ m}$ 的全等小矩形。核对查表参数：$l'/b' = 1.5$，$z/b' = 3.0/2.0 = 1.5$，给定 $\\alpha_c = 0.148$：\n$$\\sigma_z = 4 \\cdot \\alpha_c \\cdot p_0 = 4 \\times 0.148 \\times 160 = 94.72\\text{ kPa}$$"
       },
       {
-        "title": "② 求向上稳定渗流砂层底面总应力、孔压与有效应力",
-        "content": "- **水力梯度**：$i = \\dfrac{\\Delta H}{z} = \\dfrac{2.0}{5.0} = 0.40$；\n- **总应力**：$\\sigma = \\gamma_{\\text{sat}} \\cdot z = 20.0 \\times 5.0 = 100.0\\text{ kPa}$；\n- **孔隙水压力**：包含静水压力和超静渗流压头 $u = \\gamma_w (z + \\Delta H) = 10.0 \\times (5.0 + 2.0) = 70.0\\text{ kPa}$；\n- **有效应力**：$\\sigma' = \\sigma - u = 100.0 - 70.0 = 30.0\\text{ kPa}$（校核：$\\sigma' = \\gamma' z - \\gamma_w i z = 10 \\times 5 - 10 \\times 0.4 \\times 5 = 30.0\\text{ kPa}$）。"
+        "title": "② 求向上渗流砂层底面的总应力 $\\sigma$ 与孔隙水压力 $u$",
+        "content": "- 水力梯度：$i = \\Delta H / z = 2.0 / 5.0 = 0.40$；\n- 总应力：$\\sigma = \\gamma_{\\text{sat}} z = 20.0 \\times 5.0 = 100.0\\text{ kPa}$；\n- 孔隙水压力（静水压力 + 向上渗流超静水头）：$u = \\gamma_w (z + \\Delta H) = 10.0 \\times (5.0 + 2.0) = 70.0\\text{ kPa}$。"
+      },
+      {
+        "title": "③ 由有效应力原理计算 $\\sigma'$ 并用渗透力法校核",
+        "content": "$$\\sigma' = \\sigma - u = 100.0 - 70.0 = 30.0\\text{ kPa}$$\n**隔离法校核**：$\\sigma' = \\gamma' z - \\gamma_w i z = (20.0 - 10.0)\\times 5.0 - 10.0 \\times 0.40 \\times 5.0 = 50.0 - 20.0 = 30.0\\text{ kPa}$，结果完全一致。"
       }
     ],
     "answer": "（1）$\\sigma_z = 94.72\\text{ kPa}$；（2）$\\sigma = 100.0\\text{ kPa}$，$u = 70.0\\text{ kPa}$，$\\sigma' = 30.0\\text{ kPa}$。",
@@ -230,7 +286,11 @@
   {
     "id": "soil-ch04-015",
     "type": "multi",
-    "tags": ["第4章", "有效应力", "概念辨析"],
+    "tags": [
+      "第4章",
+      "有效应力",
+      "概念辨析"
+    ],
     "outlineRef": "4.5 有效应力原理",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -241,7 +301,80 @@
       "C. 过量抽取地下水引起孔压大幅下降、有效应力增加，导致地面沉降",
       "D. 强夯施工瞬间饱和粉细砂孔压骤升、有效应力骤降，可能引发暂态液化"
     ],
-    "answer": ["A", "B", "C", "D"],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
     "explanation": "固结沉降、渗透破坏、抽水地面沉降以及饱和砂土液化，其力学本质全部遵循 σ = σ' + u 中有效应力 σ' 的增减规律。"
+  },
+  {
+    "id": "soil-ch04-016",
+    "type": "single",
+    "tags": [
+      "第4章",
+      "有效应力",
+      "海洋土",
+      "易错"
+    ],
+    "outlineRef": "4.3 海洋土与毛细饱和区自重应力",
+    "difficulty": 2,
+    "source": "张浩老师课件 4.3 第9–10页核心考点",
+    "stem": "某海底（或水库底）饱和土层在静水条件下，若上方海面水位突然上涨 $5\\text{ m}$，则海底下某深度 $z$ 处土体的总应力 $\\sigma$、孔隙水压力 $u$ 和有效应力 $\\sigma'$ 的变化情况为（ ）。",
+    "options": [
+      "A. $\\sigma$ 增加 $50\\text{ kPa}$，$u$ 增加 $50\\text{ kPa}$，$\\sigma'$ 保持不变",
+      "B. $\\sigma$ 增加 $50\\text{ kPa}$，$u$ 不变，$\\sigma'$ 增加 $50\\text{ kPa}$",
+      "C. $\\sigma$ 不变，$u$ 增加 $50\\text{ kPa}$，$\\sigma'$ 减小 $50\\text{ kPa}$",
+      "D. 三者均增加 $50\\text{ kPa}$"
+    ],
+    "answer": "A",
+    "explanation": "水面在土面以上时，水位升高 ΔH 使总应力 σ 与孔压 u 同步增加 γ_w ΔH，相减后土骨架有效应力 σ' = γ' z 严格保持不变！（区别于地下水位在土体内上升，后者会使有效应力减小。）"
+  },
+  {
+    "id": "soil-ch04-017",
+    "type": "judge",
+    "tags": [
+      "第4章",
+      "毛细饱和区",
+      "有效应力"
+    ],
+    "outlineRef": "4.3 毛细饱和区自重应力",
+    "difficulty": 2,
+    "source": "张浩老师课件 4.3 第10页核心考点",
+    "stem": "地下水位以上的毛细饱和区中，因毛细孔隙水处于负静水压力状态（$u = -\\gamma_w h_c < 0$），故该区域土骨架的有效应力大于同深度处的总应力。（ ）",
+    "answer": true,
+    "explanation": "正确！由 σ' = σ - u，当毛细水产生负孔压 u < 0 时，σ' = σ - (-γ_w h_c) = σ + γ_w h_c > σ，这就是湿砂具有“假黏聚力”的力学本质。"
+  },
+  {
+    "id": "soil-ch04-018",
+    "type": "calc",
+    "tags": [
+      "第4章",
+      "角点法",
+      "课件原题",
+      "★★★重点"
+    ],
+    "outlineRef": "4.5 课件例题：矩形基础外点角点法",
+    "difficulty": 3,
+    "source": "张浩老师课件 4.5 第22–23页原题",
+    "image": "img/examples/4-2-corner.webp",
+    "stem": "有一矩形底面基础 $b = 4\\text{ m}$，$l = 6\\text{ m}$，基底作用均布附加压力 $p_0 = 100\\text{ kPa}$。基础外侧有一点 $k$，距基础右边缘 $3\\text{ m}$、距上边缘延长线 $1\\text{ m}$（距下边缘延长线 $3\\text{ m}$），如图所示。已知查表得角点附加应力系数：$\\alpha_c(9, 6) = 0.051$、$\\alpha_c(3, 2) = 0.131$、$\\alpha_c(3, 6) = 0.033$、$\\alpha_c(1, 2) = 0.084$。试用角点法求 $k$ 点下深度 $z = 6\\text{ m}$ 处 $N$ 点的竖向附加应力 $\\sigma_z$。",
+    "steps": [
+      {
+        "title": "① 构造以 $k$ 为公共角点的加减矩形组合",
+        "content": "将荷载矩形 $abcd$（$6\\text{ m}\\times 4\\text{ m}$）向右扩展 $3\\text{ m}$ 至 $k$ 点直线，并沿 $k$ 点水平线切为高 $1\\text{ m}$ 与 $3\\text{ m}$ 两段，得两实加、两虚减：\n$$\\sigma_z = \\sigma_z(ajki) + \\sigma_z(iksd) - \\sigma_z(bjkr) - \\sigma_z(rksc)$$"
+      },
+      {
+        "title": "② 计算各分块 $l/b$ 与 $z/b$ 并匹配角点系数 $\\alpha_c$",
+        "content": "- $ajki$（$9\\text{ m}\\times 1\\text{ m}$）：$l/b = 9,\\; z/b = 6/1 = 6 \\implies \\alpha_{c1} = 0.051$；\n- $iksd$（$9\\text{ m}\\times 3\\text{ m}$）：$l/b = 3,\\; z/b = 6/3 = 2 \\implies \\alpha_{c2} = 0.131$；\n- $bjkr$（$3\\text{ m}\\times 1\\text{ m}$）：$l/b = 3,\\; z/b = 6/1 = 6 \\implies \\alpha_{c3} = 0.033$；\n- $rksc$（$3\\text{ m}\\times 3\\text{ m}$）：$l/b = 1,\\; z/b = 6/3 = 2 \\implies \\alpha_{c4} = 0.084$。"
+      },
+      {
+        "title": "③ 代数叠加求得 $N$ 点竖向附加应力 $\\sigma_z$",
+        "content": "$$\\sigma_z = 100 \\times (0.051 + 0.131 - 0.033 - 0.084) = 100 \\times 0.065 = 6.5\\text{ kPa}$$"
+      }
+    ],
+    "answer": "$k$ 点下深 $6\\text{ m}$ 处竖向附加应力 $\\sigma_z = 6.5\\text{ kPa}$。",
+    "explanation": "【课件勘误提醒】原课件第23页表格第一行把 z/b 错印成了 6/1=2，实际应为 6/1=6（查表值 0.051 与最终答案 6.5 kPa 正确）。外点角点法关键是让每个分块都以计算点 k 为公共角点。"
   }
 ]

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-g4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第4章 图解：有效应力“土骨架+水”分担原理 &amp; 4种水位工况一眼看懂</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Formula visual -->
+  <rect x="20" y="46" width="230" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="32" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">① 什么是 σ = σ' + u ？</text>
+
+  <!-- Load block -->
+  <rect x="64" y="84" width="142" height="30" rx="4" fill="#1B4FD8"/>
+  <text x="135" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">总荷载 σ（头顶总重量）</text>
+  <line x1="100" y1="114" x2="100" y2="138" stroke="#B85D19" stroke-width="2.2" marker-end="url(#arr-o4)"/>
+  <line x1="170" y1="114" x2="170" y2="138" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr-g4)"/>
+
+  <!-- Two supporters -->
+  <rect x="38" y="142" width="90" height="84" rx="6" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.5"/>
+  <text x="83" y="162" text-anchor="middle" font-size="12" font-weight="bold" fill="#B85D19" font-family="sans-serif">土骨架 σ'</text>
+  <text x="83" y="180" text-anchor="middle" font-size="10" fill="#13202C" font-family="sans-serif">有效应力</text>
+  <text x="83" y="196" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">管压缩！</text>
+  <text x="83" y="212" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">管抗剪强度！</text>
+
+  <rect x="140" y="142" width="96" height="84" rx="6" fill="#DBEAFE" stroke="#1B4FD8" stroke-width="1.5"/>
+  <text x="188" y="162" text-anchor="middle" font-size="12" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">孔隙水 u</text>
+  <text x="188" y="180" text-anchor="middle" font-size="10" fill="#13202C" font-family="sans-serif">中性应力</text>
+  <text x="188" y="196" text-anchor="middle" font-size="10" fill="#475569" font-family="sans-serif">不抗剪</text>
+  <text x="188" y="212" text-anchor="middle" font-size="10" fill="#475569" font-family="sans-serif">不直接压土</text>
+
+  <rect x="32" y="238" width="206" height="54" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="40" y="255" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">人话翻译：</text>
+  <text x="40" y="270" font-size="10" fill="#475569" font-family="sans-serif">只有真正压在土粒骨头上的 σ'，</text>
+  <text x="40" y="284" font-size="10" fill="#475569" font-family="sans-serif">才会让地基下沉、让土更结实！</text>
+
+  <!-- Right: 4 water cases grid -->
+  <rect x="262" y="46" width="358" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="276" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">② 期末选择必考：4 种水变化怎么影响有效应力 σ'？</text>
+
+  <!-- Box 1: Ocean -->
+  <rect x="274" y="78" width="162" height="102" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="284" y="96" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">1. 海面/库水位涨 ΔH</text>
+  <rect x="284" y="104" width="142" height="22" fill="#DBEAFE"/>
+  <rect x="284" y="126" width="142" height="20" fill="#E2E8F0"/>
+  <text x="355" y="119" text-anchor="middle" font-size="10" fill="#1B4FD8" font-family="sans-serif">水在土上面：σ↑ 且 u↑ 等量</text>
+  <text x="355" y="140" text-anchor="middle" font-size="10" fill="#475569" font-family="sans-serif">海底土骨架</text>
+  <text x="355" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">结论：σ' 不变！</text>
+
+  <!-- Box 2: GWL drop -->
+  <rect x="446" y="78" width="162" height="102" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="456" y="96" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">2. 地下水位下降（抽水）</text>
+  <rect x="456" y="104" width="142" height="22" fill="#FEEBC8"/>
+  <rect x="456" y="126" width="142" height="20" fill="#DBEAFE"/>
+  <text x="527" y="119" text-anchor="middle" font-size="10" fill="#B85D19" font-family="sans-serif">失去浮力：γ' → γ（变重！）</text>
+  <text x="527" y="140" text-anchor="middle" font-size="10" fill="#1B4FD8" font-family="sans-serif">新地下水位 ↓</text>
+  <text x="527" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">结论：σ' 增大 → 地面沉降</text>
+
+  <!-- Box 3: Capillary -->
+  <rect x="274" y="190" width="162" height="102" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="284" y="208" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">3. 毛细饱和区（负孔压）</text>
+  <rect x="284" y="216" width="142" height="24" fill="#CCFBF1"/>
+  <text x="355" y="232" text-anchor="middle" font-size="10" fill="#0F766E" font-family="sans-serif">毛细水往里吸：u = -γ_w h_c &lt; 0</text>
+  <text x="355" y="262" text-anchor="middle" font-size="10" fill="#13202C" font-family="sans-serif">σ' = σ - (-γ_w h_c) = σ + γ_w h_c</text>
+  <text x="355" y="280" text-anchor="middle" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">结论：σ' 增大（湿砂能堆城堡）</text>
+
+  <!-- Box 4: Seepage -->
+  <rect x="446" y="190" width="162" height="102" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="456" y="208" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">4. 竖向渗流（水力坡降 i）</text>
+  <text x="456" y="232" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">↑ 向上渗流：水往上顶</text>
+  <text x="456" y="246" font-size="10" fill="#13202C" font-family="sans-serif">σ' = γ'z - γ_w i z（减小→流土）</text>
+  <text x="456" y="266" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">↓ 向下渗流：水往下拽</text>
+  <text x="456" y="280" font-size="10" fill="#13202C" font-family="sans-serif">σ' = γ'z + γ_w i z（增大→更稳）</text>
+</svg>

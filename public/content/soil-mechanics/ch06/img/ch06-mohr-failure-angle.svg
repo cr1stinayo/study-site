@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-k6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13202C"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第6章 图解：莫尔圆“安全 vs 相切破坏”直觉 &amp; 三轴 UU/CU/CD 开关阀一眼懂</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Mohr circle & failure angle -->
+  <rect x="20" y="46" width="328" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="32" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">① 莫尔圆怎么看？为什么不在 45° 面剪破？</text>
+
+  <!-- Axes -->
+  <line x1="46" y1="214" x2="330" y2="214" stroke="#13202C" stroke-width="1.5" marker-end="url(#arr-k6)"/>
+  <line x1="60" y1="224" x2="60" y2="80" stroke="#13202C" stroke-width="1.5" marker-end="url(#arr-k6)"/>
+  <text x="326" y="229" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">σ</text>
+  <text x="48" y="88" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">τ</text>
+
+  <!-- Failure envelope line: starts at (60, 174), slope ~0.4 -> at x=310, y=174-100=74 -->
+  <line x1="60" y1="176" x2="316" y2="86" stroke="#B85D19" stroke-width="2.2"/>
+  <text x="234" y="96" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">强度天花板 τ_f = c + σ tanφ</text>
+  <text x="38" y="179" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">c</text>
+
+  <!-- Safe inner circle (dashed green) -->
+  <path d="M 136 214 A 46 46 0 0 1 228 214" fill="#ECFDF5" fill-opacity="0.7" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="182" y="202" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">未碰到线 = 安全</text>
+
+  <!-- Tangent failure circle (blue): center (210, 214), radius 78 -> tangent around (184, 140) -->
+  <path d="M 136 214 A 74 74 0 0 1 284 214" fill="none" stroke="#1B4FD8" stroke-width="2.2"/>
+  <!-- Top point (45 deg) -->
+  <circle cx="210" cy="140" r="3.5" fill="#64748B"/>
+  <text x="216" y="154" font-size="9" fill="#475569" font-family="sans-serif">45°面(τ最大但没破)</text>
+  <!-- Tangent point (45 + phi/2) -->
+  <circle cx="184" cy="145" r="4.5" fill="#B85D19"/>
+  <line x1="210" y1="214" x2="184" y2="145" stroke="#B85D19" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="90" y="128" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">先撞线的切点！</text>
+  <text x="90" y="141" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">2α_f = 90° + φ</text>
+  <line x1="162" y1="138" x2="180" y2="144" stroke="#B85D19" stroke-width="1.2"/>
+
+  <text x="136" y="229" text-anchor="middle" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">σ₃</text>
+  <text x="284" y="229" text-anchor="middle" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">σ₁f</text>
+
+  <rect x="30" y="238" width="308" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="40" y="254" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">人话：把莫尔圆当气球，强度线当天花板！</text>
+  <text x="40" y="270" font-size="10" fill="#475569" font-family="sans-serif">• 圆在下面 = 安全；圆刚好蹭到线 = 破坏（α_f = 45° + φ/2）</text>
+  <text x="40" y="285" font-size="10" fill="#B85D19" font-family="sans-serif">• 45° 面虽然 τ 最大，但头顶天花板更高，所以不从 45° 裂！</text>
+
+  <!-- Right: UU / CU / CD Valve metaphor -->
+  <rect x="360" y="46" width="260" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="372" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">② 三轴 UU / CU / CD：看排水阀开不开！</text>
+
+  <!-- UU card -->
+  <rect x="372" y="78" width="236" height="66" rx="6" fill="#FEEBC8" stroke="#B85D19"/>
+  <text x="382" y="96" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">UU（不固结不排水）：关阀 → 关阀</text>
+  <text x="382" y="112" font-size="10" fill="#13202C" font-family="sans-serif">全程憋着水快压 → 饱和黏土 φ_u = 0（水平线）</text>
+  <text x="382" y="128" font-size="10" fill="#475569" font-family="sans-serif">适用：软黏土上施工极快（短期稳定）</text>
+
+  <!-- CU card -->
+  <rect x="372" y="152" width="236" height="66" rx="6" fill="#DBEAFE" stroke="#1B4FD8"/>
+  <text x="382" y="170" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">CU（固结不排水）：开阀 → 关阀(测u)</text>
+  <text x="382" y="186" font-size="10" fill="#13202C" font-family="sans-serif">先排水压实，再关阀快剪 → 得总/有效两套指标</text>
+  <text x="382" y="202" font-size="10" fill="#475569" font-family="sans-serif">适用：先固结后突加载、水库水位骤降</text>
+
+  <!-- CD card -->
+  <rect x="372" y="226" width="236" height="66" rx="6" fill="#CCFBF1" stroke="#0F766E"/>
+  <text x="382" y="244" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">CD（固结排水）：开阀 → 开阀(极慢)</text>
+  <text x="382" y="260" font-size="10" fill="#13202C" font-family="sans-serif">全程慢慢排干（u = 0）→ 测得就是有效指标</text>
+  <text x="382" y="276" font-size="10" fill="#475569" font-family="sans-serif">适用：砂土、施工很慢、地基长期稳定</text>
+</svg>

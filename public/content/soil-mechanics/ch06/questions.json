@@ -2,7 +2,11 @@
   {
     "id": "soil-ch06-001",
     "type": "single",
-    "tags": ["第6章", "莫尔-库仑", "高频"],
+    "tags": [
+      "第6章",
+      "莫尔-库仑",
+      "高频"
+    ],
     "outlineRef": "6.2 库仑公式与极限平衡",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -19,7 +23,11 @@
   {
     "id": "soil-ch06-002",
     "type": "single",
-    "tags": ["第6章", "三轴试验", "高频"],
+    "tags": [
+      "第6章",
+      "三轴试验",
+      "高频"
+    ],
     "outlineRef": "6.3 抗剪强度的测试方法",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -36,7 +44,11 @@
   {
     "id": "soil-ch06-003",
     "type": "single",
-    "tags": ["第6章", "黏性土抗剪", "高频"],
+    "tags": [
+      "第6章",
+      "黏性土抗剪",
+      "高频"
+    ],
     "outlineRef": "6.5 黏性土的抗剪强度特征",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -53,7 +65,11 @@
   {
     "id": "soil-ch06-004",
     "type": "single",
-    "tags": ["第6章", "砂土剪胀", "高频"],
+    "tags": [
+      "第6章",
+      "砂土剪胀",
+      "高频"
+    ],
     "outlineRef": "6.4 砂类土的抗剪强度特征",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -70,7 +86,10 @@
   {
     "id": "soil-ch06-005",
     "type": "multi",
-    "tags": ["第6章", "直剪试验"],
+    "tags": [
+      "第6章",
+      "直剪试验"
+    ],
     "outlineRef": "6.3 直剪试验的优缺点",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -81,13 +100,20 @@
       "C. 无法严格控制排水条件，也不能量测孔隙水压力",
       "D. 试验仪器昂贵、操作比三轴试验复杂得多"
     ],
-    "answer": ["A", "B", "C"],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
     "explanation": "直剪仪的优点正是结构简单、操作方便；其缺点是固定剪切面、面积变化、不能量测孔压与严格控制排水以及剪应力分布不均。"
   },
   {
     "id": "soil-ch06-006",
     "type": "judge",
-    "tags": ["第6章", "莫尔-库仑"],
+    "tags": [
+      "第6章",
+      "莫尔-库仑"
+    ],
     "outlineRef": "6.2 莫尔-库仑破坏准则",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -98,7 +124,10 @@
   {
     "id": "soil-ch06-007",
     "type": "judge",
-    "tags": ["第6章", "无侧限抗压"],
+    "tags": [
+      "第6章",
+      "无侧限抗压"
+    ],
     "outlineRef": "6.3 抗剪强度测定",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -109,34 +138,53 @@
   {
     "id": "soil-ch06-008",
     "type": "blank",
-    "tags": ["第6章", "孔压系数"],
+    "tags": [
+      "第6章",
+      "孔压系数"
+    ],
     "outlineRef": "6.6 孔隙水压力系数",
     "difficulty": 1,
     "source": "刘忠玉《土力学》核心考点·标准原理",
     "stem": "斯开普顿孔隙水压力系数公式 $\\Delta u = B[\\Delta\\sigma_3 + A(\\Delta\\sigma_1 - \\Delta\\sigma_3)]$ 中，对于**完全饱和土**，孔隙水压力系数 $B =$____；若剪切过程中试样发生显著剪胀，则系数 $A$ 将为____（填“正值”或“负值”）。",
     "answer": [
-      ["1", "1.0"],
-      ["负值", "负"]
+      [
+        "1",
+        "1.0"
+      ],
+      [
+        "负值",
+        "负"
+      ]
     ],
     "explanation": "完全饱和土因水不可压缩而土骨架可压缩，各向等压增量下 B = 1.0；剪胀时孔隙水体积有膨胀趋势而产生吸力（负孔压），故 A < 0。"
   },
   {
     "id": "soil-ch06-009",
     "type": "blank",
-    "tags": ["第6章", "有效应力路径"],
+    "tags": [
+      "第6章",
+      "有效应力路径"
+    ],
     "outlineRef": "6.7 应力路径",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
     "stem": "在 $p\\text{-}q$ 平面应力路径图中，某时刻总应力路径（TSP）与有效应力路径（ESP）的竖向剪应力坐标 $q$ 相等，而两者的水平距离 $p - p'$ 恒等于该时刻土中的____。",
     "answer": [
-      ["孔隙水压力", "孔压", "u"]
+      [
+        "孔隙水压力",
+        "孔压",
+        "u"
+      ]
     ],
     "explanation": "由于 p = (σ_1 + σ_3)/2，p' = (σ_1' + σ_3')/2 = p - u，因此 TSP 与 ESP 的水平间距就是孔隙水压力 u。"
   },
   {
     "id": "soil-ch06-010",
     "type": "short",
-    "tags": ["第6章", "简答"],
+    "tags": [
+      "第6章",
+      "简答"
+    ],
     "outlineRef": "6.3–6.5 三轴试验与有效应力",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -147,7 +195,10 @@
   {
     "id": "soil-ch06-011",
     "type": "short",
-    "tags": ["第6章", "工程应用"],
+    "tags": [
+      "第6章",
+      "工程应用"
+    ],
     "outlineRef": "6.3 & 6.5 工况选择",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -158,7 +209,11 @@
   {
     "id": "soil-ch06-012",
     "type": "calc",
-    "tags": ["第6章", "三轴参数反算", "高频"],
+    "tags": [
+      "第6章",
+      "三轴参数反算",
+      "高频"
+    ],
     "outlineRef": "6.2 莫尔-库仑极限平衡条件",
     "difficulty": 2,
     "source": "AI按刘忠玉《土力学》目录编写（可对照教材例题微调）",
@@ -166,12 +221,16 @@
     "stem": "对某黏性土进行两组三轴排水剪切试验，破坏时的主应力如下：第一组 $\\sigma_3 = 100\\text{ kPa}$ 时，$\\sigma_1 = 351.96\\text{ kPa}$；第二组 $\\sigma_3 = 200\\text{ kPa}$ 时，$\\sigma_1 = 651.96\\text{ kPa}$。试计算该土的抗剪强度指标 $c$ 与 $\\varphi$。",
     "steps": [
       {
-        "title": "① 利用两组破坏主应力差分求内摩擦角 φ",
-        "content": "由极限平衡条件 $\\sigma_1 = \\sigma_3 \\tan^2(45^\\circ + \\varphi/2) + 2c \\tan(45^\\circ + \\varphi/2)$，两式相减消去 $c$ 项：\n$$\\tan^2\\left(45^\\circ + \\frac{\\varphi}{2}\\right) = \\frac{1 + \\sin\\varphi}{1 - \\sin\\varphi} = \\frac{\\sigma_{1b} - \\sigma_{1a}}{\\sigma_{3b} - \\sigma_{3a}} = \\frac{651.96 - 351.96}{200 - 100} = \\frac{300}{100} = 3.0$$\n解得：\n$$\\sin\\varphi = \\frac{3.0 - 1}{3.0 + 1} = 0.50 \\implies \\varphi = 30.0^\\circ$$"
+        "title": "① 列出莫尔-库仑极限平衡方程并两式相减消元",
+        "content": "极限平衡条件为 $\\sigma_1 = \\sigma_3 K_p + 2c\\sqrt{K_p}$，其中 $K_p = \\tan^2(45^\\circ + \\varphi/2) = \\dfrac{1+\\sin\\varphi}{1-\\sin\\varphi}$。\n用第二组减第一组直接消去黏聚力项：\n$$K_p = \\frac{\\sigma_{1b} - \\sigma_{1a}}{\\sigma_{3b} - \\sigma_{3a}} = \\frac{651.96 - 351.96}{200 - 100} = \\frac{300}{100} = 3.0$$"
       },
       {
-        "title": "② 回代第一组数据求黏聚力 c",
-        "content": "已知 $\\tan(45^\\circ + \\varphi/2) = \\tan 60^\\circ = \\sqrt{3} \\approx 1.73205$，代入第一组数据：\n$$351.96 = 100 \\times 3.0 + 2c \\times 1.73205$$\n$$2c \\times 1.73205 = 51.96 \\implies c = \\frac{51.96}{3.4641} = 15.0\\text{ kPa}$$"
+        "title": "② 由 $K_p = 3.0$ 反求内摩擦角 $\\varphi$",
+        "content": "由 $\\dfrac{1 + \\sin\\varphi}{1 - \\sin\\varphi} = 3.0$ 得：\n$$\\sin\\varphi = \\frac{3.0 - 1}{3.0 + 1} = 0.50 \\implies \\varphi = 30.0^\\circ$$"
+      },
+      {
+        "title": "③ 回代第一组破坏主应力求黏聚力 $c$",
+        "content": "已知 $\\sqrt{K_p} = \\tan 60^\\circ = \\sqrt{3} \\approx 1.73205$，代入第一组（$\\sigma_3 = 100\\text{ kPa}, \\sigma_1 = 351.96\\text{ kPa}$）：\n$$351.96 = 100 \\times 3.0 + 2c \\times 1.73205 \\implies c = \\frac{51.96}{3.4641} = 15.0\\text{ kPa}$$"
       }
     ],
     "answer": "内摩擦角 $\\varphi = 30.0^\\circ$，黏聚力 $c = 15.0\\text{ kPa}$。",
@@ -180,19 +239,27 @@
   {
     "id": "soil-ch06-013",
     "type": "calc",
-    "tags": ["第6章", "破坏判定", "破裂角"],
+    "tags": [
+      "第6章",
+      "破坏判定",
+      "破裂角"
+    ],
     "outlineRef": "6.2 极限平衡判定",
     "difficulty": 2,
     "source": "AI按刘忠玉《土力学》目录编写（可对照教材例题微调）",
     "stem": "某地基黏性土的抗剪强度指标为 $c = 20\\text{ kPa}$，$\\varphi = 24^\\circ$。已知地基中某一点的大主应力 $\\sigma_1 = 360\\text{ kPa}$，小主应力 $\\sigma_3 = 120\\text{ kPa}$（已知 $\\tan^2 57^\\circ = 2.3712$，$\\tan 57^\\circ = 1.5399$）。试问：（1）该点土体是否已经发生剪切破坏？（2）若在 $\\sigma_3 = 120\\text{ kPa}$ 下继续加载直至破坏，破坏时剪切面与大主应力作用面的夹角是多少？",
     "steps": [
       {
-        "title": "① 计算在 σ_3 = 120 kPa 下的极限大主应力 σ_1f",
-        "content": "先求 $45^\\circ + \\varphi/2 = 45^\\circ + 12^\\circ = 57^\\circ$。\n由极限平衡条件：\n$$\\sigma_{1f} = \\sigma_3 \\tan^2\\left(45^\\circ + \\frac{\\varphi}{2}\\right) + 2c \\tan\\left(45^\\circ + \\frac{\\varphi}{2}\\right)$$\n代入数据：\n$$\\sigma_{1f} = 120 \\times 2.3712 + 2 \\times 20 \\times 1.5399 = 284.54 + 61.60 = 346.14\\text{ kPa}$$"
+        "title": "① 求破裂面特征角并计算极限大主应力 $\\sigma_{1f}$",
+        "content": "先求 $45^\\circ + \\varphi/2 = 45^\\circ + 24^\\circ/2 = 57^\\circ$，已知 $\\tan^2 57^\\circ = 2.3712$、$\\tan 57^\\circ = 1.5399$。\n固定 $\\sigma_3 = 120\\text{ kPa}$，极限大主应力为：\n$$\\sigma_{1f} = \\sigma_3 \\tan^2 57^\\circ + 2c \\tan 57^\\circ = 120 \\times 2.3712 + 2 \\times 20 \\times 1.5399 = 284.54 + 61.60 = 346.14\\text{ kPa}$$"
       },
       {
-        "title": "② 比较判断破坏状态及破裂角",
-        "content": "- 因为实际作用大主应力 $\\sigma_1 = 360\\text{ kPa} > \\sigma_{1f} = 346.14\\text{ kPa}$，莫尔圆已超出强度包线，故该点土体**已经发生剪切破坏**（不能稳定承受该应力状态）。\n- 极限破坏时的剪切面与大主应力作用面夹角为：\n$$\\alpha_f = 45^\\circ + \\frac{\\varphi}{2} = 45^\\circ + \\frac{24^\\circ}{2} = 57^\\circ$$"
+        "title": "② 比较实际 $\\sigma_1$ 与 $\\sigma_{1f}$ 判定破坏状态",
+        "content": "实际大主应力 $\\sigma_1 = 360\\text{ kPa} > \\sigma_{1f} = 346.14\\text{ kPa}$，莫尔圆超出强度包线，故该点土体**已经发生剪切破坏**。"
+      },
+      {
+        "title": "③ 确定极限破坏时的剪切破裂面夹角",
+        "content": "根据莫尔-库仑破坏准则，剪切破裂面与大主应力作用面的夹角为：\n$$\\alpha_f = 45^\\circ + \\frac{\\varphi}{2} = 45^\\circ + \\frac{24^\\circ}{2} = 57^\\circ$$（不发生在 $45^\\circ$ 最大剪应力面上）。"
       }
     ],
     "answer": "（1）$\\sigma_1 = 360\\text{ kPa} > \\sigma_{1f} = 346.14\\text{ kPa}$，已经发生剪切破坏；（2）夹角 $\\alpha_f = 57^\\circ$。",
@@ -201,7 +268,11 @@
   {
     "id": "soil-ch06-014",
     "type": "calc",
-    "tags": ["第6章", "CU试验", "孔压系数"],
+    "tags": [
+      "第6章",
+      "CU试验",
+      "孔压系数"
+    ],
     "outlineRef": "6.3 & 6.6 CU 试验与有效指标",
     "difficulty": 3,
     "source": "AI按刘忠玉《土力学》目录编写（可对照教材例题微调）",
@@ -226,7 +297,10 @@
   {
     "id": "soil-ch06-015",
     "type": "single",
-    "tags": ["第6章", "抗剪指标"],
+    "tags": [
+      "第6章",
+      "抗剪指标"
+    ],
     "outlineRef": "6.5 抗剪强度指标比较",
     "difficulty": 2,
     "source": "刘忠玉《土力学》核心考点·标准原理",
@@ -239,5 +313,78 @@
     ],
     "answer": "B",
     "explanation": "正常固结饱和黏土剪切时均产生正孔压。CD 充分排水（u=0）有效应力最高故 φ_d 最大；CU 仅剪切时不排水存在正孔压，故 φ_cu < φ_d；UU 全程不排水且 φ_u ≈ 0° 最小。"
+  },
+  {
+    "id": "soil-ch06-016",
+    "type": "single",
+    "tags": [
+      "第6章",
+      "破裂面",
+      "课件思考题"
+    ],
+    "outlineRef": "6.5 真实破裂面方向",
+    "difficulty": 2,
+    "source": "张浩老师课件 6.5 第9页课堂思考题",
+    "stem": "某饱和黏土三轴固结不排水（CU）试验测得总应力内摩擦角 $\\varphi_{cu}$ 与有效应力内摩擦角 $\\varphi'$（$\\varphi' > \\varphi_{cu}$）。试样剪切破坏时，真实破裂面与大主应力作用面的夹角应为（ ）。",
+    "options": [
+      "A. $45^\\circ + \\varphi' / 2$",
+      "B. $45^\\circ + \\varphi_{cu} / 2$",
+      "C. $45^\\circ$",
+      "D. $45^\\circ - \\varphi' / 2$"
+    ],
+    "answer": "A",
+    "explanation": "根据太沙基有效应力原理，控制土体真实剪切破坏的是有效应力，因此真实破裂面倾角由有效内摩擦角决定：α_f = 45° + φ'/2。"
+  },
+  {
+    "id": "soil-ch06-017",
+    "type": "single",
+    "tags": [
+      "第6章",
+      "强度包线",
+      "课件考点"
+    ],
+    "outlineRef": "6.5 不饱和土 UU 与残余强度选用",
+    "difficulty": 2,
+    "source": "张浩老师课件 6.5 第37、46页核心考点",
+    "stem": "关于三轴不固结不排水（UU）试验及峰值/残余强度指标的工程选用，下列说法正确的是（ ）。",
+    "options": [
+      "A. 不饱和土的 UU 总应力包线在低围压段倾斜上升，围压大到气体溶解饱和后转为水平",
+      "B. 不饱和土的 UU 总应力包线自始至终为水平线（$\\varphi_u = 0$）",
+      "C. 古旧滑坡复活和断层夹泥稳定分析应优先选用峰值强度指标",
+      "D. 正常固结黏土 CD 试验 $c_d = 0$ 说明黏性土本身不存在黏聚力"
+    ],
+    "answer": "A",
+    "explanation": "B错：不饱和土受围压压缩会变密，强度随 σ_3 增大，饱和后才水平；C错：古旧滑坡和大变形剪切须用残余强度；D错：黏聚力客观存在，只是在正常固结下随固结压力线性增长隐含在 φ_d 中。"
+  },
+  {
+    "id": "soil-ch06-018",
+    "type": "calc",
+    "tags": [
+      "第6章",
+      "极限平衡",
+      "课件原题",
+      "★★★重点"
+    ],
+    "outlineRef": "6.2 课件算例：莫尔-库仑判别与最大剪应力面验证",
+    "difficulty": 2,
+    "source": "张浩老师课件 6.2 第30–32页原题",
+    "image": "img/examples/6-1-mohr.webp",
+    "stem": "地基中某单元土体大主应力 $\\sigma_1 = 430\\text{ kPa}$，小主应力 $\\sigma_3 = 200\\text{ kPa}$，抗剪强度指标 $c = 15\\text{ kPa}$，$\\varphi = 20^\\circ$（已知 $\\tan 55^\\circ = 1.4281,\\; \\tan 35^\\circ = 0.7002,\\; \\tan 20^\\circ = 0.3640$）。试求：（1）用大主应力法与小主应力法判定土单元状态；（2）最大剪应力面上的 $\\tau_{\\max}$ 与抗剪强度 $\\tau_f$，并说明是否沿该面破坏。",
+    "steps": [
+      {
+        "title": "① 大主应力比较法与小主应力比较法判别状态",
+        "content": "- 固定 $\\sigma_3 = 200\\text{ kPa}$ 求极限大主应力：\n$$\\sigma_{1f} = 200\\tan^2 55^\\circ + 2\\times 15\\tan 55^\\circ = 200\\times 2.0396 + 42.84 = 450.8\\text{ kPa} > \\sigma_1 = 430\\text{ kPa}$$\n- 固定 $\\sigma_1 = 430\\text{ kPa}$ 求允许最小小主应力：\n$$\\sigma_{3f} = 430\\tan^2 35^\\circ - 2\\times 15\\tan 35^\\circ = 430\\times 0.4903 - 21.01 = 189.8\\text{ kPa} < \\sigma_3 = 200\\text{ kPa}$$\n两法一致表明：实际应力圆位于强度包线下方，**单元体处于弹性平衡（安全）状态**。"
+      },
+      {
+        "title": "② 核验最危险剪切面（$\\alpha_f = 55^\\circ$）上的应力",
+        "content": "在 $\\alpha_f = 45^\\circ + 20^\\circ/2 = 55^\\circ$（$2\\alpha_f = 110^\\circ$）面上：\n$$\\sigma = \\frac{430+200}{2} + \\frac{430-200}{2}\\cos 110^\\circ = 275.7\\text{ kPa}, \\quad \\tau = \\frac{430-200}{2}\\sin 110^\\circ = 108.1\\text{ kPa}$$\n该面抗剪强度 $\\tau_f = 275.7\\tan 20^\\circ + 15 = 115.3\\text{ kPa} > 108.1\\text{ kPa}$，未破坏。"
+      },
+      {
+        "title": "③ 分析最大剪应力面（$45^\\circ$ 面）并作结论",
+        "content": "最大剪应力出现在与大主应力面成 $45^\\circ$（$2\\alpha = 90^\\circ$）面上：\n$$\\tau_{\\max} = \\frac{430 - 200}{2} = 115.0\\text{ kPa}, \\qquad \\sigma_{45^\\circ} = \\frac{430 + 200}{2} = 315.0\\text{ kPa}$$\n该面抗剪强度 $\\tau_f = 315.0\\tan 20^\\circ + 15 = 129.7\\text{ kPa} > \\tau_{\\max} = 115.0\\text{ kPa}$。因此**不会沿最大剪应力面破坏**（即使加载破坏也只会沿 $55^\\circ$ 面发生）。"
+      }
+    ],
+    "answer": "（1）$\\sigma_{1f} = 450.8 > 430\\text{ kPa}$ 且 $\\sigma_{3f} = 189.8 < 200\\text{ kPa}$，处于弹性平衡安全状态；（2）最大剪应力在 $45^\\circ$ 面上，$\\tau_{\\max} = 115.0\\text{ kPa} < \\tau_f = 129.7\\text{ kPa}$，不会沿该面剪破。",
+    "explanation": "这道课件原题把三种判别法与“为什么不在 45° 面破坏”串在一起，是期末高频综合母题。"
   }
 ]

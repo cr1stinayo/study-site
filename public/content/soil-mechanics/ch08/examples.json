@@ -1,0 +1,56 @@
+[
+  {
+    "id": "7-1",
+    "number": "7.1",
+    "title": "均质黏性土朗肯主动土压力与临界拉裂深度 z₀",
+    "pages": "7 土压力 第30–31页",
+    "problem": "有一挡土墙，墙高 $H = 6\\text{ m}$，墙背直立、光滑，墙后填土面水平且无超载。填土为均质黏性土，参数如图：$\\gamma = 17\\text{ kN/m}^3$，$c = 8\\text{ kPa}$，$\\varphi = 20^\\circ$。试求主动土压力合力 $E_a$ 及其作用点位置，并绘出主动土压力分布图。",
+    "figures": [
+      {
+        "path": "img/examples/7-1-prob.webp",
+        "alt": "均质黏性土挡土墙高 6m 参数示意图"
+      },
+      {
+        "path": "img/examples/7-1-dist.webp",
+        "alt": "扣除拉裂区 z_0 后的三角形主动土压力分布图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：先算 $K_a = \\tan^2(45^\\circ - \\varphi/2)$ $\\rightarrow$ 算黏土拉裂深度 $z_0 = 2c/(\\gamma\\sqrt{K_a})$ 与墙底强度 $p_a$ $\\rightarrow$ 扔掉负压区算正三角形面积 $E_a$ 与作用点 $(H-z_0)/3$。\n\n1. **计算主动土压力系数 $K_a$**：\n   $$K_a = \\tan^2\\left(45^\\circ - \\frac{20^\\circ}{2}\\right) = \\tan^2 35^\\circ = 0.4903 \\approx \\mathbf{0.49}, \\qquad \\sqrt{K_a} = 0.700$$\n2. **计算临界拉裂深度 $z_0$ 与墙底土压力强度 $p_a$**：\n   - 令 $\\sigma_a = \\gamma z K_a - 2c\\sqrt{K_a} = 0$，得墙顶张拉裂缝深度：\n     $$z_0 = \\frac{2c}{\\gamma\\sqrt{K_a}} = \\frac{2\\times 8}{17 \\times 0.700} = \\mathbf{1.34\\text{ m}}$$\n   - 墙底（$z = 6\\text{ m}$）处主动土压力强度：\n     $$p_a = \\gamma H K_a - 2c\\sqrt{K_a} = 17\\times 6\\times 0.49 - 2\\times 8\\times 0.700 = 49.98 - 11.20 = \\mathbf{38.8\\text{ kPa}}$$\n3. **扣除负压拉裂区求合力 $E_a$ 与作用点高度**：\n   - 有效土压力分布图为底高 $H - z_0 = 6 - 1.34 = 4.66\\text{ m}$ 的三角形：\n     $$E_a = \\frac{1}{2} p_a (H - z_0) = \\frac{1}{2} \\times 38.8 \\times 4.66 = \\mathbf{90.4\\text{ kN/m}}$$\n   - 作用点距墙底距离：\n     $$y_a = \\frac{1}{3}(H - z_0) = \\frac{1}{3} \\times 4.66 = \\mathbf{1.55\\text{ m}}$$"
+  },
+  {
+    "id": "7-2",
+    "number": "7.2",
+    "title": "双层填土（上砂下黏）朗肯主动土压力界面突变",
+    "pages": "7 土压力 第35–36页",
+    "problem": "挡土墙高 $H = 5\\text{ m}$，墙背直立、光滑，墙后填土面水平，分两层：上层 $AB$（$h_1 = 2\\text{ m}$）为无黏性土，$\\gamma_1 = 17\\text{ kN/m}^3, c_1 = 0, \\varphi_1 = 34^\\circ$（课件给定 $K_{a1} = 0.307$）；下层 $BC$（$h_2 = 3\\text{ m}$）为黏性土，$\\gamma_2 = 19\\text{ kN/m}^3, c_2 = 10\\text{ kPa}, \\varphi_2 = 16^\\circ$（$K_{a2} = 0.568$）。试求主动土压力合力 $E_a$ 并绘出土压力分布图。",
+    "figures": [
+      {
+        "path": "img/examples/7-2-prob.webp",
+        "alt": "高 5m 双层填土（上层砂土 2m，下层黏土 3m）参数图"
+      },
+      {
+        "path": "img/examples/7-2-dist.webp",
+        "alt": "双层填土在交界面 B 处发生突变的主动土压力分布图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：逐点套 $\\sigma_a = \\sigma_{vz}' K_a - 2c\\sqrt{K_a}$ $\\rightarrow$ **土层交界面 $B$ 必算上/下两个值**（发生水平突变） $\\rightarrow$ 三角形 + 梯形面积求和得 $E_a$。\n\n1. **逐点计算特征截面土压力强度**（先按课件给定系数 $K_{a1} = 0.307, K_{a2} = 0.568$ 计算）：\n   - **$A$ 点（墙顶 $z = 0$）**：$\\sigma_{aA} = 0\\text{ kPa}$；\n   - **$B$ 点上界面（$z = 2\\text{ m}$，用上层土参数）**：\n     $$\\sigma_{aB\\text{上}} = \\gamma_1 h_1 K_{a1} = 17 \\times 2 \\times 0.307 = \\mathbf{10.4\\text{ kPa}}$$\n   - **$B$ 点下界面（$z = 2\\text{ m}$，上覆竖向应力连续为 $34\\text{ kPa}$，换下层土参数）**：\n     $$\\sigma_{aB\\text{下}} = \\gamma_1 h_1 K_{a2} - 2c_2\\sqrt{K_{a2}} = 34 \\times 0.568 - 2\\times 10\\times \\sqrt{0.568} = 19.31 - 15.07 = \\mathbf{4.2\\text{ kPa}}$$\n     （可见交界面处由 $10.4\\text{ kPa}$ 向左突变为 $4.2\\text{ kPa}$，因 $4.2 > 0$ 下层无拉裂区。）\n   - **$C$ 点（墙底 $z = 5\\text{ m}$）**：\n     $$\\sigma_{aC} = (\\gamma_1 h_1 + \\gamma_2 h_2) K_{a2} - 2c_2\\sqrt{K_{a2}} = (34 + 19\\times 3)\\times 0.568 - 15.07 = \\mathbf{36.6\\text{ kPa}}$$\n2. **分块面积求和得合力 $E_a$**：\n   $$E_a = \\frac{1}{2}\\times 10.4 \\times 2 + \\frac{1}{2}(4.2 + 36.6) \\times 3 = 10.4 + 61.2 = \\mathbf{71.6\\text{ kN/m}}$$\n\n> **【课件勘误提醒】**：原课件第35页图中标注 $\\varphi_1 = 34^\\circ$，但红字给出的 $K_{a1} = 0.307$ 实际对应 $\\varphi_1 = 32^\\circ$（$\\tan^2 29^\\circ = 0.307$）；若严格按 $\\varphi_1 = 34^\\circ$ 计算，则 $K_{a1} = \\tan^2 28^\\circ = 0.283$，$\\sigma_{aB\\text{上}} = 9.61\\text{ kPa}$，$E_a = 70.87\\text{ kN/m}$。考场务必自己按题给 $\\varphi$ 精确按计算器！"
+  },
+  {
+    "id": "7-3",
+    "number": "7.3",
+    "title": "均布超载 + 双层黏性土 + 地下水水土分算总侧压力",
+    "pages": "7 土压力 第37–39页",
+    "problem": "挡土墙高 $H = 7\\text{ m}$，墙背直立、光滑，填土面水平且作用大面积均布超载 $q = 20\\text{ kPa}$。墙后分两层黏性土，地下水位位于两层交界面（深 $3\\text{ m}$）处：上层（$h_1 = 3\\text{ m}$）$\\gamma_1 = 18\\text{ kN/m}^3, c_1 = 12\\text{ kPa}, \\varphi_1 = 20^\\circ$；下层（$h_2 = 4\\text{ m}$）$\\gamma_{\\text{sat}} = 19\\text{ kN/m}^3, c_2 = 6.0\\text{ kPa}, \\varphi_2 = 26^\\circ$。按水土分算求作用在墙背上的总侧压力 $E$ 并绘出分布图。",
+    "figures": [
+      {
+        "path": "img/examples/7-3-prob.webp",
+        "alt": "高 7m 超载 + 双层黏性土 + 地下水位挡土墙剖面"
+      },
+      {
+        "path": "img/examples/7-3-dist.webp",
+        "alt": "扣除拉裂区后有效土压力与静水压力叠加分布图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：全程加超载 $q$ $\\rightarrow$ 第 1 层算负压拉裂深度 $z_0$ 与层底 $\\sigma_{a2\\text{上}}$ $\\rightarrow$ 第 2 层水土分算（浮重度 $\\gamma'$ 算有效土压 + 另画静水压力三角形 $\\sigma_w$） $\\rightarrow$ 三块面积求和。\n\n1. **第 1 层填土（$z = 0\\text{–}3\\text{ m}$，有超载 $q = 20\\text{ kPa}$）**：\n   - $K_{a1} = \\tan^2(45^\\circ - 10^\\circ) = 0.490$，$\\sqrt{K_{a1}} = 0.700$；\n   - 墙顶（$z=0$）：$\\sigma_{a1} = 20\\times 0.490 - 2\\times 12\\times 0.700 = 9.80 - 16.80 = -7.0\\text{ kPa} < 0$（存在拉裂区！）；\n   - 临界拉裂深度：由 $(q + \\gamma_1 z_0)K_{a1} - 2c_1\\sqrt{K_{a1}} = 0$ 得：\n     $$z_0 = \\frac{2c_1}{\\gamma_1\\sqrt{K_{a1}}} - \\frac{q}{\\gamma_1} = \\frac{24}{18\\times 0.700} - \\frac{20}{18} = 1.905 - 1.111 = \\mathbf{0.794\\text{ m}}$$\n   - 第 1 层底（界面 2 上侧，$z = 3\\text{ m}$）：\n     $$\\sigma_{a2\\text{上}} = (20 + 18\\times 3)\\times 0.490 - 16.80 = 36.26 - 16.80 = \\mathbf{19.46\\text{ kPa}}$$\n2. **第 2 层填土（水土分算：土有效压力 + 静水压力）**：\n   - $K_{a2} = \\tan^2(45^\\circ - 13^\\circ) = 0.3905 \\approx 0.39$，$\\sqrt{K_{a2}} = 0.6249$；\n   - 界面 2 下侧（竖向有效应力仍为 $20 + 54 = 74\\text{ kPa}$）：\n     $$\\sigma_{a2\\text{下}}' = 74 \\times 0.3905 - 2\\times 6.0\\times 0.6249 = 28.90 - 7.50 = \\mathbf{21.37\\text{ kPa}}$$\n   - 墙底（界面 3，课件取 $\\gamma_2' = 19 - 9.8 = 9.2\\text{ kN/m}^3$）：\n     $$\\sigma_{a3}' = (74 + 9.2\\times 4)\\times 0.3905 - 7.50 = \\mathbf{35.72\\text{ kPa}} \\quad (\\text{若取 }\\gamma_2'=9.0\\text{ 则为 }35.45\\text{ kPa})$$\n   - 墙底静水压力（$\\gamma_w = 10\\text{ kN/m}^3$）：\n     $$\\sigma_w = \\gamma_w h_2 = 10 \\times 4 = \\mathbf{40.0\\text{ kPa}}$$\n3. **各图形面积求和得总侧压力 $E$**：\n   - 上层三角形：$E_1 = \\dfrac{1}{2}\\times 19.46 \\times (3 - 0.794) = 21.46\\text{ kN/m}$；\n   - 下层有效土压力梯形：$E_2' = \\dfrac{1}{2}(21.37 + 35.72)\\times 4 = 114.18\\text{ kN/m}$；\n   - 下层静水压力三角形：$E_w = \\dfrac{1}{2}\\times 40.0 \\times 4 = 80.00\\text{ kN/m}$；\n   - 总侧压力：\n     $$E = 21.46 + 114.18 + 80.00 = \\mathbf{215.64\\text{ kN/m}}$$\n\n> **【课件勘误提醒】**：原课件第39页总式里把 `21.37` 笔误写成了 `21.34`，但其最终得数 `215.64 kN/m` 实际是用 `21.37` 算出的；另注意课件在 $\\sigma_{a3}'$ 中按 $\\gamma_w=9.8$ 取 $\\gamma_2'=9.2$，而在 $\\sigma_w$ 中按 $\\gamma_w=10$ 取 $40\\text{ kPa}$，考场建议全程统一取 $\\gamma_w=10\\text{ kN/m}^3$（算得 $E = 215.19\\text{ kN/m}$，误差不到 $0.2\\%$）。"
+  }
+]

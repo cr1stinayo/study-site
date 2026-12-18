@@ -1,0 +1,43 @@
+[
+  {
+    "id": "5-1",
+    "number": "5.1",
+    "title": "分层总和法计算矩形基础最终沉降量",
+    "pages": "5.4 第16–21页",
+    "problem": "某矩形基础底面尺寸 $l \\times b = 8\\text{ m} \\times 2\\text{ m}$，埋深 $d = 0.8\\text{ m}$，柱荷载 $F = 851.2\\text{ kN}$（基础及回填土平均重度 $\\gamma_G = 20\\text{ kN/m}^3$）。地基土层：地面至深 $2.2\\text{ m}$ 为粉质黏土（地下水位埋深 $1.2\\text{ m}$，水上 $\\gamma = 18.3\\text{ kN/m}^3$，水下 $\\gamma_{\\text{sat}} = 18.5\\text{ kN/m}^3$）；深 $2.2\\text{–}8.0\\text{ m}$（厚 $5.8\\text{ m}$）为淤泥质土（$\\gamma_{\\text{sat}} = 17.9\\text{ kN/m}^3$），其下为淤泥。两层土 $e\\text{-}p$ 试验数据见图。试用分层总和法求基础中心最终沉降量。",
+    "figures": [
+      {
+        "path": "img/examples/5-1-profile.webp",
+        "alt": "分层总和法地基土层剖面与压缩试验数据"
+      },
+      {
+        "path": "img/examples/5-1-layers.webp",
+        "alt": "按 h_i <= 0.4b 及地下水位/土层界面划分 9 个计算分层"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：按 $h_i \\le 0.4b$ + 水位/土层界面分层 $\\rightarrow$ 算 $p_0 = p - \\sigma_{cd}$ $\\rightarrow$ 算各层平均 $\\bar{\\sigma}_c, \\bar{\\sigma}_z$ 并按软土 $\\sigma_z \\le 0.1\\sigma_{cz}$ 定深度 $\\rightarrow$ 查 $e_1, e_2$ 逐层求和。\n\n1. **地基分层（必遵原则：$h_i \\le 0.4b = 0.8\\text{ m}$，且地下水位和土层分界面必须作为分界）**：\n   基底（深 $0.8\\text{ m}$）起算：第 1 层至水位面 $h_1 = 0.4\\text{ m}$；第 2 层至粉质黏土底 $h_2 = 1.0\\text{ m}$（为简化近似取 $1.0\\text{ m}$）；淤泥质土第 3 层 $1.0\\text{ m}$，第 4–9 层每层均取 $0.8\\text{ m}$，累计至基底下 $z = 7.2\\text{ m}$。\n2. **计算基底平均压力 $p$ 与基底附加压力 $p_0$**：\n   $$p = \\frac{F + G}{A} = \\frac{851.2 + 2\\times 8\\times 0.8\\times 20}{2\\times 8} = 69.2\\text{ kPa}$$\n   $$p_0 = p - \\sigma_{cd} = 69.2 - 18.3 \\times 0.8 = 54.56 \\approx 54.6\\text{ kPa}$$\n3. **算自重应力 $\\sigma_{cz}$、角点法中心附加应力 $\\sigma_z$ 与确定压缩层深度 $z_n$**：\n   - 中心点分 4 块相同小矩形，查表短边 $b' = b/2 = 1\\text{ m}$、$l'/b' = 4$，$\\sigma_z = 4\\alpha_c p_0$（$z$ 从基底起算）；\n   - 因下卧为高压缩性淤泥质软土，采用 **$\\sigma_{zn} \\le 0.1\\sigma_{czn}$** 标准：算至第 9 分层底（基底下 $z_n = 7.2\\text{ m}$）时，$\\sigma_{zn} = 6.4\\text{ kPa} < 0.1 \\times 77.9 = 7.79\\text{ kPa}$，满足终止条件。\n4. **查各分层 $e_{1i}$（对应平均自重应力 $\\bar{\\sigma}_{ci}$）与 $e_{2i}$（对应 $\\bar{\\sigma}_{ci} + \\bar{\\sigma}_{zi}$）并逐层求和**：\n   由 $s_i = \\dfrac{e_{1i} - e_{2i}}{1 + e_{1i}} h_i$ 算得 9 层沉降分别为 $1.15, 2.04, 2.40, 1.12, 0.54, 0.38, 0.29, 0.25, 0.21\\text{ cm}$，累计基础中点最终沉降量：\n   $$s = \\sum_{i=1}^9 \\Delta s_i = \\mathbf{8.38\\text{ cm}} = 83.8\\text{ mm}$$"
+  },
+  {
+    "id": "5-2",
+    "number": "5.2",
+    "title": "GB 50007 规范法计算地基最终沉降量",
+    "pages": "5.4 第30–33页",
+    "problem": "矩形独立基础底面尺寸 $4\\text{ m} \\times 2\\text{ m}$，埋深 $d = 1.5\\text{ m}$，柱荷载 $F = 1190\\text{ kN}$（$\\gamma_G = 20\\text{ kN/m}^3$）。地基土层如图：地面至深 $2.0\\text{ m}$ 为黏土（$\\gamma = 19.5\\text{ kN/m}^3, E_{s1} = 4.5\\text{ MPa}$）；深 $2.0\\text{–}6.0\\text{ m}$（厚 $4.0\\text{ m}$）为粉质黏土（$\\gamma = 19.8\\text{ kN/m}^3, E_{s2} = 5.1\\text{ MPa}$）；其下为粉砂（$E_{s3} = 5.0\\text{ MPa}$）。假定无相邻荷载且 $p_0 = f_{ak}$，试用规范法求最终沉降量。",
+    "figures": [
+      {
+        "path": "img/examples/5-2-code.webp",
+        "alt": "规范法算例基础尺寸与三层土压缩模量剖面"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：算 $p, \\sigma_{cd}, p_0$ $\\rightarrow$ 估算深度 $z_n$ 并查平均附加应力系数 $\\bar{\\alpha}_i$ $\\rightarrow$ 分层算 $\\Delta s_i'$ 并做变形比 $\\le 0.025$ 校核 $\\rightarrow$ 乘经验系数 $\\psi_s$。\n\n1. **求基底平均压力 $p$、自重应力 $\\sigma_{cd}$ 与基底附加压力 $p_0$**：\n   $$p = \\frac{1190 + 20\\times 4\\times 2\\times 1.5}{4\\times 2} = 178.75 \\approx 179\\text{ kPa}$$\n   $$\\sigma_{cd} = 19.5 \\times 1.5 = 29.25 \\approx 29\\text{ kPa} \\implies p_0 = 179 - 29 = 150\\text{ kPa}$$\n2. **估算计算深度 $z_n$ 并查平均附加应力系数 $\\bar{\\alpha}_i$**：\n   无相邻荷载时 $z_n = b(2.5 - 0.4\\ln b) = 2(2.5 - 0.4\\ln 2) = 4.45 \\approx 4.5\\text{ m}$（正好达粉质黏土底面，因 $2.0 - 1.5 + 4.0 = 4.5\\text{ m}$）。\n   中心点角点法分 4 块（$b'=1\\text{ m}, l'=2\\text{ m}, l'/b'=2$），查规范表乘 $4$ 得 $z = 0, 0.5, 4.2, 4.5\\text{ m}$ 处的 $\\bar{\\alpha}_i$ 分别为 $1.000, 0.9872, 0.5276, 0.5040$。\n3. **逐层算弹性沉降 $s'$ 并做 $z_n$ 变形比校核**：\n   - 黏土层（$z: 0\\to 0.5\\text{ m}$）：$\\Delta s_1' = \\dfrac{150}{4500}(0.5\\times 0.9872 - 0)\\times 1000 = 16.45\\text{ mm}$（课件取整过程写 $16.29\\text{ mm}$）；\n   - 粉质黏土层（$z: 0.5\\to 4.2\\text{ m}$ 与 $4.2\\to 4.5\\text{ m}$）：课件算得合计 $51.46\\text{ mm}$（其中末段 $\\Delta z_n = 0.3\\text{ m}$ 变形量 $1.51\\text{ mm}$）；\n   - 总计算沉降 $s' = 16.29 + 51.46 = 67.75\\text{ mm}$；变形比校核 $1.51 / 67.75 = 0.0223 \\le 0.025$，满足！\n4. **求当量压缩模量 $\\bar{E}_s$ 与经验修正系数 $\\psi_s$**：\n   $$\\bar{E}_s = \\frac{\\sum A_i}{\\sum (A_i / E_{si})} = 5.0\\text{ MPa}$$\n   由 $p_0 = f_{ak}$ 及 $\\bar{E}_s = 5.0\\text{ MPa}$ 查规范表得 $\\psi_s = 1.2$，最终沉降量：\n   $$s = \\psi_s s' = 1.2 \\times 67.75 = \\mathbf{81.30\\text{ mm}}$$"
+  },
+  {
+    "id": "5-3",
+    "number": "5.3",
+    "title": "饱和黏土层单面 vs 双面排水一维渗流固结算例",
+    "pages": "5.5 第33–35页",
+    "problem": "某饱和黏土层厚度为 $10\\text{ m}$，在大面积均布荷载 $p_0 = 120\\text{ kPa}$ 作用下，初始孔隙比 $e_0 = 1.0$，压缩系数 $a = 0.3\\text{ MPa}^{-1}$，渗透系数 $k = 18\\text{ mm/y}$（取 $\\gamma_w = 10\\text{ kN/m}^3$）。按黏土层在**单面排水**与**双面排水**两种条件下分别求：（1）加荷 $t = 1\\text{ y}$ 时的沉降量 $s_t$；（2）沉降量达到 $140\\text{ mm}$ 时所需的时间 $t$。",
+    "figures": [],
+    "solution": "> **🧭 一句话解题链条**：先算最终沉降 $s_\\infty$ 与固结系数 $C_v$（**先统一单位！**） $\\rightarrow$ 确定最大排水距离 $H$（单面取总厚、双面取一半） $\\rightarrow$ 用 $T_v = C_v t / H^2$ 正反查 $U_t$。\n\n1. **先求最终沉降量 $s_\\infty$ 与竖向固结系数 $C_v$（注意统一单位！）**：\n   - 大面积荷载下附加应力沿深度均匀分布（$\\sigma_z = p_0 = 120\\text{ kPa} = 0.12\\text{ MPa}$）：\n     $$s_\\infty = \\frac{a}{1 + e_0} p_0 H_{\\text{总}} = \\frac{0.3}{1 + 1.0} \\times 0.12 \\times 10\\text{ m} = 0.180\\text{ m} = \\mathbf{180\\text{ mm}}$$\n   - 统一单位：$k = 18\\text{ mm/y} = 0.018\\text{ m/y}$，$a = 0.3\\text{ MPa}^{-1} = 0.0003\\text{ kPa}^{-1}$：\n     $$C_v = \\frac{k(1 + e_0)}{a \\gamma_w} = \\frac{0.018 \\times (1 + 1.0)}{0.0003 \\times 10} = \\mathbf{12\\text{ m}^2/\\text{y}}$$\n2. **（1）求 $t = 1\\text{ y}$ 时的固结度与沉降量**：\n   - **单面排水**（最大排水距离 $H = 10\\text{ m}$）：\n     $$T_v = \\frac{C_v t}{H^2} = \\frac{12 \\times 1}{10^2} = 0.12 \\xrightarrow{\\text{查矩形分布曲线}} U_t \\approx 40\\% \\implies s_t = 0.40 \\times 180 = \\mathbf{72\\text{ mm}}$$\n   - **双面排水**（最大排水距离 $H = 10/2 = 5\\text{ m}$）：\n     $$T_v = \\frac{C_v t}{H^2} = \\frac{12 \\times 1}{5^2} = 0.48 \\xrightarrow{\\text{查矩形分布曲线}} U_t \\approx 75\\% \\implies s_t = 0.75 \\times 180 = \\mathbf{135\\text{ mm}}$$\n3. **（2）求沉降量达 $140\\text{ mm}$ 所需时间 $t$**：\n   - 对应固结度 $U_t = 140 / 180 = 0.778 \\approx 78\\%$，查矩形分布曲线得 $T_v = 0.53$；\n   - **单面排水**：$t = \\dfrac{T_v H^2}{C_v} = \\dfrac{0.53 \\times 10^2}{12} = \\mathbf{4.42\\text{ y}}$（课件取 $4.4\\text{ y}$）；\n   - **双面排水**：$t = \\dfrac{T_v H^2}{C_v} = \\dfrac{0.53 \\times 5^2}{12} = \\mathbf{1.10\\text{ y}}$（正好是单面排水的 **$1/4$**！）。"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "6-1",
+    "number": "6.1",
+    "title": "莫尔-库仑极限平衡状态判别与最大剪应力面验证",
+    "pages": "6.2 第30–32页",
+    "problem": "地基中某一单元土体上的大主应力 $\\sigma_1 = 430\\text{ kPa}$，小主应力 $\\sigma_3 = 200\\text{ kPa}$。通过试验测得土的抗剪强度指标 $c = 15\\text{ kPa}$，$\\varphi = 20^\\circ$。试问：\n\n（1）该单元土体处于何种状态（弹性平衡还是剪切破坏）？请用多种解析法验证；\n\n（2）单元土体最大剪应力出现在哪个面上？是否会沿剪应力最大的面发生剪破？",
+    "figures": [
+      {
+        "path": "img/examples/6-1-mohr.webp",
+        "alt": "实际应力莫尔圆、极限应力莫尔圆与抗剪强度包线图解"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：固定 $\\sigma_3$ 算极限 $\\sigma_{1f}$（或固定 $\\sigma_1$ 算 $\\sigma_{3f}$）与实际值比大小判安全 $\\rightarrow$ 对比 $45^\\circ$ 面 $\\tau_{\\max}$ 与 $\\tau_f$ 证明不沿 $45^\\circ$ 面剪破。\n\n1. **（1）判定应力状态——三种解析法互验**：\n   - **方法一（大主应力比较法）**：固定 $\\sigma_3 = 200\\text{ kPa}$，求破坏所需极限大主应力 $\\sigma_{1f}$：\n     $$\\sigma_{1f} = \\sigma_3 \\tan^2\\left(45^\\circ + \\frac{\\varphi}{2}\\right) + 2c\\tan\\left(45^\\circ + \\frac{\\varphi}{2}\\right) = 200\\tan^2 55^\\circ + 2\\times 15\\tan 55^\\circ = 407.93 + 42.84 = \\mathbf{450.8\\text{ kPa}}$$\n     因实际 $\\sigma_1 = 430\\text{ kPa} < \\sigma_{1f} = 450.8\\text{ kPa}$，实际莫尔圆在强度包线下方，**处于安全（弹性平衡）状态**。\n   - **方法二（小主应力比较法）**：固定 $\\sigma_1 = 430\\text{ kPa}$，求允许最小围压 $\\sigma_{3f}$：\n     $$\\sigma_{3f} = \\sigma_1 \\tan^2\\left(45^\\circ - \\frac{\\varphi}{2}\\right) - 2c\\tan\\left(45^\\circ - \\frac{\\varphi}{2}\\right) = 430\\tan^2 35^\\circ - 30\\tan 35^\\circ = 210.83 - 21.01 = \\mathbf{189.8\\text{ kPa}}$$\n     因实际 $\\sigma_3 = 200\\text{ kPa} > \\sigma_{3f} = 189.8\\text{ kPa}$，同样证明**处于弹性平衡状态**。\n   - **方法三（最危险剪切面直接验算）**：最危险面倾角 $\\alpha_f = 45^\\circ + \\varphi/2 = 55^\\circ$（$2\\alpha_f = 110^\\circ$）：\n     $$\\sigma = \\frac{430+200}{2} + \\frac{430-200}{2}\\cos 110^\\circ = 275.7\\text{ kPa}, \\quad \\tau = \\frac{430-200}{2}\\sin 110^\\circ = 108.1\\text{ kPa}$$\n     该面抗剪强度 $\\tau_f = 275.7\\tan 20^\\circ + 15 = 115.3\\text{ kPa} > \\tau = 108.1\\text{ kPa}$，未破坏。\n2. **（2）最大剪应力面分析**：\n   - 最大剪应力出现在与大主应力作用面成 **$45^\\circ$** 的斜面上：$2\\alpha = 90^\\circ$，\n     $$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2} = \\frac{430 - 200}{2} = \\mathbf{115.0\\text{ kPa}}$$\n   - 该面上的法向正应力 $\\sigma_{45^\\circ} = \\dfrac{430 + 200}{2} = 315.0\\text{ kPa}$，对应抗剪强度：\n     $$\\tau_f = 315.0\\tan 20^\\circ + 15 = \\mathbf{129.7\\text{ kPa}} > \\tau_{\\max} = 115.0\\text{ kPa}$$\n   - **结论**：不仅此时不会破坏，**即便继续加载达到极限平衡，土体也只会沿 $\\alpha_f = 45^\\circ + \\varphi/2 = 55^\\circ$ 面剪破，绝不会沿 $45^\\circ$ 最大剪应力面剪破**！"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "4-1",
+    "number": "4.1",
+    "title": "成层土（含地下水位与不透水层）自重应力分布计算",
+    "pages": "4.3 第15–16页",
+    "problem": "一水平地基由多层土组成，地质剖面如图所示：地面（截面 1）至深 $2.0\\text{ m}$（截面 2，地下水位面）为细砂，$\\gamma = 19\\text{ kN/m}^3$；深 $2.0\\text{–}4.5\\text{ m}$（厚 $2.5\\text{ m}$，截面 3）为地下水位以下细砂，$\\gamma_{\\text{sat}} = 19.4\\text{ kN/m}^3$；深 $4.5\\text{–}9.0\\text{ m}$（厚 $4.5\\text{ m}$，截面 4）为饱和黏土，$\\gamma_{\\text{sat}} = 17.4\\text{ kN/m}^3$，其下为不透水基岩。取 $\\gamma_w = 10\\text{ kN/m}^3$，试计算并绘制竖向自重应力 $\\sigma_{cz}$ 沿深度的分布图。",
+    "figures": [
+      {
+        "path": "img/examples/4-1-profile.webp",
+        "alt": "多层地基土层剖面与地下水位、不透水层位置"
+      },
+      {
+        "path": "img/examples/4-1-stress.webp",
+        "alt": "课件自重应力分布图及十六字口诀标注"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：背口诀“遇层而折，水上天然，水下有效，隔水突变” $\\rightarrow$ 逐层累加 $\\gamma_i h_i$ $\\rightarrow$ 到不透水基岩顶面直接加静水压力 $\\gamma_w h_w$。\n\n1. **套用张浩老师十六字口诀：“遇层而折，折线分布；水上天然，水下有效；隔水突变”**。\n2. **逐截面计算竖向有效自重应力**：\n   - **截面 1（地面 $z = 0$）**：$\\sigma_{cz1} = 0\\text{ kPa}$；\n   - **截面 2（地下水位 $z = 2.0\\text{ m}$）**（水上用天然重度）：\n     $$\\sigma_{cz2} = 19 \\times 2.0 = \\mathbf{38.0\\text{ kPa}}$$\n   - **截面 3（细砂底 $z = 4.5\\text{ m}$）**（水下透水土用浮重度 $\\gamma_2' = 19.4 - 10 = 9.4\\text{ kN/m}^3$）：\n     $$\\sigma_{cz3} = 38.0 + 9.4 \\times 2.5 = \\mathbf{61.5\\text{ kPa}}$$\n   - **截面 4 上侧（黏土底 $z = 9.0\\text{ m}$）**（按图示 $\\gamma_{\\text{sat}} = 17.4\\text{ kN/m}^3$，浮重度 $\\gamma_3' = 17.4 - 10 = 7.4\\text{ kN/m}^3$）：\n     $$\\sigma_{cz4\\text{上}} = 61.5 + 7.4 \\times 4.5 = \\mathbf{94.8\\text{ kPa}}$$\n3. **截面 4 隔水层顶面突变**：\n   地下水位距隔水基岩顶面水柱高 $h_w = 2.5 + 4.5 = 7.0\\text{ m}$，静水压力 $u = \\gamma_w h_w = 10 \\times 7.0 = \\mathbf{70.0\\text{ kPa}}$。隔水层顶面承接上覆全部土水总重，故向右突变增加 $70.0\\text{ kPa}$：\n   $$\\sigma_{cz4\\text{下}} = 94.8 + 70.0 = \\mathbf{164.8\\text{ kPa}}$$\n\n> **【课件勘误提醒】**：原课件第16页图上黏土底标示为 `96.6 kPa`、隔水突变后为 `166.7 kPa`，这是因为该算例源自老教材中黏土 $\\gamma_{\\text{sat}} = 17.8\\text{ kN/m}^3$（$61.5 + 7.8\\times 4.5 = 96.6\\text{ kPa}$），而课件第15页剖面图错印成了 `17.4 kN/m³`！考场按题面实际给出的重度严格套公式即可。"
+  },
+  {
+    "id": "4-2",
+    "number": "4.2",
+    "title": "矩形基础外点角点法求竖向附加应力",
+    "pages": "4.5 第22–23页",
+    "problem": "有一矩形底面基础 $b = 4\\text{ m},\\; l = 6\\text{ m}$，其上作用竖直均布附加压力 $p_0 = 100\\text{ kPa}$。基础外侧有一点 $k$，距基础右边缘 $3\\text{ m}$、距上边缘延长线 $1\\text{ m}$（距下边缘延长线 $3\\text{ m}$），如图所示。试用角点法计算 $k$ 点正下方深度 $z = 6\\text{ m}$ 处 $N$ 点的竖向附加应力 $\\sigma_z$。",
+    "figures": [
+      {
+        "path": "img/examples/4-2-corner.webp",
+        "alt": "矩形基础外点 k 的角点法辅助虚线分块图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：过基础外点 $k$ 画虚线补成大矩形（让 $k$ 当公共角点） $\\rightarrow$ 两实加、两虚减 $\\rightarrow$ 用每个**小矩形**边长算 $l/b, z/b$ 查 $\\alpha_c$ 叠加乘 $p_0$。\n\n1. **作辅助线使 $k$ 成为所有矩形的公共角点**：\n   将原荷载矩形 $abcd$（$6\\text{ m}\\times 4\\text{ m}$）向右扩展 $3\\text{ m}$ 至点 $k$ 所在直线，按 $k$ 点水平线分割为上下两部分（宽 $1\\text{ m}$ 与 $3\\text{ m}$）。则实荷载区域 $abcd$ 等于两个大矩形之和减去两个空白虚矩形：\n   $$\\sigma_z = \\sigma_z(ajki) + \\sigma_z(iksd) - \\sigma_z(bjkr) - \\sigma_z(rksc)$$\n2. **逐块确定长宽比 $l/b$、深宽比 $z/b$ 并查角点系数 $\\alpha_c$**（注意 $b$ 为小矩形短边，$l$ 为长边）：\n   - 矩形 $ajki$（$9\\text{ m} \\times 1\\text{ m}$）：$l/b = 9/1 = 9$，$z/b = 6/1 = 6$ $\\implies \\alpha_c = 0.051$（精确解 $0.0500$）；\n   - 矩形 $iksd$（$9\\text{ m} \\times 3\\text{ m}$）：$l/b = 9/3 = 3$，$z/b = 6/3 = 2$ $\\implies \\alpha_c = 0.131$；\n   - 矩形 $bjkr$（$3\\text{ m} \\times 1\\text{ m}$）：$l/b = 3/1 = 3$，$z/b = 6/1 = 6$ $\\implies \\alpha_c = 0.033$；\n   - 矩形 $rksc$（$3\\text{ m} \\times 3\\text{ m}$）：$l/b = 3/3 = 1$，$z/b = 6/3 = 2$ $\\implies \\alpha_c = 0.084$。\n3. **代数叠加求 $N$ 点附加应力**：\n   $$\\sigma_z = p_0 \\left(\\alpha_{ajki} + \\alpha_{iksd} - \\alpha_{bjkr} - \\alpha_{rksc}\\right) = 100 \\times (0.051 + 0.131 - 0.033 - 0.084) = \\mathbf{6.5\\text{ kPa}}$$\n\n> **【课件勘误提醒】**：原课件第23页表格第一行 `ajki` 的 $z/b$ 栏错印为 `6/1=2`，正确应为 $6/1 = 6$；但课件查得的系数 `0.051` 是按正确的 $z/b = 6$ 查出的，因此最终得数 `6.5 kPa` 正确无误。"
+  }
+]

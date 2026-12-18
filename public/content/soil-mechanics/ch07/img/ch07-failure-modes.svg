@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-k7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13202C"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第7章 图解：地基失稳三种塌陷模式 &amp; p-s 曲线一眼认出来</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Mode 1: General Shear -->
+  <rect x="20" y="46" width="192" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="32" y="66" font-size="12" font-weight="bold" fill="#B85D19" font-family="sans-serif">① 整体剪切（密砂/硬黏土）</text>
+  <!-- Ground + bulging -->
+  <path d="M 32 108 Q 52 94 74 108 L 158 108 Q 180 94 200 108" fill="none" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Footing tilted slightly -->
+  <rect x="86" y="96" width="60" height="16" fill="#CBD5E1" stroke="#13202C" stroke-width="1.5"/>
+  <line x1="116" y1="76" x2="116" y2="94" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b7)"/>
+  <!-- Continuous slip surfaces to ground -->
+  <path d="M 86 112 L 116 134 L 146 112" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.5"/>
+  <path d="M 116 134 Q 76 146 46 104" fill="none" stroke="#B85D19" stroke-width="1.8"/>
+  <path d="M 116 134 Q 156 146 186 104" fill="none" stroke="#B85D19" stroke-width="1.8"/>
+  <text x="116" y="156" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">滑面直通地面 + 两侧鼓大包</text>
+
+  <!-- Mini p-s curve 1 -->
+  <line x1="46" y1="170" x2="188" y2="170" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k7)"/>
+  <line x1="46" y1="170" x2="46" y2="232" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k7)"/>
+  <text x="184" y="166" font-size="9" fill="#475569" font-family="sans-serif">p</text>
+  <text x="36" y="232" font-size="9" fill="#475569" font-family="sans-serif">s</text>
+  <path d="M 46 170 L 106 182 Q 134 188 142 198 L 146 228" fill="none" stroke="#B85D19" stroke-width="2.2"/>
+  <circle cx="142" cy="198" r="3" fill="#B85D19"/>
+  <text x="150" y="200" font-size="9" font-weight="bold" fill="#B85D19" font-family="sans-serif">拐点p_u</text>
+  <text x="32" y="256" font-size="10" fill="#13202C" font-family="sans-serif">• 滑面连续贯通到地面</text>
+  <text x="32" y="272" font-size="10" fill="#13202C" font-family="sans-serif">• p-s 曲线有清晰拐点</text>
+  <text x="32" y="288" font-size="10" fill="#475569" font-family="sans-serif">• 经典案：特朗斯康谷仓</text>
+
+  <!-- Mode 2: Local Shear -->
+  <rect x="224" y="46" width="192" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="236" y="66" font-size="12" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 局部剪切（中密砂/可塑土）</text>
+  <path d="M 236 108 Q 258 103 278 108 L 362 108 Q 382 103 404 108" fill="none" stroke="#13202C" stroke-width="1.5"/>
+  <rect x="290" y="98" width="60" height="16" fill="#CBD5E1" stroke="#13202C" stroke-width="1.5"/>
+  <line x1="320" y1="76" x2="320" y2="96" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b7)"/>
+  <path d="M 290 114 L 320 134 L 350 114" fill="#DBEAFE" stroke="#1B4FD8" stroke-width="1.5"/>
+  <path d="M 320 134 Q 288 142 270 124" fill="none" stroke="#1B4FD8" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <path d="M 320 134 Q 352 142 370 124" fill="none" stroke="#1B4FD8" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <text x="320" y="156" text-anchor="middle" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">滑面没通到地面 + 微隆</text>
+
+  <!-- Mini p-s curve 2 -->
+  <line x1="250" y1="170" x2="392" y2="170" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k7)"/>
+  <line x1="250" y1="170" x2="250" y2="232" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k7)"/>
+  <path d="M 250 170 Q 310 184 358 228" fill="none" stroke="#1B4FD8" stroke-width="2.2"/>
+  <text x="330" y="192" font-size="9" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">缓弯无拐点</text>
+  <text x="236" y="256" font-size="10" fill="#13202C" font-family="sans-serif">• 塑性区停留在土体内部</text>
+  <text x="236" y="272" font-size="10" fill="#13202C" font-family="sans-serif">• 曲线缓慢下弯、难定拐点</text>
+  <text x="236" y="288" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">• 太沙基折减：c、tanφ × 2/3</text>
+
+  <!-- Mode 3: Punching Shear -->
+  <rect x="428" y="46" width="192" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="440" y="66" font-size="12" font-weight="bold" fill="#0F766E" font-family="sans-serif">③ 冲剪破坏（松砂/软黏土）</text>
+  <path d="M 440 108 L 490 108 L 494 124 L 554 124 L 558 108 L 608 108" fill="none" stroke="#13202C" stroke-width="1.5"/>
+  <rect x="494" y="108" width="60" height="16" fill="#CBD5E1" stroke="#13202C" stroke-width="1.5"/>
+  <line x1="524" y1="76" x2="524" y2="104" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b7)"/>
+  <line x1="494" y1="124" x2="494" y2="146" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <line x1="554" y1="124" x2="554" y2="146" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <text x="524" y="156" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">像刀切豆腐直插下去(不隆起)</text>
+
+  <!-- Mini p-s curve 3 -->
+  <line x1="454" y1="170" x2="596" y2="170" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k7)"/>
+  <line x1="454" y1="170" x2="454" y2="232" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-k7)"/>
+  <path d="M 454 170 Q 496 196 520 228" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="512" y="192" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">一路陡降</text>
+  <text x="440" y="256" font-size="10" fill="#13202C" font-family="sans-serif">• 无连续滑动面、地面不隆起</text>
+  <text x="440" y="272" font-size="10" fill="#13202C" font-family="sans-serif">• 沉降极大、仅下沉不倾斜</text>
+  <text x="440" y="288" font-size="10" fill="#475569" font-family="sans-serif">• 埋深极大时也容易发生</text>
+</svg>

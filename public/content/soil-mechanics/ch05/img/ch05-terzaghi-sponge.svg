@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第5章 图解：太沙基“弹簧+水筒”固结三阶段 &amp; 单双面排水 4 倍时间原理</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left 3 stages: t=0, 0<t<inf, t=inf -->
+  <rect x="20" y="46" width="388" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="32" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">① 一维渗透固结过程（就像踩一脚湿海绵慢慢挤出水）</text>
+
+  <!-- Stage 1 -->
+  <rect x="34" y="80" width="112" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="90" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">t = 0（刚放重物）</text>
+  <line x1="90" y1="104" x2="90" y2="120" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o5)"/>
+  <rect x="52" y="122" width="76" height="8" fill="#475569"/>
+  <rect x="52" y="130" width="76" height="72" fill="#DBEAFE" stroke="#13202C"/>
+  <!-- Spring uncompressed -->
+  <polyline points="90,130 80,140 100,150 80,160 100,170 80,180 100,190 90,202" fill="none" stroke="#B85D19" stroke-width="2"/>
+  <text x="90" y="218" text-anchor="middle" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">水全扛：u = p₀</text>
+  <text x="90" y="233" text-anchor="middle" font-size="10" fill="#475569" font-family="sans-serif">弹簧还没压：σ' = 0</text>
+  <text x="90" y="248" text-anchor="middle" font-size="10" fill="#64748B" font-family="sans-serif">沉降 s = 0</text>
+
+  <!-- Stage 2 -->
+  <rect x="158" y="80" width="112" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="214" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">0 &lt; t &lt; ∞（排水中）</text>
+  <line x1="214" y1="104" x2="214" y2="132" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o5)"/>
+  <line x1="232" y1="134" x2="246" y2="112" stroke="#1B4FD8" stroke-width="1.6" marker-end="url(#arr-b5)"/>
+  <text x="252" y="114" font-size="9" fill="#1B4FD8" font-family="sans-serif">出水</text>
+  <rect x="176" y="136" width="76" height="8" fill="#475569"/>
+  <rect x="176" y="144" width="76" height="58" fill="#CCFBF1" stroke="#13202C"/>
+  <polyline points="214,144 204,152 224,160 204,168 224,176 204,184 224,192 214,202" fill="none" stroke="#B85D19" stroke-width="2"/>
+  <text x="214" y="218" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">水压消散：u ↓</text>
+  <text x="214" y="233" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">骨架接棒：σ' ↑</text>
+  <text x="214" y="248" text-anchor="middle" font-size="10" fill="#13202C" font-family="sans-serif">始终 u + σ' = p₀</text>
+
+  <!-- Stage 3 -->
+  <rect x="282" y="80" width="112" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="338" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">t → ∞（固结完毕）</text>
+  <line x1="338" y1="104" x2="338" y2="146" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o5)"/>
+  <rect x="300" y="150" width="76" height="8" fill="#475569"/>
+  <rect x="300" y="158" width="76" height="44" fill="#FEEBC8" stroke="#13202C"/>
+  <polyline points="338,158 328,164 348,170 328,176 348,182 328,188 348,194 338,202" fill="none" stroke="#B85D19" stroke-width="2"/>
+  <text x="338" y="218" text-anchor="middle" font-size="10" fill="#475569" font-family="sans-serif">超静水压 u = 0</text>
+  <text x="338" y="233" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">骨架全扛：σ' = p₀</text>
+  <text x="338" y="248" text-anchor="middle" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">沉降达最终值 s_∞</text>
+
+  <text x="34" y="286" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">平均固结度 U_t = s_t / s_∞（已完成沉降占总沉降的百分比）</text>
+
+  <!-- Right: Single vs Double drainage 4x rule -->
+  <rect x="420" y="46" width="200" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="432" y="66" font-size="12" font-weight="bold" fill="#B85D19" font-family="sans-serif">② 必考坑：H 怎么取？</text>
+
+  <!-- Single drainage -->
+  <rect x="436" y="78" width="168" height="20" fill="#DBEAFE"/>
+  <text x="520" y="92" text-anchor="middle" font-size="10" fill="#1B4FD8" font-family="sans-serif">透水砂层（顶面能出水 ↑）</text>
+  <rect x="436" y="98" width="168" height="44" fill="#FEEBC8" stroke="#B85D19"/>
+  <text x="510" y="124" text-anchor="middle" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">单面排水：H = 总厚 h</text>
+  <line x1="588" y1="138" x2="588" y2="100" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-b5)"/>
+  <rect x="436" y="142" width="168" height="16" fill="#94A3B8"/>
+  <text x="520" y="154" text-anchor="middle" font-size="9" fill="#FFFFFF" font-family="sans-serif">不透水基岩（底面堵死）</text>
+
+  <!-- Double drainage -->
+  <rect x="436" y="172" width="168" height="16" fill="#DBEAFE"/>
+  <text x="520" y="184" text-anchor="middle" font-size="9" fill="#1B4FD8" font-family="sans-serif">顶面透水砂层 ↑</text>
+  <rect x="436" y="188" width="168" height="44" fill="#CCFBF1" stroke="#0F766E"/>
+  <line x1="436" y1="210" x2="604" y2="210" stroke="#0F766E" stroke-dasharray="4 3"/>
+  <text x="506" y="204" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">双面排水：H = h / 2</text>
+  <text x="506" y="224" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">水往最近出口跑，路程减半</text>
+  <line x1="588" y1="208" x2="588" y2="190" stroke="#1B4FD8" stroke-width="1.8" marker-end="url(#arr-b5)"/>
+  <line x1="588" y1="212" x2="588" y2="230" stroke="#1B4FD8" stroke-width="1.8" marker-end="url(#arr-b5)"/>
+  <rect x="436" y="232" width="168" height="16" fill="#DBEAFE"/>
+  <text x="520" y="244" text-anchor="middle" font-size="9" fill="#1B4FD8" font-family="sans-serif">底面透水砂层 ↓</text>
+
+  <rect x="432" y="256" width="176" height="40" rx="5" fill="#FFFFFF" stroke="#B85D19"/>
+  <text x="520" y="272" text-anchor="middle" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">因 t ∝ H²（平方关系！）</text>
+  <text x="520" y="288" text-anchor="middle" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">单面耗时 = 双面的 4 倍！</text>
+</svg>

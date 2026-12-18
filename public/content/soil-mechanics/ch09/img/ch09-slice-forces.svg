@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-g9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第9章 图解：土条重力 W_i 怎么一拆为二？ &amp; 边坡 4 种方法防混速查</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Single Slice Force Decomposition -->
+  <rect x="20" y="46" width="290" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="32" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">① 瑞典条分法：一个土条就看这两分力！</text>
+
+  <!-- Slice shape -->
+  <polygon points="122,92 178,108 178,196 122,168" fill="#FEEBC8" stroke="#13202C" stroke-width="1.6"/>
+  <text x="150" y="136" text-anchor="middle" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">第 i 土条</text>
+  <text x="150" y="150" text-anchor="middle" font-size="10" fill="#475569" font-family="sans-serif">宽 b_i</text>
+
+  <!-- Bottom arc tangent line & angle theta -->
+  <line x1="94" y1="154" x2="214" y2="214" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="150" y1="182" x2="216" y2="182" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="194" y="195" font-size="10" font-weight="bold" fill="#475569" font-family="sans-serif">θ_i</text>
+  <text x="160" y="176" font-size="10" fill="#B85D19" font-family="sans-serif">弧长 l_i</text>
+
+  <!-- Gravity W_i straight down -->
+  <line x1="150" y1="182" x2="150" y2="262" stroke="#13202C" stroke-width="2.2" marker-end="url(#arr-b9)"/>
+  <text x="158" y="264" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">重力 W_i</text>
+
+  <!-- Normal component W_i cos theta -->
+  <line x1="150" y1="182" x2="118" y2="246" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-g9)"/>
+  <text x="42" y="246" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">压紧滑面(防滑!)</text>
+  <text x="52" y="260" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">N_i = W_i cosθ_i</text>
+
+  <!-- Tangential component W_i sin theta -->
+  <line x1="150" y1="182" x2="206" y2="210" stroke="#B85D19" stroke-width="2.2" marker-end="url(#arr-o9)"/>
+  <text x="210" y="218" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">拉着往下滑!</text>
+  <text x="210" y="232" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">T_i = W_i sinθ_i</text>
+
+  <rect x="30" y="272" width="270" height="24" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="165" y="288" text-anchor="middle" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">F_s = Σ(c·l_i + W_i cosθ_i tanφ) / Σ(W_i sinθ_i)</text>
+
+  <!-- Right: 4 Slope Methods Quick Card -->
+  <rect x="322" y="46" width="298" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="334" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">② 期末选择必考：4 种黏性土坡方法一句话区分</text>
+
+  <rect x="334" y="78" width="274" height="46" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="344" y="95" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">1. 瑞典整体圆弧法（φ = 0 软黏土）</text>
+  <text x="344" y="112" font-size="10" fill="#475569" font-family="sans-serif">不分条，当成整块刚体转：F_s = c_u L R / (W d)</text>
+
+  <rect x="334" y="132" width="274" height="48" rx="5" fill="#FEEBC8" stroke="#B85D19"/>
+  <text x="344" y="149" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">2. 瑞典条分法（忽略全部条间力）</text>
+  <text x="344" y="167" font-size="10" fill="#13202C" font-family="sans-serif">手算最常考！因不计条间力，结果偏小约 10%（偏安全）</text>
+
+  <rect x="334" y="188" width="274" height="48" rx="5" fill="#DBEAFE" stroke="#1B4FD8"/>
+  <text x="344" y="205" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">3. 简化毕肖普法（只忽略条间竖向剪力）</text>
+  <text x="344" y="223" font-size="10" fill="#13202C" font-family="sans-serif">圆弧滑面，计水平条间力，需迭代试算，精度高</text>
+
+  <rect x="334" y="244" width="274" height="48" rx="5" fill="#CCFBF1" stroke="#0F766E"/>
+  <text x="344" y="261" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">4. 简布法 Janbu（任意非圆弧滑裂面！）</text>
+  <text x="344" y="279" font-size="10" fill="#13202C" font-family="sans-serif">假设推力线位置，专治有软弱夹层的复杂边坡</text>
+</svg>

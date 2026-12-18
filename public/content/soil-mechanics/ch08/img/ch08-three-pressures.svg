@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-g8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第8章 图解：三种土压力（墙往哪动？）&amp; 朗肯大题 4 步拆图流水线</text>
+  <line x1="20" y1="34" x2="620" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Three Earth Pressures -->
+  <rect x="20" y="46" width="332" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="32" y="66" font-size="12" font-weight="bold" fill="#13202C" font-family="sans-serif">① 一张图记住 E_a &lt; E_0 &lt; E_p（看挡土墙往哪边动！）</text>
+
+  <!-- Active -->
+  <rect x="32" y="78" width="98" height="128" rx="6" fill="#ECFDF5" stroke="#0F766E"/>
+  <text x="81" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">主动 E_a（最小）</text>
+  <rect x="46" y="106" width="16" height="58" fill="#94A3B8" stroke="#13202C"/>
+  <rect x="62" y="106" width="54" height="58" fill="#FEEBC8"/>
+  <line x1="62" y1="164" x2="108" y2="106" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <line x1="46" y1="134" x2="34" y2="134" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-g8)"/>
+  <text x="81" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">← 墙背离土躲开</text>
+  <text x="81" y="195" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">滑面角 45°+φ/2</text>
+
+  <!-- At Rest -->
+  <rect x="137" y="78" width="98" height="128" rx="6" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="186" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#13202C" font-family="sans-serif">静止 E_0（居中）</text>
+  <rect x="151" y="106" width="16" height="58" fill="#94A3B8" stroke="#13202C"/>
+  <rect x="167" y="106" width="54" height="58" fill="#F1F5F9"/>
+  <text x="186" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569" font-family="sans-serif">Δ = 0</text>
+  <text x="186" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">墙纹丝不动</text>
+  <text x="186" y="195" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">K₀ ≈ 1 - sinφ'</text>
+
+  <!-- Passive -->
+  <rect x="242" y="78" width="98" height="128" rx="6" fill="#FEEBC8" stroke="#B85D19"/>
+  <text x="291" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">被动 E_p（最大）</text>
+  <rect x="256" y="106" width="16" height="58" fill="#94A3B8" stroke="#13202C"/>
+  <rect x="272" y="106" width="54" height="58" fill="#DBEAFE"/>
+  <line x1="272" y1="164" x2="324" y2="128" stroke="#B85D19" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <line x1="246" y1="134" x2="258" y2="134" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-o8)"/>
+  <text x="291" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">墙硬挤填土 →</text>
+  <text x="291" y="195" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">滑面角 45°-φ/2</text>
+
+  <!-- Key takeaways -->
+  <rect x="32" y="216" width="308" height="78" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="42" y="234" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">必背大小与位移口诀：</text>
+  <text x="42" y="252" font-size="10" fill="#13202C" font-family="sans-serif">• 大小排序：E_a &lt; E_0 &lt; E_p（主动最小、被动最大！）</text>
+  <text x="42" y="268" font-size="10" fill="#13202C" font-family="sans-serif">• 所需位移：Δ_a ≪ Δ_p（推出被动土压力需要极大位移）</text>
+  <text x="42" y="284" font-size="10" fill="#B85D19" font-family="sans-serif">• 系数互倒：K_a = tan²(45°-φ/2)，K_p = 1/K_a</text>
+
+  <!-- Right: 4-step pipeline for Rankine complex calculation -->
+  <rect x="364" y="46" width="256" height="258" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="376" y="66" font-size="12" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 朗肯大题 4 步拿满分流水线</text>
+
+  <rect x="376" y="78" width="232" height="46" rx="5" fill="#FFFFFF" stroke="#1B4FD8"/>
+  <text x="386" y="95" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">第1步：每层各算 K_a 与 2c√K_a</text>
+  <text x="386" y="113" font-size="10" fill="#475569" font-family="sans-serif">砂土 c=0 省掉后半项；黏土别忘开根号</text>
+
+  <rect x="376" y="132" width="232" height="48" rx="5" fill="#FFFFFF" stroke="#0F766E"/>
+  <text x="386" y="149" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">第2步：先算竖向有效应力 σ_vz'</text>
+  <text x="386" y="167" font-size="10" fill="#475569" font-family="sans-serif">全程加超载 q；水上用 γ，水下用 γ'!</text>
+
+  <rect x="376" y="188" width="232" height="48" rx="5" fill="#FFFFFF" stroke="#B85D19"/>
+  <text x="386" y="205" font-size="11" font-weight="bold" fill="#B85D19" font-family="sans-serif">第3步：套 σ_a = σ_vz' K_a - 2c√K_a</text>
+  <text x="386" y="223" font-size="10" fill="#475569" font-family="sans-serif">土层分界算上下两值；算成负值算 z₀ 舍弃！</text>
+
+  <rect x="376" y="244" width="232" height="48" rx="5" fill="#DBEAFE" stroke="#1B4FD8"/>
+  <text x="386" y="261" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">第4步：水土分算再加静水压力 σ_w</text>
+  <text x="386" y="279" font-size="10" fill="#13202C" font-family="sans-serif">画三角形/梯形求面积和 = E；对墙底取矩求 y</text>
+</svg>
