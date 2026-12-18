@@ -1,4 +1,5 @@
 <script setup>
+import MechanicsSymbols from '../components/MechanicsSymbols.vue'
 import { computed, toRefs } from 'vue'
 import { renderMarkdown, renderInline, resolveAssetPath } from '../lib/markdown'
 import { store, toggleStar } from '../lib/storage'
@@ -168,6 +169,7 @@ function handleStar() {
       </button>
     </header>
 
+    <MechanicsSymbols v-if="question.courseId==='structural-mechanics'" :key="question.id" :chapter="question.chapterId"/>
     <div class="q-stem md-body" v-html="renderMarkdown(question.stem, question.courseId, question.chapterId)" />
 
     <div v-if="imageUrl" class="q-img-wrap">
@@ -469,6 +471,11 @@ function handleStar() {
   background: var(--surface);
   color: var(--ink);
   font-size: 15px;
+}
+
+.step-card .md-body, .step-title {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .step-card {

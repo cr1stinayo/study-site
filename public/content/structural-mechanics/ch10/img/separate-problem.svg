@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 103" font-family="sans-serif" font-size="13" fill="#173b4a" text-anchor="middle">
+<rect width="360" height="103" fill="white"/>
+<path d="M30 60H330" fill="none" stroke="#173b4a" stroke-width="2"/><path d="M30 60l-8 11h16z" fill="none" stroke="#173b4a" stroke-width="2"/><path d="M330 60l-8 11h16z" fill="none" stroke="#173b4a" stroke-width="2"/><circle cx="180" cy="60" r="6" fill="#ad3722"/><text x="180" y="43">100 kg</text><path d="M105 30v27l-5-7m5 7 5-7" fill="none" stroke="#ad3722" stroke-width="2"/><text x="105" y="22">240 sin(5t) N</text><text x="105" y="88">1 m</text><text x="180" y="88">2 m</text><text x="330" y="88">4 m</text><text x="30" y="88">0</text>
+</svg>

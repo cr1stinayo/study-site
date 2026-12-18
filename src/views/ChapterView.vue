@@ -1,4 +1,5 @@
 <script setup>
+import MechanicsSymbols from '../components/MechanicsSymbols.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { loadChapterCards, loadChapterNotes, loadChapterQuestions, loadCourse } from '../lib/content'
@@ -206,6 +207,7 @@ function startCards(mode) {
         </div>
       </section>
 
+      <MechanicsSymbols v-if="courseId==='structural-mechanics'" :chapter="chapterId"/>
       <article v-if="notesRaw" class="card md-body" v-html="notesHtml" @click="handleNotesClick" />
       <div v-else class="card muted">本章暂无笔记。</div>
     </template>

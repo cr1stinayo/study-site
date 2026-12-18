@@ -10,6 +10,11 @@ const route = useRoute()
 const router = useRouter()
 const courseId = computed(() => route.params.courseId)
 
+const lastLesson = ref(1)
+try {
+  const n = Number(localStorage.getItem('sm:last'))
+  if (Number.isInteger(n) && n >= 1 && n <= 7) lastLesson.value = n
+} catch { /* First lesson is available without storage. */ }
 const loading = ref(true)
 const courseData = ref(null)
 const courseMeta = ref(null)
@@ -62,6 +67,13 @@ const practiceQuery = computed(() => review.value
     <div v-if="loading" class="card muted">正在加载课程章节...</div>
 
     <template v-else-if="courseData">
+      <section v-if="courseId === 'structural-mechanics'" class="card stack-sm fast">
+        <h2 class="section-title">从看懂图到写出计算题</h2>
+        <div class="small">7 讲走完提纲的 5 类计算题。每讲有图、卷面步骤和一道随堂题，26 个概念随用随查。</div>
+        <router-link class="btn btn-primary" :to="'/mechanics/'+lastLesson">
+          {{lastLesson === 1 ? '从一辆车过桥开始' : '继续第 '+lastLesson+' 讲'}}
+        </router-link>
+      </section>
       <CourseReview v-if="review" :course-id="courseId" :review="review" />
 
       <section class="card stack-sm">
@@ -156,6 +168,7 @@ const practiceQuery = computed(() => review.value
 </template>
 
 <style scoped>
+.fast { background: var(--hero-background); }
 .action-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;

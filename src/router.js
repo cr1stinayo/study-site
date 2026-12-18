@@ -16,6 +16,7 @@ const router = createRouter({
     return { top: 0 }
   },
   routes: [
+    { path: '/mechanics/:no?', component: () => import('./views/MechanicsView.vue'), meta: { hideNav: true } },
     { path: '/', component: HomeView },
     { path: '/courses', component: CoursesView },
     { path: '/c/:courseId', component: CourseDetailView },

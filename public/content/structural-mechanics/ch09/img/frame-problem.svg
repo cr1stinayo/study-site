@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" font-family="sans-serif" font-size="13" fill="#173b4a" text-anchor="middle">
+<rect width="360" height="150" fill="white"/>
+<path d="M95 137V55H265V137" fill="none" stroke="#173b4a" stroke-width="2"/><path d="M80 137h30m-27 0-6 6m13-6-6 6m13-6-6 6m13-6-6 6" fill="none" stroke="#173b4a" stroke-width="2"/><path d="M250 137h30m-27 0-6 6m13-6-6 6m13-6-6 6m13-6-6 6" fill="none" stroke="#173b4a" stroke-width="2"/><path d="M180 25v27l-5-7m5 7 5-7" fill="none" stroke="#ad3722" stroke-width="2"/><path d="M53 96H91l-6-5m6 5-6 5" fill="none" stroke="#ad3722" stroke-width="2"/><text x="180" y="20">Fₚ</text><text x="39" y="100">Fₚ</text><text x="77" y="142">A</text><text x="80" y="50">B</text><text x="290" y="49">C 铰</text><text x="287" y="142">D</text><circle cx="265" cy="55" r="5" stroke="#173b4a" stroke-width="2" fill="white"/>
+</svg>
