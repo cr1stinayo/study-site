@@ -48,7 +48,7 @@
     "difficulty": 2,
     "source": "讲义第10章 例10.5",
     "stem": "如图所示单自由度门式刚架，横梁刚度 $EI_{\\text{梁}}=\\infty$、质量为 $m$，两根等高柱高度均为 $h$、抗弯刚度均为 $EI$，其中左柱底端固定、右柱底端铰接（不计柱质量和轴向变形），则该刚架的水平自振圆频率 $\\omega$ 为（ ）",
-    "image": "img/ch10-sdof.svg",
+    "image": "img/hinge-problem.svg",
     "options": [
       "A. $\\sqrt{\\dfrac{24EI}{mh^3}}$",
       "B. $\\sqrt{\\dfrac{15EI}{mh^3}}$",
@@ -166,7 +166,7 @@
     "difficulty": 1,
     "source": "讲义第10章 10.4.2",
     "stem": "某两层剪切型刚架（横梁 $EI=\\infty$），第一层（底层）层间侧移刚度为 $k_1 = 40\\,\\text{kN/mm}$，第二层（顶层）层间侧移刚度为 $k_2 = 20\\,\\text{kN/mm}$，则其整体刚度矩阵 $[K]$ 为（ ）",
-    "image": "img/ch10-2dof.svg",
+    "image": "img/floors-problem.svg",
     "options": [
       "A. $\\begin{bmatrix} 40 & -20 \\\\ -20 & 20 \\end{bmatrix}\\,\\text{kN/mm}$",
       "B. $\\begin{bmatrix} 60 & -20 \\\\ -20 & 20 \\end{bmatrix}\\,\\text{kN/mm}$",
@@ -242,7 +242,7 @@
     "outlineRef": "提纲一-20",
     "difficulty": 2,
     "source": "结构动力计算·柔度法练习",
-    "image": "img/ch10-frames-beams.svg",
+    "image": "img/angle-problem.svg",
     "stem": "一 L 形刚架的柱脚固定，竖柱高 $l$，柱顶刚接一根长 $l$ 的水平悬臂。两杆抗弯刚度均为 $EI$，自由端集中质量为 $m$。仅考虑集中质量的竖向振动与杆件弯曲变形，忽略杆件自重、轴向和剪切变形。用柔度法求无阻尼自振圆频率 $\\omega$ 和周期 $T$。",
     "steps": [
       {
@@ -272,11 +272,11 @@
     "difficulty": 3,
     "source": "习题答案第10章 第17题",
     "stem": "如图所示两层剪切型刚架（横梁 $EI=\\infty$），楼面集中质量分别为 $m_1 = 120\\times 10^3\\,\\text{kg}$，$m_2 = 100\\times 10^3\\,\\text{kg}$；层间侧移刚度已算得 $k_1 = 30\\times 10^6\\,\\text{N/m}$，$k_2 = 21\\times 10^6\\,\\text{N/m}$。试求：\n（1）刚度矩阵 $[K]$；\n（2）两阶自振频率 $\\omega_1, \\omega_2$；\n（3）两阶主振型并验证主振型的正交性。",
-    "image": "img/ch10-2dof.svg",
+    "image": "img/floors-problem.svg",
     "steps": [
       {
         "title": "① 形成刚度矩阵 $[K]$ 与质量矩阵 $[M]$",
-        "content": "$$k_{11} = k_1 + k_2 = (30 + 21)\\times 10^6 = 51\\times 10^6\\,\\text{N/m}$$\n$$k_{12} = k_{21} = -k_2 = -21\\times 10^6\\,\\text{N/m}, \\qquad k_{22} = k_2 = 21\\times 10^6\\,\\text{N/m}$$"
+        "content": "$$k_{11} = k_1 + k_2 = (30 + 21)\\times 10^6 = 51\\times 10^6\\,\\text{N/m}$$\n$$k_{12} = k_{21} = -k_2 = -21\\times 10^6\\,\\text{N/m}, \\qquad k_{22} = k_2 = 21\\times 10^6\\,\\text{N/m}$$\n质量矩阵取两层质量放在主对角，其他位置为 0。"
       },
       {
         "title": "② 列频率方程并求解 $\\omega_1, \\omega_2$",
@@ -284,7 +284,7 @@
       },
       {
         "title": "③ 求主振型并验证正交性",
-        "content": "取 $A_{11}=1,\\; A_{12}=1$，由 $(k_{11}-m_1\\omega_i^2)A_{1i} + k_{12}A_{2i} = 0$ 得：\n- 第一振型：$A_{21} = -\\dfrac{k_{11}-m_1\\omega_1^2}{k_{12}} = -\\dfrac{51\\times 10^6 - 120\\times 10^3\\times 97.71}{-21\\times 10^6} = 1.870 \\implies \\{A\\}_1 = \\begin{bmatrix} 1 \\\\ 1.870 \\end{bmatrix}$\n- 第二振型：$A_{22} = -\\dfrac{51\\times 10^6 - 120\\times 10^3\\times 537.29}{-21\\times 10^6} = -0.6417 \\implies \\{A\\}_2 = \\begin{bmatrix} 1 \\\\ -0.6417 \\end{bmatrix}$\n- **正交性验算**：\n$$m_1 A_{11} A_{12} + m_2 A_{21} A_{22} = 120\\times 10^3\\times 1\\times 1 + 100\\times 10^3\\times 1.870\\times(-0.6417) = 120\\times 10^3 - 120.0\\times 10^3 \\approx 0$$"
+        "content": "取 $A_{11}=1,\\; A_{12}=1$，由 $(k_{11}-m_1\\omega_i^2)A_{1i} + k_{12}A_{2i} = 0$ 得：\n- 第一振型：$A_{21} = -\\dfrac{k_{11}-m_1\\omega_1^2}{k_{12}} = -\\dfrac{51\\times 10^6 - 120\\times 10^3\\times 97.71}{-21\\times 10^6} = 1.870 \\implies \\{A\\}_1 = \\begin{bmatrix} 1 \\\\ 1.870 \\end{bmatrix}$\n- 第二振型：$A_{22} = -\\dfrac{51\\times 10^6 - 120\\times 10^3\\times 537.29}{-21\\times 10^6} = -0.6417 \\implies \\{A\\}_2 = \\begin{bmatrix} 1 \\\\ -0.6417 \\end{bmatrix}$\n- **正交性验算**：\n$$m_1 A_{11} A_{12} + m_2 A_{21} A_{22} = 120\\times 10^3\\times 1\\times 1 + 100\\times 10^3\\times 1.870\\times(-0.6417) = 120\\times 10^3 - 120.0\\times 10^3 \\approx 0$$\n\n![解题对照图](img/ch10-2dof.svg)"
       }
     ],
     "answer": "$\\omega_1 = 9.885\\,\\text{s}^{-1}$，$\\omega_2 = 23.18\\,\\text{s}^{-1}$；$\\{A\\}_1=[1, 1.870]^T$，$\\{A\\}_2=[1, -0.6417]^T$，满足第一正交性。",
@@ -299,8 +299,8 @@
     ],
     "outlineRef": "提纲二-5",
     "difficulty": 3,
-    "source": "习题答案第10章 第12题（等截面简支梁对称两质点模型）",
-    "stem": "一等截面简支梁在对称两点处各放置一个集中质量 $m_1=m_2=m$，已算得柔度系数 $\\delta_{11}=\\delta_{22}=4a$，$\\delta_{12}=\\delta_{21}=a$（其中 $a=\\dfrac{l^3}{6EI}$）。试用柔度法求该体系的两阶自振频率及主振型，并验证主振型的正交性。",
+    "source": "配套变式 · 已知对称柔度矩阵",
+    "stem": "某对称体系在对称两点各放置一个集中质量 $m_1=m_2=m$，已算得柔度系数 $\\delta_{11}=\\delta_{22}=4a$，$\\delta_{12}=\\delta_{21}=a$（其中 $l$ 为参考长度， $a=\\dfrac{l^3}{6EI}$）。试用柔度法求该体系的两阶自振频率及主振型，并验证主振型的正交性。",
     "steps": [
       {
         "title": "① 列柔度法频率方程（对称性简捷求法）",
@@ -505,5 +505,63 @@
     ],
     "answer": "$A=5F_0L^3/(36EI)$，$|M_{\\max}|=29F_0L/48$。",
     "explanation": "先把动力系数用于质点位移。跨中荷载和端部惯性力的力臂不同，固定端动弯矩要把二者分别计入。"
+  },
+  {
+    "id": "sm-ch10-026",
+    "type": "calc",
+    "outlineRef": "提纲二-4",
+    "tags": [
+      "受迫振动",
+      "一般算法"
+    ],
+    "difficulty": 2,
+    "source": "配套变式 · 外力与质量错位",
+    "stem": "4 m 简支梁只计跨中的 100 kg 集中质量，跨中竖向刚度 10000 N/m。距左支座 1 m 处作用竖向力 $240\\sin(5t)$ N，已知 240 N 静力使跨中下移 16.5 mm。忽略阻尼，求跨中稳态位移和弯矩幅值。",
+    "steps": [
+      {
+        "title": "先看力的位置",
+        "content": "质量在距左端 2 m 处，外力在 1 m 处。用一般算法。自振圆频率 $\\omega=\\sqrt{10000/100}=10$ rad/s，外力圆频率 $\\theta=5$ rad/s。"
+      },
+      {
+        "title": "算跨中位移，放回惯性力",
+        "content": "动力系数 $\\mu=1/(1-0.5^2)=4/3$。跨中位移系数 $A=0.0165×4/3=0.022$ m。跨中惯性力系数 $m\\theta^2A=100×25×0.022=55$ N。"
+      },
+      {
+        "title": "两力共同作用，按静力求内力",
+        "content": "对右端取矩，左反力为 $(240×3+55×2)/4=207.5$ N。取左半梁，跨中弯矩幅值 $|207.5×2-240×1|=175$ N·m。"
+      }
+    ],
+    "answer": "22 mm，175 N·m。",
+    "explanation": "静弯矩为 120 N·m，直接乘 4/3 会算成 160 N·m，错在把两个不同位置的力合在了一起。",
+    "image": "img/separate-problem.svg"
+  },
+  {
+    "id": "sm-ch10-027",
+    "type": "calc",
+    "tags": [
+      "受迫振动",
+      "比例算法"
+    ],
+    "outlineRef": "提纲二-4",
+    "difficulty": 2,
+    "source": "习题答案第10章 第10题",
+    "stem": "一横梁刚度视为无限大的对称门式刚架，两根柱等高等刚度，柱高均为 $4\\,\\text{m}$，柱脚固定，横梁约束柱顶转角。横梁处集中重量 $W=10\\,\\text{kN}$，体系总侧移刚度 $k=1.02\\times10^4\\,\\text{kN/m}$，按重力加速度 $g=9.8$ 计算，无阻尼自振圆频率近似取 $\\omega=100\\,\\text{s}^{-1}$。马达转速 $500\\,\\text{r/min}$，对横梁施加水平简谐力，幅值 $2\\,\\text{kN}$。求稳态位移动力系数、振幅及柱端最大动弯矩。",
+    "steps": [
+      {
+        "title": "① 计算荷载圆频率 $\\theta$ 与动力系数 $\\mu$",
+        "content": "$$\\theta = \\frac{2\\pi n}{60} = \\frac{2\\pi \\times 500}{60} = 52.36\\,\\text{s}^{-1}$$\n$$\\mu = \\frac{1}{1 - (\\theta/\\omega)^2} = \\frac{1}{1 - (52.36/100)^2} = 1.378$$"
+      },
+      {
+        "title": "② 求稳态振幅 $y_{\\max}$（比例算法）",
+        "content": "动力荷载 $F_P\\sin\\theta t$ 直接作用在质点（刚性横梁）上，先求静位移 $y_{\\text{st}} = \\dfrac{F_P}{k}$，再乘以 $|\\mu|$：\n$$y_{\\max} = |\\mu|\\frac{F_P}{k} = 1.378\\times\\frac{2}{1.02\\times 10^4} = 2.702\\times 10^{-4}\\,\\text{m} = 0.27\\,\\text{mm}$$"
+      },
+      {
+        "title": "③ 求柱端最大动弯矩 $M_{\\max}$（比例算法）",
+        "content": "水平静荷载 $F_P=2\\,\\text{kN}$ 作用下两等高固支柱（柱高 $h=4\\,\\text{m}$）各分担剪力 $F_Q = F_P/2 = 1\\,\\text{kN}$，柱反弯点在柱高一半（$2\\,\\text{m}$）处，静弯矩 $M_{\\text{st}} = 1\\times 2 = 2\\,\\text{kN}\\cdot\\text{m}$。\n直接按比例算法放大：\n$$M_{\\max} = |\\mu| M_{\\text{st}} = 1.378 \\times 2 = 2.756\\,\\text{kN}\\cdot\\text{m}$$"
+      }
+    ],
+    "answer": "$\\mu = 1.378$，$y_{\\max} = 0.27\\,\\text{mm}$，$M_{\\max} = 2.756\\,\\text{kN}\\cdot\\text{m}$。",
+    "explanation": "刚性横梁的水平集中动力荷载与惯性力作用线一致。在本题假定下，可以用位移动力系数的绝对值放大相应静内力。",
+    "image": "img/motor-problem.svg"
   }
 ]

@@ -1,24 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 174" role="img" aria-labelledby="title">
-  <title id="title">第 8.7 题，错列平行弦桁架</title>
-  <rect width="600" height="174" fill="#fff"/>
-  <g fill="none" stroke="#243548" stroke-width="2" stroke-linejoin="round">
-    <path d="M54 40H540V112H54V40 M54 112l81-72 81 72 81-72 81 72 81-72 81 72"/>
-    <path d="M54 112l-11 16h22z M540 112l-11 15h22z M40 129h28 M527 132h26"/>
-    <path d="M54 142v16m486-16v16M54 150h486 M553 40h21m-21 72h21 M565 40v27m0 21v24" stroke="#68798a" stroke-width="1"/>
-    <path d="M216 112h162" stroke="#a54f1a" stroke-width="4"/>
-    <path d="M216 112l81-72" stroke="#1b4fd8" stroke-width="4"/>
-  </g>
-  <g fill="#fff" stroke="#243548" stroke-width="1.5">
-    <circle cx="54" cy="40" r="3"/><circle cx="135" cy="40" r="3"/><circle cx="297" cy="40" r="3"/>
-    <circle cx="459" cy="40" r="3"/><circle cx="540" cy="40" r="3"/><circle cx="54" cy="112" r="3"/>
-    <circle cx="216" cy="112" r="3"/><circle cx="378" cy="112" r="3"/><circle cx="540" cy="112" r="3"/>
-  </g>
-  <g fill="#243548" text-anchor="middle" font-family="sans-serif" font-size="13">
-    <text x="42" y="112">A</text><text x="553" y="112">B</text>
-    <text x="135" y="31">C</text><text x="297" y="31">D</text>
-    <text x="216" y="129">E</text><text x="378" y="129">F</text>
-    <text x="297" y="143" fill="#a54f1a" font-weight="bold">1</text>
-    <text x="271" y="83" fill="#1b4fd8" font-weight="bold">2</text>
-    <text x="297" y="166">18 m</text><text x="565" y="82">4 m</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" font-family="sans-serif" font-size="13" fill="#153b4b" text-anchor="middle">
+<rect width="400" height="470" fill="white"/>
+<text x="200" y="20">跨度 18 m · 每格 3 m · 高 4 m · 拉力为正</text>
+<path d="M38 115V43H362V115H38L92 43 146 115 200 43 254 115 308 43 362 115M38 115l-8 11h16zM362 115l-8 11h16z" stroke="#153b4b" stroke-width="2" fill="none"/>
+<path d="M146 115H254M146 115L200 43" stroke="#ae4323" stroke-width="4"/>
+<text x="92" y="38">C</text><text x="200" y="38">D</text><text x="38" y="141">A</text><text x="146" y="132">E</text><text x="254" y="132">F</text><text x="362" y="141">B</text>
+<g fill="#ae4323" font-size="17"><text x="200" y="110">①</text><text x="158" y="75">②</text></g>
+<path d="M92 45V444M146 133V444M200 45V444M254 133V444" stroke="#92afb3" stroke-dasharray="3 5"/>
+<path d="M38 220H362M38 295H362M38 365H362M38 434H362" stroke="#597484"/>
+<g fill="none" stroke-width="2.5"><path d="M38 220L200 166 362 220M38 365L92 350 200 410 362 365" stroke="#126753"/><path d="M38 295L146 259H254L362 295M38 434L146 404 254 464 362 434" stroke="#963f1e"/></g>
+<g text-anchor="start"><text x="26" y="175">① 上弦承载</text><text x="26" y="250">① 下弦承载</text><text x="26" y="326">② 上弦承载</text><text x="26" y="396">② 下弦承载</text></g>
+<text x="200" y="160">9/8</text><text x="200" y="253">3/4</text><text x="92" y="344">5/24</text><text x="224" y="424">−5/8</text><text x="146" y="398">5/12</text><text x="288" y="465">−5/12</text></svg>

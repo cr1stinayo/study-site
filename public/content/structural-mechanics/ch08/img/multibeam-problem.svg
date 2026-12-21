@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 80" font-family="sans-serif" text-anchor="middle" font-size="14" fill="#153b4b">
+<rect width="390" height="290" fill="white"/>
+<text x="195" y="19">多跨静定梁 · C 为内铰 · 正值画在上方</text>
+<path stroke="#153b4b" stroke-width="3" d="M27 52H363"/>
+<path d="M27 52l-8 11h16zM139 52l-8 11h16zM251 52l-8 11h16z" fill="#153b4b"/>
+<circle cx="195" cy="52" r="5" fill="white" stroke="#153b4b"/>
+<text x="27" y="44">A</text><text x="139" y="44">B</text><text x="195" y="42">C</text><text x="251" y="44">D</text><text x="363" y="44">E</text>
+<text x="83" y="75">4 m</text><text x="167" y="75">2 m</text><text x="223" y="75">2 m</text><text x="307" y="75">4 m</text>
+</svg>

@@ -74,6 +74,16 @@ async function buildQueue() {
     }
   }
 
+  if (course === 'structural-mechanics' && route.query.lesson) {
+    const { pick, point } = route.query
+    if (point) {
+      pool = pool.filter(q => q.outlineRef?.startsWith('提纲一-') &&
+        q.outlineRef.split('-')[1].split(',').includes(String(point)))
+    } else if (pick) {
+      const ids = String(pick).split(',')
+      pool = ids.map(id => pool.find(q => q.id === id)).filter(Boolean)
+    }
+  }
   if (type && type !== 'all') {
     pool = pool.filter((q) => q.type === type)
   }
@@ -121,6 +131,9 @@ const currentAttempt = computed(() => attempts.value[currentIdx.value])
 const skippedCount = computed(() => queue.value.length - sessionStats.value.correct - sessionStats.value.wrong - sessionStats.value.vague)
 const chapterDestination = computed(() => {
   const { course, chapter } = route.query
+  if (course === 'structural-mechanics' && route.query.lesson) {
+    return { path: '/mechanics/' + route.query.lesson, backToLesson: true }
+  }
   if (route.query.review && course) return { path: `/c/${course}` }
   const index = courseChapters.value.findIndex((item) => item.id === chapter)
   if (index < 0) return null
@@ -261,7 +274,7 @@ async function restartWrongPractice() {
           :to="{ path: chapterDestination.path, query: chapterDestination.query }"
           class="btn btn-primary btn-block chapter-next"
         >
-          <span>{{ chapterDestination.title ? '进入下一章' : '返回课程目录' }}</span>
+          <span>{{ chapterDestination.backToLesson ? '回到本讲' : chapterDestination.title ? '进入下一章' : '返回课程目录' }}</span>
           <span v-if="chapterDestination.title" class="small">{{ chapterDestination.title }}</span>
         </router-link>
         <button type="button" class="btn btn-block" :class="chapterDestination ? 'btn-secondary' : 'btn-primary'" @click="buildQueue">

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" font-family="sans-serif" font-size="13" fill="#173b4a" text-anchor="middle">
+<rect width="360" height="150" fill="white"/>
+<path d="M110 125V40H250" fill="none" stroke="#173b4a" stroke-width="2"/><path d="M95 125h30m-27 0-6 6m13-6-6 6m13-6-6 6m13-6-6 6" fill="none" stroke="#173b4a" stroke-width="2"/><circle cx="250" cy="40" r="6" fill="#ad3722"/><text x="250" y="26">m</text><text x="180" y="30">l</text><text x="92" y="90">l</text><text x="185" y="83">EI</text>
+</svg>

@@ -19,8 +19,8 @@
     <line x1="8" y1="46" x2="40" y2="46" stroke="#C93B2B" stroke-width="2"/>
     <polygon points="44,46 35,42 35,50" fill="#C93B2B"/>
     <text x="10" y="36" font-size="11" fill="#C93B2B">F_P sin θt</text>
-    <text x="20" y="106" font-size="11" fill="#1B4FD8">k1=12i/h³</text>
-    <text x="136" y="106" font-size="11" fill="#B85D19">k2=3i/h³</text>
+    <text x="20" y="106" font-size="11" fill="#1B4FD8">k1=12EI/h³</text>
+    <text x="136" y="106" font-size="11" fill="#B85D19">k2=3EI/h³</text>
     <text x="120" y="184" font-size="12" fill="#13202C" text-anchor="middle" font-weight="bold">总侧移刚度 k = k1 + k2</text>
     <text x="120" y="204" font-size="12" fill="#1B4FD8" text-anchor="middle">ω = √(k / m)</text>
   </g>

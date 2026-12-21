@@ -26,7 +26,6 @@ const items = computed(() =>
     const examDate = getExamDate(meta)
     return {
       ...meta,
-      examInfo: full?.examInfo || '',
       chaptersCount: chapters.length,
       totalQ,
       totalC,
@@ -45,48 +44,26 @@ const items = computed(() =>
 
     <div v-if="loading" class="card muted">加载中...</div>
 
-    <div v-else class="stack-sm">
-      <div v-for="c in items" :key="c.id" class="card stack-sm">
-        <div class="row-between">
-          <div class="row" style="gap: 12px;">
-            <div class="course-icon" :style="{ backgroundColor: `${c.color}18`, color: c.color }">
-              {{ c.icon || '📘' }}
-            </div>
-            <div>
-              <div style="font-size: 17px; font-weight: 700;">{{ c.name }}</div>
-              <div class="small muted tabular">
-                {{ c.chaptersCount }} 章 · {{ c.totalQ }} 题 · {{ c.totalC }} 卡
-                <template v-if="c.daysLeft !== null"> · 距考试 {{ c.daysLeft }} 天</template>
-              </div>
-            </div>
-          </div>
-          <ProgressRing :value="c.mastery" :color="c.color || 'var(--accent)'" :size="50" :stroke="5" />
-        </div>
-
-        <div v-if="c.examInfo" class="small muted">{{ c.examInfo }}</div>
-
-        <div class="row" style="gap: 8px;">
-          <router-link :to="`/c/${c.id}`" class="btn btn-primary btn-sm" style="flex: 1;">
-            进入章节学习
-          </router-link>
-          <router-link :to="`/exam/${c.id}`" class="btn btn-secondary btn-sm">
-            {{ c.id === 'advanced-math' ? '模拟考试' : '基础自测' }}
-          </router-link>
-        </div>
+    <div v-else class="card subjects">
+      <div v-for="c in items" :key="c.id" class="subject">
+        <router-link :to="'/c/'+c.id" class="entry">
+          <ProgressRing :value="c.mastery" :size="44" :stroke="4" />
+          <span>
+            <strong>{{c.name}}</strong>
+            <span class="small muted">{{c.chaptersCount}} 章 · {{c.totalQ}} 题 · {{c.totalC}} 张卡</span>
+            <span class="small muted" v-if="c.daysLeft!==null && c.daysLeft>=0">{{c.daysLeft?'距考试 '+c.daysLeft+' 天':'今天考试'}}</span>
+          </span>
+        </router-link>
+        <router-link class="test" :to="'/exam/'+c.id" :aria-label="c.name+'自测'">{{c.id==='advanced-math'?'模考':'自测'}}</router-link>
       </div>
     </div>
   </div>
 </template>
-
 <style scoped>
-.course-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  flex-shrink: 0;
-}
+.subjects{padding-block:0}
+.subject,.entry{display:flex;align-items:center;gap:12px}
+.subject+.subject{border-top:1px solid var(--border)}
+.entry{padding:18px 0;flex:1}
+.entry>span{display:grid;gap:3px}
+.test{font-weight:600;font-size:14px;color:var(--accent);padding:12px 6px}
 </style>
