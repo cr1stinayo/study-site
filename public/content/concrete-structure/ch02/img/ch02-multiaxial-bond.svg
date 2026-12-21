@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <text x="16" y="23" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第2章 图解②：混凝土多轴强度、徐变重分布与钢筋粘结锚固速算</text>
+  <line x1="16" y1="33" x2="624" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Panel: Multiaxial + Creep/Shrinkage -->
+  <rect x="14" y="42" width="300" height="266" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="26" y="60" font-size="11.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">① 多轴强度规律 &amp; 徐变/收缩应力重分布</text>
+
+  <!-- Top-left mini card: Biaxial strength envelope -->
+  <rect x="22" y="68" width="140" height="112" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="30" y="82" font-size="9.5" font-weight="bold" fill="#13202C" font-family="sans-serif">双轴强度规律(Kupfer)</text>
+
+  <!-- Biaxial axes -->
+  <line x1="32" y1="114" x2="152" y2="114" stroke="#64748B" stroke-width="1"/>
+  <line x1="114" y1="88" x2="114" y2="174" stroke="#64748B" stroke-width="1"/>
+  <!-- Q3 Compression-Compression bulge -->
+  <path d="M 68 114 C 48 134, 52 162, 76 164 C 96 166, 108 159, 114 152 L 114 114 Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+  <!-- Q1 Tension-Tension small square -->
+  <rect x="114" y="100" width="14" height="14" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.3"/>
+  <!-- Q2 & Q4 Tension-Compression drop -->
+  <line x1="68" y1="114" x2="114" y2="100" stroke="#DC2626" stroke-width="1.5"/>
+  <line x1="114" y1="152" x2="128" y2="114" stroke="#DC2626" stroke-width="1.5"/>
+
+  <text x="64" y="138" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">压压↑</text>
+  <text x="56" y="151" font-size="8.2" fill="#0F766E" font-family="sans-serif">+16~25%</text>
+  <text x="120" y="96" font-size="8" font-weight="bold" fill="#B85D19" font-family="sans-serif">拉拉不变</text>
+  <text x="42" y="103" font-size="8.8" font-weight="bold" fill="#DC2626" font-family="sans-serif">拉压↓</text>
+  <text x="122" y="148" font-size="8.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">拉压↓</text>
+
+  <!-- Top-right mini card: Shear-Comp, Triaxial, Local Bearing -->
+  <rect x="168" y="68" width="138" height="112" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="176" y="82" font-size="9.5" font-weight="bold" fill="#13202C" font-family="sans-serif">剪压 / 三轴 / 局压</text>
+
+  <!-- Shear-compression mini curve -->
+  <line x1="178" y1="122" x2="296" y2="122" stroke="#64748B" stroke-width="1"/>
+  <line x1="202" y1="90" x2="202" y2="124" stroke="#64748B" stroke-width="1"/>
+  <path d="M 184 122 L 202 110 Q 238 92, 256 96 Q 274 100, 288 122" fill="none" stroke="#1B4FD8" stroke-width="1.8"/>
+  <circle cx="252" cy="95" r="2.5" fill="#1B4FD8"/>
+  <text x="210" y="92" font-size="8.3" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">剪压先升后降</text>
+  <text x="175" y="133" font-size="8" fill="#DC2626" font-family="sans-serif">剪拉↓</text>
+  <text x="234" y="133" font-size="8" fill="#475569" font-family="sans-serif">σ≈0.6f_c峰值</text>
+
+  <line x1="174" y1="139" x2="300" y2="139" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="175" y="152" font-size="8.6" font-weight="bold" fill="#0F766E" font-family="sans-serif">三轴：σ_1 = f_c + kσ_2</text>
+  <text x="175" y="164" font-size="8.3" fill="#475569" font-family="sans-serif">螺旋箍/侧压 → 强塑双增</text>
+  <text x="175" y="176" font-size="8.6" font-weight="bold" fill="#B85D19" font-family="sans-serif">局压：β_l = √(A_b/A_l)</text>
+
+  <!-- Bottom box: Creep & Shrinkage redistribution -->
+  <rect x="22" y="188" width="284" height="112" rx="6" fill="#FFFFFF" stroke="#B85D19" stroke-width="1.2"/>
+  <rect x="22" y="188" width="284" height="22" rx="6" fill="#FEEBC8"/>
+  <text x="32" y="203" font-size="9.6" font-weight="bold" fill="#9A3412" font-family="sans-serif">徐变 &amp; 收缩口诀（轴压柱重分布 + 预应力损失）</text>
+  <text x="30" y="224" font-size="9.1" fill="#13202C" font-family="sans-serif">• 徐变界限：σ &lt; 0.5f_c 线性；(0.75~0.8)f_c 长期破坏</text>
+  <text x="30" y="240" font-size="9.2" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">• 轴压柱持续受荷：钢筋应力 ↑ ，混凝土应力 ↓</text>
+  <text x="30" y="256" font-size="9.1" fill="#DC2626" font-family="sans-serif">• 长期受压突然卸载：钢筋受压，混凝土受拉(可开裂)</text>
+  <text x="30" y="272" font-size="9.1" fill="#475569" font-family="sans-serif">• 收缩(空气缩/水胀)：钢筋受压，混凝土受拉(干缩裂)</text>
+  <text x="30" y="288" font-size="9.2" font-weight="bold" fill="#B85D19" font-family="sans-serif">• 预应力结构：徐变与收缩均会引起预应力损失！</text>
+
+  <!-- Right Panel: Bond & Anchorage -->
+  <rect x="324" y="42" width="302" height="266" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="336" y="60" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 两种粘结应力分布 &amp; 锚固搭接速算链</text>
+
+  <!-- Top box: Two bond types -->
+  <rect x="334" y="68" width="282" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+
+  <!-- Anchorage bond -->
+  <text x="342" y="82" font-size="9" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">锚固粘结(端部传全拉力)</text>
+  <rect x="344" y="90" width="76" height="26" fill="#E2E8F0" stroke="#475569" stroke-width="1"/>
+  <rect x="356" y="100" width="90" height="6" fill="#1B4FD8"/>
+  <polygon points="446,98 455,103 446,108" fill="#DC2626"/>
+  <text x="457" y="106" font-size="9.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">T</text>
+  <!-- Single direction tau distribution -->
+  <line x1="354" y1="136" x2="422" y2="136" stroke="#64748B" stroke-width="1"/>
+  <path d="M 356 136 Q 392 117, 420 136 Z" fill="#DBEAFE" stroke="#1B4FD8" stroke-width="1.3"/>
+  <text x="388" y="146" text-anchor="middle" font-size="8.4" fill="#475569" font-family="sans-serif">τ 单向分布</text>
+
+  <!-- Divider -->
+  <line x1="474" y1="74" x2="474" y2="146" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <!-- Bond between cracks -->
+  <text x="483" y="82" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">裂缝间粘结(改善耗能)</text>
+  <rect x="494" y="90" width="96" height="26" fill="#E2E8F0" stroke="#475569" stroke-width="1"/>
+  <!-- Left & right cracks -->
+  <polyline points="494,90 491,98 495,106 492,116" fill="none" stroke="#DC2626" stroke-width="1.4"/>
+  <polyline points="590,90 593,98 589,106 592,116" fill="none" stroke="#DC2626" stroke-width="1.4"/>
+  <rect x="482" y="100" width="120" height="6" fill="#0F766E"/>
+  <!-- Antisymmetric tau wave -->
+  <line x1="494" y1="132" x2="590" y2="132" stroke="#64748B" stroke-width="1"/>
+  <path d="M 494 132 Q 518 117, 542 132 Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <path d="M 542 132 Q 566 147, 590 132 Z" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="515" y="129" font-size="8.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">+</text>
+  <text x="564" y="141" font-size="8.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">-</text>
+  <text x="542" y="147" text-anchor="middle" font-size="8.3" fill="#475569" font-family="sans-serif">正负反对称</text>
+
+  <!-- Bond mechanism footer -->
+  <line x1="340" y1="150" x2="610" y2="150" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="475" y="160" text-anchor="middle" font-size="8.9" font-weight="bold" fill="#B85D19" font-family="sans-serif">带肋钢筋主力：机械咬合力（光圆靠摩擦+微咬合）</text>
+
+  <!-- Bottom box: Anchorage & Lap Splice Cheat Card -->
+  <rect x="334" y="172" width="282" height="128" rx="6" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="1.3"/>
+  <rect x="334" y="172" width="282" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="344" y="187" font-size="9.8" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">锚固与绑扎搭接三步速算卡（必考计算链）</text>
+
+  <!-- Step 1 -->
+  <rect x="342" y="200" width="50" height="16" rx="4" fill="#1B4FD8"/>
+  <text x="367" y="211" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">①基本锚固</text>
+  <text x="398" y="212" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">l_ab = α·(f_y / f_t)·d</text>
+  <text x="344" y="226" font-size="8.7" fill="#475569" font-family="sans-serif">带肋 α=0.14 ｜ 光面 0.16 ｜ &gt;C60按C60取 f_t</text>
+
+  <!-- Step 2 -->
+  <rect x="342" y="234" width="50" height="16" rx="4" fill="#0F766E"/>
+  <text x="367" y="245" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">②受拉修正</text>
+  <text x="398" y="246" font-size="9.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">l_a = ζ_a·l_ab ≥ max(0.6l_ab, 200mm)</text>
+  <text x="344" y="260" font-size="8.4" fill="#475569" font-family="sans-serif">d&gt;25→1.10 ｜ 环氧1.25 ｜ 扰动1.10 ｜ 3d/5d→0.8/0.7</text>
+
+  <!-- Step 3 -->
+  <rect x="342" y="268" width="50" height="16" rx="4" fill="#B85D19"/>
+  <text x="367" y="279" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">③压/搭接</text>
+  <text x="398" y="280" font-size="9.3" font-weight="bold" fill="#B85D19" font-family="sans-serif">受压 ≥ 0.7l_a(禁弯钩) ｜ 搭接 l_l = ζ_l·l_a</text>
+  <text x="344" y="294" font-size="8.7" fill="#475569" font-family="sans-serif">接头面积百分率 ≤25%→1.2 ｜ 50%→1.4 ｜ 100%→1.6</text>
+</svg>

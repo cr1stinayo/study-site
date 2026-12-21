@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13202C"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="16" y="23" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第7章 图解2：剪扭混凝土三折线相关性 (β_t) 与弯剪扭钢筋叠加防错图</text>
+  <line x1="16" y1="32" x2="624" y2="32" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="296" y1="40" x2="296" y2="310" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ================= LEFT PANEL: Trilinear Vc-Tc Correlation ================= -->
+  <text x="18" y="49" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 剪扭仅混凝土相关：三折线模型</text>
+
+  <!-- Safe shaded area under trilinear curve -->
+  <polygon points="56,192 56,88 128,88 200,140 200,192" fill="#DBEAFE" fill-opacity="0.45"/>
+
+  <!-- Axes -->
+  <line x1="56" y1="192" x2="262" y2="192" stroke="#13202C" stroke-width="1.4" marker-end="url(#arr-k)"/>
+  <line x1="56" y1="192" x2="56" y2="62" stroke="#13202C" stroke-width="1.4" marker-end="url(#arr-k)"/>
+  <text x="260" y="207" font-size="9.5" font-weight="bold" fill="#13202C" text-anchor="end" font-family="sans-serif">V_c / V_c0 = 1.5 - β_t</text>
+  <text x="64" y="68" font-size="9.5" font-weight="bold" fill="#13202C" font-family="sans-serif">T_c / T_c0 = β_t</text>
+  <text x="48" y="204" font-size="9" fill="#475569" text-anchor="end" font-family="sans-serif">0</text>
+
+  <!-- Quarter circle (experimental curve) -->
+  <path d="M 56 88 A 144 104 0 0 1 200 192" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="195" y="106" font-size="8.2" fill="#64748B" font-family="sans-serif">试验1/4圆弧</text>
+
+  <!-- Guide dashed lines for 0.5 and 1.0 -->
+  <line x1="128" y1="88" x2="128" y2="192" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="56" y1="140" x2="200" y2="140" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <!-- Trilinear code curve -->
+  <polyline points="56,88 128,88 200,140 200,192" fill="none" stroke="#1B4FD8" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Corner points -->
+  <circle cx="128" cy="88" r="3.6" fill="#B85D19"/>
+  <circle cx="200" cy="140" r="3.6" fill="#B85D19"/>
+
+  <!-- Axis tick labels -->
+  <text x="50" y="91" font-size="9" font-weight="bold" fill="#1B4FD8" text-anchor="end" font-family="sans-serif">1.0</text>
+  <text x="50" y="143" font-size="9" font-weight="bold" fill="#1B4FD8" text-anchor="end" font-family="sans-serif">0.5</text>
+  <text x="128" y="204" font-size="9" font-weight="bold" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">0.5</text>
+  <text x="200" y="204" font-size="9" font-weight="bold" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">1.0</text>
+
+  <!-- Curve segment annotations -->
+  <text x="92" y="81" font-size="8.5" font-weight="bold" fill="#0F766E" text-anchor="middle" font-family="sans-serif">β_t=1.0(剪不减扭)</text>
+  <text x="166" y="128" font-size="8.8" font-weight="bold" fill="#B85D19" text-anchor="middle" font-family="sans-serif">斜线段和=1.5</text>
+  <text x="206" y="160" font-size="8.4" font-weight="bold" fill="#0F766E" font-family="sans-serif">β_t = 0.5</text>
+  <text x="206" y="172" font-size="8.2" fill="#475569" font-family="sans-serif">(扭不减剪)</text>
+  <text x="115" y="164" font-size="9.5" font-weight="bold" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">0.5 ≤ β_t ≤ 1.0</text>
+  <text x="115" y="177" font-size="8.2" fill="#475569" text-anchor="middle" font-family="sans-serif">(钢筋项V_s,T_s不相关)</text>
+
+  <!-- Left panel bottom limits box -->
+  <rect x="18" y="216" width="268" height="90" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="25" y="233" font-size="9" font-weight="bold" fill="#B85D19" font-family="sans-serif">防超筋上限：V/(bh_0) + T/(0.8W_t) ≤ 0.25β_c f_c</text>
+  <text x="25" y="250" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">免算下限：V/(bh_0) + T/W_t ≤ 0.7 f_t (按构造配)</text>
+  <line x1="25" y1="258" x2="278" y2="258" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="25" y="273" font-size="8.8" fill="#13202C" font-family="sans-serif">忽略 V：V ≤ 0.35 f_t b h_0 (集中荷载换 0.875/(λ+1))</text>
+  <text x="25" y="290" font-size="8.8" fill="#13202C" font-family="sans-serif">忽略 T：T ≤ 0.175 f_t W_t (仅按弯剪计算配筋)</text>
+  <text x="25" y="302" font-size="8" fill="#64748B" font-family="sans-serif">注：h_w/b = 6 时上限系数由 0.25 降至 0.20 (4~6 线性内插)</text>
+
+  <!-- ================= RIGHT PANEL: Rebar & Stirrup Superposition ================= -->
+  <text x="308" y="49" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 弯剪扭钢筋叠加防错神图（纵筋分层 + 4肢箍）</text>
+
+  <!-- TOP HALF: Longitudinal rebar 3-layer superposition -->
+  <text x="310" y="65" font-size="9.5" font-weight="bold" fill="#13202C" font-family="sans-serif">A. 弯扭纵筋叠加（以 3 层抗扭纵筋为例，弯扭独立计算后相加）</text>
+
+  <!-- Sec 1: Bending bars -->
+  <rect x="318" y="73" width="52" height="72" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <circle cx="328" cy="83" r="3" fill="#475569"/>
+  <circle cx="360" cy="83" r="3" fill="#475569"/>
+  <circle cx="328" cy="135" r="3.4" fill="#B85D19"/>
+  <circle cx="344" cy="135" r="3.4" fill="#B85D19"/>
+  <circle cx="360" cy="135" r="3.4" fill="#B85D19"/>
+  <text x="344" y="96" font-size="8" fill="#475569" text-anchor="middle" font-family="sans-serif">A'_s</text>
+  <text x="344" y="126" font-size="8.5" font-weight="bold" fill="#B85D19" text-anchor="middle" font-family="sans-serif">A_s</text>
+  <text x="344" y="158" font-size="8.5" fill="#475569" text-anchor="middle" font-family="sans-serif">受弯纵筋</text>
+
+  <text x="382" y="113" font-size="14" font-weight="bold" fill="#475569" text-anchor="middle" font-family="sans-serif">+</text>
+
+  <!-- Sec 2: Torsion bars (3 layers) -->
+  <rect x="394" y="73" width="52" height="72" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <circle cx="404" cy="83" r="3" fill="#1B4FD8"/>
+  <circle cx="436" cy="83" r="3" fill="#1B4FD8"/>
+  <circle cx="404" cy="109" r="3" fill="#1B4FD8"/>
+  <circle cx="436" cy="109" r="3" fill="#1B4FD8"/>
+  <circle cx="404" cy="135" r="3" fill="#1B4FD8"/>
+  <circle cx="436" cy="135" r="3" fill="#1B4FD8"/>
+  <text x="420" y="86" font-size="7.5" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">1/3</text>
+  <text x="420" y="112" font-size="7.5" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">1/3</text>
+  <text x="420" y="138" font-size="7.5" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">1/3</text>
+  <text x="420" y="158" font-size="8.5" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">受扭(每层A_stl/3)</text>
+
+  <text x="458" y="113" font-size="14" font-weight="bold" fill="#475569" text-anchor="middle" font-family="sans-serif">=</text>
+
+  <!-- Sec 3: Superposed longitudinal bars -->
+  <rect x="470" y="73" width="54" height="72" fill="#EFF6FF" stroke="#1B4FD8" stroke-width="1.8"/>
+  <circle cx="480" cy="83" r="3.2" fill="#13202C"/>
+  <circle cx="514" cy="83" r="3.2" fill="#13202C"/>
+  <circle cx="480" cy="109" r="3" fill="#1B4FD8"/>
+  <circle cx="514" cy="109" r="3" fill="#1B4FD8"/>
+  <circle cx="480" cy="135" r="3.6" fill="#B85D19"/>
+  <circle cx="497" cy="135" r="3.6" fill="#B85D19"/>
+  <circle cx="514" cy="135" r="3.6" fill="#B85D19"/>
+  <text x="497" y="158" font-size="8.5" font-weight="bold" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">纵筋叠加</text>
+
+  <!-- Layer callouts on right -->
+  <line x1="518" y1="83" x2="534" y2="83" stroke="#475569" stroke-width="1"/>
+  <text x="537" y="86" font-size="8.8" fill="#13202C" font-family="sans-serif">顶：A'_s + A_stl/3</text>
+  <line x1="518" y1="109" x2="534" y2="109" stroke="#1B4FD8" stroke-width="1"/>
+  <text x="537" y="112" font-size="8.8" fill="#1B4FD8" font-family="sans-serif">腰：A_stl / 3</text>
+  <line x1="518" y1="135" x2="534" y2="135" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="537" y="138" font-size="9" font-weight="bold" fill="#B85D19" font-family="sans-serif">底：A_s + A_stl/3</text>
+
+  <line x1="308" y1="168" x2="624" y2="168" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- BOTTOM HALF: 4-leg composite stirrup superposition -->
+  <text x="310" y="183" font-size="9.5" font-weight="bold" fill="#13202C" font-family="sans-serif">B. 剪扭箍筋叠加（以 4 肢复合箍为例，最易踩坑！）</text>
+
+  <!-- Sec 4: Shear 4-leg stirrup -->
+  <rect x="316" y="191" width="58" height="70" fill="#F8FAFC" stroke="#13202C" stroke-width="1.4"/>
+  <rect x="322" y="197" width="46" height="58" rx="2" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+  <line x1="337" y1="197" x2="337" y2="255" stroke="#0F766E" stroke-width="1.8"/>
+  <line x1="353" y1="197" x2="353" y2="255" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="345" y="274" font-size="8.4" fill="#0F766E" text-anchor="middle" font-family="sans-serif">抗剪: 4肢 (A_sv1/s)</text>
+
+  <text x="386" y="229" font-size="14" font-weight="bold" fill="#475569" text-anchor="middle" font-family="sans-serif">+</text>
+
+  <!-- Sec 5: Torsion outer hoop ONLY -->
+  <rect x="398" y="191" width="58" height="70" fill="#F8FAFC" stroke="#13202C" stroke-width="1.4"/>
+  <rect x="404" y="197" width="46" height="58" rx="2" fill="none" stroke="#1B4FD8" stroke-width="2.4"/>
+  <text x="427" y="224" font-size="8" font-weight="bold" fill="#DC2626" text-anchor="middle" font-family="sans-serif">仅外围2肢</text>
+  <text x="427" y="236" font-size="7.8" fill="#64748B" text-anchor="middle" font-family="sans-serif">内部不抗扭</text>
+  <text x="427" y="274" font-size="8.4" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">抗扭: 外箍 A_st1/s</text>
+
+  <text x="468" y="229" font-size="14" font-weight="bold" fill="#475569" text-anchor="middle" font-family="sans-serif">=</text>
+
+  <!-- Sec 6: Superposed 4-leg stirrup -->
+  <rect x="480" y="191" width="58" height="70" fill="#FFFBEB" stroke="#13202C" stroke-width="1.4"/>
+  <!-- Outer hoop (orange bold = shear + torsion) -->
+  <rect x="486" y="197" width="46" height="58" rx="2" fill="none" stroke="#B85D19" stroke-width="2.6"/>
+  <!-- Inner 2 legs (teal = shear ONLY) -->
+  <line x1="501" y1="197" x2="501" y2="255" stroke="#0F766E" stroke-width="2"/>
+  <line x1="517" y1="197" x2="517" y2="255" stroke="#0F766E" stroke-width="2"/>
+  <text x="509" y="274" font-size="8.4" font-weight="bold" fill="#B85D19" text-anchor="middle" font-family="sans-serif">4肢叠加结果</text>
+
+  <!-- Stirrup callouts on right -->
+  <line x1="532" y1="210" x2="542" y2="210" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="544" y="209" font-size="8.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">外围单肢:</text>
+  <text x="544" y="221" font-size="8.1" fill="#13202C" font-family="sans-serif">A_sv1/s + A_st1/s</text>
+
+  <line x1="517" y1="242" x2="542" y2="242" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="544" y="241" font-size="8.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">内部2肢(共):</text>
+  <text x="544" y="253" font-size="8.1" fill="#13202C" font-family="sans-serif">仅 2·A_sv1/s</text>
+
+  <!-- Bottom red warning strip -->
+  <rect x="308" y="283" width="316" height="23" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="466" y="298" font-size="9" font-weight="bold" fill="#DC2626" text-anchor="middle" font-family="sans-serif">⚠ 避坑铁律：复合箍内部肢绝不计入抗扭！仅外围封闭箍同时抗剪+抗扭</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <text x="16" y="23" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第2章 图解①：钢筋单轴拉伸与混凝土单轴受压应力-应变全曲线</text>
+  <line x1="16" y1="33" x2="624" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Panel: Steel stress-strain curve -->
+  <rect x="14" y="42" width="300" height="266" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="26" y="60" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 钢筋单轴拉伸 σ-ε 曲线（软钢 vs 硬钢）</text>
+
+  <!-- Steel Axes -->
+  <line x1="50" y1="224" x2="296" y2="224" stroke="#13202C" stroke-width="1.5"/>
+  <polygon points="296,220.5 304,224 296,227.5" fill="#13202C"/>
+  <line x1="50" y1="224" x2="50" y2="74" stroke="#13202C" stroke-width="1.5"/>
+  <polygon points="46.5,74 50,66 53.5,74" fill="#13202C"/>
+  <text x="294" y="238" font-size="10" fill="#13202C" font-family="sans-serif">ε_s</text>
+  <text x="28" y="76" font-size="10" fill="#13202C" font-family="sans-serif">σ_s</text>
+
+  <!-- Hard steel curve (no yield plateau) -->
+  <path d="M 50 224 C 66 172, 92 118, 140 94 C 166 82, 184 80, 198 82" fill="none" stroke="#B85D19" stroke-width="2"/>
+  <line x1="50" y1="118" x2="102" y2="118" stroke="#B85D19" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="102" y1="118" x2="64" y2="224" stroke="#B85D19" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <circle cx="102" cy="118" r="3" fill="#B85D19"/>
+  <text x="46" y="121" text-anchor="end" font-size="9.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">σ_0.2</text>
+  <text x="68" y="236" font-size="9" fill="#B85D19" font-family="sans-serif">0.2%</text>
+  <text x="204" y="83" font-size="9.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">硬钢(无流幅)</text>
+  <text x="204" y="96" font-size="9" fill="#B85D19" font-family="sans-serif">σ_0.2 ≈ 0.85σ_b</text>
+
+  <!-- Soft steel curve (clear yield plateau) -->
+  <path d="M 50 224 L 74 166 L 79 156 L 84 164 L 146 164 Q 186 126, 226 122 Q 252 122, 276 146" fill="none" stroke="#1B4FD8" stroke-width="2.2"/>
+  <line x1="50" y1="164" x2="84" y2="164" stroke="#1B4FD8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="46" y="167" text-anchor="end" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">f_y</text>
+
+  <circle cx="84" cy="164" r="3" fill="#1B4FD8"/>
+  <circle cx="226" cy="122" r="3" fill="#1B4FD8"/>
+  <circle cx="276" cy="146" r="2.8" fill="#475569"/>
+
+  <text x="118" y="156" text-anchor="middle" font-size="9" fill="#1B4FD8" font-family="sans-serif">屈服平台(流幅)</text>
+  <text x="90" y="179" font-size="9.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">下屈服点 B(取f_y)</text>
+  <text x="226" y="114" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">D峰值 f_u(颈缩)</text>
+  <text x="276" y="161" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">E拉断</text>
+  <text x="94" y="212" font-size="9" fill="#475569" font-family="sans-serif">软钢(有流幅)：屈服前拉压曲线几乎相同</text>
+
+  <!-- Steel constitutive models box -->
+  <rect x="24" y="245" width="280" height="53" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="33" y="261" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">钢筋 3 种简化本构模型：</text>
+  <text x="33" y="276" font-size="9.3" fill="#475569" font-family="sans-serif">• 完全弹塑性双直线(软钢常用)  • 三折线(短流幅抗震)</text>
+  <text x="33" y="290" font-size="9.3" fill="#475569" font-family="sans-serif">• 双斜线(无流幅高强钢筋/钢丝，无水平平台)</text>
+
+  <!-- Right Panel: Concrete stress-strain curve -->
+  <rect x="324" y="42" width="302" height="266" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="336" y="60" font-size="11.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">② 混凝土单轴受压全曲线与 3 种模量</text>
+
+  <!-- Concrete Axes -->
+  <line x1="360" y1="224" x2="606" y2="224" stroke="#13202C" stroke-width="1.5"/>
+  <polygon points="606,220.5 614,224 606,227.5" fill="#13202C"/>
+  <line x1="360" y1="224" x2="360" y2="74" stroke="#13202C" stroke-width="1.5"/>
+  <polygon points="356.5,74 360,66 363.5,74" fill="#13202C"/>
+  <text x="603" y="238" font-size="10" fill="#13202C" font-family="sans-serif">ε_c</text>
+  <text x="338" y="76" font-size="10" fill="#13202C" font-family="sans-serif">σ_c</text>
+
+  <!-- High-strength concrete dashed curve -->
+  <path d="M 360 224 Q 394 100, 434 86 Q 456 84, 476 184" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="444" y="81" font-size="9" font-weight="bold" fill="#DC2626" font-family="sans-serif">高强更脆(上升陡、下降更陡)</text>
+
+  <!-- Origin tangent E_c -->
+  <line x1="360" y1="224" x2="404" y2="112" stroke="#1B4FD8" stroke-width="1.3"/>
+  <text x="364" y="99" font-size="9" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">E_c原点切线</text>
+
+  <!-- Secant E'_c to C -->
+  <line x1="360" y1="224" x2="416" y2="134" stroke="#B85D19" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <text x="394" y="206" font-size="9" font-weight="bold" fill="#B85D19" font-family="sans-serif">E'_c割线</text>
+  <line x1="406" y1="196" x2="394" y2="174" stroke="#B85D19" stroke-width="0.9"/>
+
+  <!-- Tangent E''_c at C -->
+  <line x1="400" y1="152" x2="435" y2="113" stroke="#475569" stroke-width="1.3"/>
+  <text x="424" y="162" font-size="9" font-weight="bold" fill="#475569" font-family="sans-serif">E''_c切线</text>
+  <line x1="432" y1="151" x2="425" y2="127" stroke="#475569" stroke-width="0.9"/>
+
+  <!-- Normal strength concrete curve -->
+  <path d="M 360 224 Q 384 176, 416 134 Q 440 108, 468 108 Q 502 108, 536 146 Q 560 174, 594 194" fill="none" stroke="#0F766E" stroke-width="2.4"/>
+
+  <!-- Reference dashed lines for D and ε_cu -->
+  <line x1="360" y1="108" x2="468" y2="108" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="468" y1="108" x2="468" y2="224" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="536" y1="146" x2="536" y2="224" stroke="#64748B" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <text x="355" y="111" text-anchor="end" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">f_c</text>
+  <text x="468" y="236" text-anchor="middle" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">ε_0=0.002</text>
+  <text x="540" y="236" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">ε_cu=0.0033</text>
+
+  <!-- Key points A, C, D, E -->
+  <circle cx="381" cy="184" r="2.8" fill="#0F766E"/>
+  <text x="369" y="182" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">A</text>
+
+  <circle cx="416" cy="134" r="3" fill="#0F766E"/>
+  <text x="424" y="138" font-size="8.8" font-weight="bold" fill="#0F766E" font-family="sans-serif">C(压密最大)</text>
+
+  <circle cx="468" cy="108" r="3.2" fill="#0F766E"/>
+  <text x="476" y="103" font-size="9.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">D峰值(f_c)</text>
+
+  <circle cx="566" cy="176" r="3" fill="#0F766E"/>
+  <text x="548" y="164" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">E主斜裂缝</text>
+
+  <!-- Concrete summary box -->
+  <rect x="334" y="245" width="282" height="53" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="342" y="261" font-size="9.2" fill="#13202C" font-family="sans-serif">A比例极限(0.3~0.4f_c) → C体积压缩最大 → D峰值 → E斜裂</text>
+  <text x="342" y="276" font-size="9.2" fill="#475569" font-family="sans-serif">模量：E_c原点切线 ｜ E'_c=νE_c割线 ｜ E''_c切线(变小)</text>
+  <text x="342" y="290" font-size="9.2" font-weight="bold" fill="#DC2626" font-family="sans-serif">警示：混凝土非弹性材料，不可直接用 σ = E_c·ε 算高应力!</text>
+</svg>

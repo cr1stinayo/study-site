@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="18" y="23" font-family="sans-serif" font-size="13.5" font-weight="bold" fill="#13202C">第3章 正截面等效矩形应力图（单/双筋）与两类 T 形截面分解</text>
+  <line x1="18" y1="32" x2="622" y2="32" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left panel: Single / Double rectangular section equivalent stress block -->
+  <text x="166" y="49" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1B4FD8">① 矩形单/双筋等效矩形应力图</text>
+
+  <!-- Beam cross section -->
+  <rect x="46" y="68" width="72" height="162" fill="#F8FAFC" stroke="#13202C" stroke-width="1.6"/>
+  <rect x="46" y="68" width="72" height="58" fill="#DCE6FF" stroke="#1B4FD8" stroke-width="1.2"/>
+  <line x1="40" y1="126" x2="124" y2="126" stroke="#B85D19" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <!-- Top steel As' -->
+  <circle cx="62" cy="83" r="3.4" fill="#475569"/>
+  <circle cx="102" cy="83" r="3.4" fill="#475569"/>
+  <text x="122" y="86" font-family="sans-serif" font-size="9.5" fill="#475569">A_s'(a_s')</text>
+  <!-- Bottom steel As -->
+  <circle cx="60" cy="214" r="4" fill="#1B4FD8"/>
+  <circle cx="82" cy="214" r="4" fill="#1B4FD8"/>
+  <circle cx="104" cy="214" r="4" fill="#1B4FD8"/>
+  <text x="122" y="217" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#1B4FD8">A_s(a_s)</text>
+
+  <!-- Dimensions h0, b -->
+  <line x1="33" y1="68" x2="33" y2="214" stroke="#13202C" stroke-width="1.1"/>
+  <line x1="28" y1="68" x2="38" y2="68" stroke="#13202C" stroke-width="1.1"/>
+  <line x1="28" y1="214" x2="38" y2="214" stroke="#13202C" stroke-width="1.1"/>
+  <text x="27" y="145" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#13202C">h₀</text>
+  <text x="82" y="244" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#13202C">b</text>
+
+  <!-- Equivalent stress diagram -->
+  <line x1="182" y1="68" x2="182" y2="230" stroke="#13202C" stroke-width="1.4"/>
+  <rect x="182" y="68" width="52" height="58" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.5"/>
+  <text x="208" y="108" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#B85D19">α₁f_c</text>
+
+  <!-- Resultant arrows (matching courseware convention: C left, T right) -->
+  <line x1="234" y1="83" x2="189" y2="83" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <text x="239" y="86" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#475569">f_y' A_s'</text>
+
+  <line x1="234" y1="100" x2="189" y2="100" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <text x="239" y="103" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#B85D19">C = α₁f_c b x</text>
+
+  <!-- x = beta1 * xc bracket -->
+  <line x1="239" y1="118" x2="239" y2="126" stroke="#B85D19" stroke-width="1"/>
+  <text x="239" y="124" font-family="sans-serif" font-size="9.5" fill="#B85D19">x = β₁x_c</text>
+
+  <!-- Lever arm h0 - x/2 -->
+  <line x1="208" y1="126" x2="208" y2="210" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="213" y="172" font-family="sans-serif" font-size="9.5" fill="#475569">力臂 h₀ - x/2</text>
+
+  <!-- Tension force T = fy As -->
+  <line x1="182" y1="214" x2="246" y2="214" stroke="#1B4FD8" stroke-width="2.1" marker-end="url(#arr-b)"/>
+  <text x="252" y="218" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1B4FD8">f_y A_s</text>
+
+  <!-- Left bottom box -->
+  <rect x="18" y="254" width="296" height="52" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="26" y="271" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#13202C">双筋平衡：M_u = α₁f_c b x(h₀ - x/2) + f_y'A_s'(h₀ - a_s')</text>
+  <text x="26" y="286" font-family="sans-serif" font-size="9.5" fill="#1B4FD8">• 单筋令 A_s'=0；双筋受压屈服充分条件：x ≥ 2a_s'</text>
+  <text x="26" y="300" font-family="sans-serif" font-size="9.5" fill="#B85D19">• 防压屈必要条件：配封闭箍筋 s ≤ 15d 且 ≤ 400mm</text>
+
+  <!-- Vertical divider -->
+  <line x1="324" y1="42" x2="324" y2="308" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Right panel: T-section Type I vs Type II -->
+  <text x="480" y="49" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">② 第一类 vs 第二类 T 形截面判别与分解</text>
+
+  <!-- Type I T-section -->
+  <text x="404" y="69" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">b_f'</text>
+  <path d="M 346,74 L 462,74 L 462,104 L 420,104 L 420,206 L 388,206 L 388,104 L 346,104 Z" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <rect x="346" y="74" width="116" height="22" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+  <line x1="340" y1="96" x2="468" y2="96" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="404" y="89" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#0F766E">x ≤ h_f'</text>
+  <circle cx="397" cy="194" r="3.4" fill="#1B4FD8"/>
+  <circle cx="411" cy="194" r="3.4" fill="#1B4FD8"/>
+  <text x="404" y="222" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0F766E">第一类 T 形 (中和轴在翼缘)</text>
+  <text x="404" y="236" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#13202C">按 b_f'×h₀ 单筋矩形算</text>
+  <text x="404" y="248" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#DC2626">防少筋仍按腹板 b×h！</text>
+
+  <!-- Type II T-section (decomposed visually) -->
+  <text x="556" y="69" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">b_f' = (b_f' - b) + b</text>
+  <path d="M 498,74 L 614,74 L 614,104 L 572,104 L 572,206 L 540,206 L 540,104 L 498,104 Z" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Flange wings (M1) -->
+  <rect x="498" y="74" width="42" height="30" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <rect x="572" y="74" width="42" height="30" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="519" y="93" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#0F766E">M₁</text>
+  <text x="593" y="93" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#0F766E">M₁</text>
+  <!-- Web compression zone (M2) -->
+  <rect x="540" y="74" width="32" height="66" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.3"/>
+  <text x="556" y="112" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#B85D19">M₂</text>
+  <line x1="532" y1="140" x2="580" y2="140" stroke="#B85D19" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="598" y="143" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#B85D19">x &gt; h_f'</text>
+  <circle cx="549" cy="194" r="3.4" fill="#1B4FD8"/>
+  <circle cx="563" cy="194" r="3.4" fill="#1B4FD8"/>
+  <text x="556" y="222" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#B85D19">第二类 T 形 (中和轴入腹板)</text>
+  <text x="556" y="236" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#13202C">悬出翼缘 M₁ + 腹板 M₂</text>
+  <text x="556" y="248" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#B85D19">须验算 ξ = x/h₀ ≤ ξ_b</text>
+
+  <!-- Right bottom box -->
+  <rect x="334" y="254" width="290" height="52" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="340" y="271" font-family="sans-serif" font-size="9" font-weight="bold" fill="#0F766E">设计判别: M ≤ α₁f_c b_f'h_f'(h₀-h_f'/2) ⇒ 第一类</text>
+  <text x="340" y="286" font-family="sans-serif" font-size="9" font-weight="bold" fill="#1B4FD8">校核判别: f_y A_s ≤ α₁f_c b_f'h_f' ⇒ 第一类</text>
+  <text x="340" y="300" font-family="sans-serif" font-size="9" fill="#475569">口诀: 跨中受压在翼缘按 T 形，支座受压在梁底按矩形</text>
+</svg>

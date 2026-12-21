@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="16" y="23" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第7章 图解1：纯扭核心截面构造、变角度空间桁架与 4 种破坏形态</text>
+  <line x1="16" y1="32" x2="624" y2="32" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="306" y1="40" x2="306" y2="310" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ================= LEFT PANEL: Core Section & Closed Stirrup ================= -->
+  <text x="18" y="49" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 受扭核心截面与封闭配筋构造</text>
+
+  <!-- Concrete outer section -->
+  <rect x="64" y="66" width="96" height="132" fill="#F8FAFC" stroke="#13202C" stroke-width="2"/>
+  <!-- Core area inside stirrup inner face -->
+  <rect x="78" y="80" width="68" height="104" fill="#DBEAFE" fill-opacity="0.65" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <!-- Closed stirrup -->
+  <rect x="75" y="77" width="74" height="110" rx="4" fill="none" stroke="#1B4FD8" stroke-width="2.4"/>
+  <!-- 135-degree hook at top-right corner -->
+  <line x1="147" y1="79" x2="136" y2="90" stroke="#B85D19" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="149" y1="83" x2="139" y2="93" stroke="#B85D19" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- 6 uniform longitudinal bars (4 corners MUST have bars + 2 mid-height) -->
+  <circle cx="82" cy="84" r="3.6" fill="#13202C" stroke="#B85D19" stroke-width="1"/>
+  <circle cx="142" cy="84" r="3.6" fill="#13202C" stroke="#B85D19" stroke-width="1"/>
+  <circle cx="82" cy="132" r="3.4" fill="#13202C"/>
+  <circle cx="142" cy="132" r="3.4" fill="#13202C"/>
+  <circle cx="82" cy="180" r="3.6" fill="#13202C" stroke="#B85D19" stroke-width="1"/>
+  <circle cx="142" cy="180" r="3.6" fill="#13202C" stroke="#B85D19" stroke-width="1"/>
+
+  <!-- Core text labels -->
+  <text x="112" y="122" font-size="9.5" font-weight="bold" fill="#0F766E" text-anchor="middle" font-family="sans-serif">核心区 A_cor</text>
+  <text x="112" y="136" font-size="8.5" fill="#0F766E" text-anchor="middle" font-family="sans-serif">b_cor × h_cor</text>
+  <text x="112" y="150" font-size="8" fill="#475569" text-anchor="middle" font-family="sans-serif">周长 u_cor</text>
+
+  <!-- Dimension lines: h (left), b (bottom), b_cor (inside bottom), c+dv (top) -->
+  <line x1="48" y1="66" x2="60" y2="66" stroke="#64748B" stroke-width="0.9"/>
+  <line x1="48" y1="198" x2="60" y2="198" stroke="#64748B" stroke-width="0.9"/>
+  <line x1="52" y1="69" x2="52" y2="195" stroke="#475569" stroke-width="1" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+  <text x="45" y="136" font-size="10.5" font-weight="bold" fill="#13202C" text-anchor="end" font-family="sans-serif">h</text>
+
+  <line x1="64" y1="202" x2="64" y2="216" stroke="#64748B" stroke-width="0.9"/>
+  <line x1="160" y1="202" x2="160" y2="216" stroke="#64748B" stroke-width="0.9"/>
+  <line x1="67" y1="211" x2="157" y2="211" stroke="#475569" stroke-width="1" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+  <text x="112" y="223" font-size="10.5" font-weight="bold" fill="#13202C" text-anchor="middle" font-family="sans-serif">b (短边)</text>
+
+  <!-- b_cor inner dim -->
+  <line x1="81" y1="170" x2="143" y2="170" stroke="#0F766E" stroke-width="0.9" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+  <text x="112" y="167" font-size="8.2" font-weight="bold" fill="#0F766E" text-anchor="middle" font-family="sans-serif">b_cor</text>
+
+  <!-- c + d_v callout top-left -->
+  <line x1="64" y1="58" x2="64" y2="64" stroke="#B85D19" stroke-width="1"/>
+  <line x1="78" y1="58" x2="78" y2="78" stroke="#B85D19" stroke-width="1" stroke-dasharray="2 1"/>
+  <line x1="64" y1="60" x2="78" y2="60" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="95" y="61" font-size="8.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">c+d_v (至箍筋内皮)</text>
+
+  <!-- Right-side callouts in Left Panel -->
+  <path d="M 149 81 L 172 74 L 180 74" fill="none" stroke="#B85D19" stroke-width="1.1"/>
+  <text x="183" y="75" font-size="9.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">封闭箍 135° 弯钩</text>
+  <text x="183" y="88" font-size="8.8" fill="#475569" font-family="sans-serif">平直段长度 ≥ 10d</text>
+
+  <rect x="172" y="100" width="124" height="52" rx="4" fill="#ECFDF5" stroke="#0F766E" stroke-width="1"/>
+  <text x="178" y="114" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">2010/2024版 核心避坑</text>
+  <text x="178" y="128" font-size="8.8" fill="#13202C" font-family="sans-serif">b_cor = b - 2(c + d_v)</text>
+  <text x="178" y="142" font-size="8.8" fill="#13202C" font-family="sans-serif">h_cor = h - 2(c + d_v)</text>
+
+  <path d="M 146 180 L 170 176 L 178 176" fill="none" stroke="#13202C" stroke-width="1"/>
+  <text x="181" y="175" font-size="9.2" font-weight="bold" fill="#13202C" font-family="sans-serif">四角必配纵筋 A_stl</text>
+  <text x="181" y="188" font-size="8.5" fill="#475569" font-family="sans-serif">周边均匀布置</text>
+  <text x="181" y="200" font-size="8.5" fill="#475569" font-family="sans-serif">间距 ≤ 200mm 且 ≤ b</text>
+
+  <!-- Left panel bottom formula summary box -->
+  <rect x="18" y="232" width="278" height="74" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="26" y="249" font-size="9.5" fill="#13202C" font-family="sans-serif">矩形塑性抵抗矩：<tspan font-weight="bold" fill="#1B4FD8">W_t = b²(3h - b) / 6</tspan>  (h ≥ b)</text>
+  <text x="26" y="268" font-size="9.5" fill="#13202C" font-family="sans-serif">开裂扭矩(免算)：<tspan font-weight="bold" fill="#0F766E">T_cr = 0.7 f_t W_t</tspan></text>
+  <text x="26" y="288" font-size="9.5" fill="#13202C" font-family="sans-serif">纯扭公式：<tspan font-weight="bold" fill="#B85D19">T ≤ 0.35f_tW_t + 1.2√ζ(f_yvA_st1/s)A_cor</tspan></text>
+
+  <!-- ================= RIGHT PANEL: Space Truss & 4 Failure Modes ================= -->
+  <text x="318" y="49" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 变角度空间桁架模型与纯扭 4 种破坏形态</text>
+
+  <!-- Isometric 3D thin-walled box beam (Space Truss) -->
+  <!-- Top face -->
+  <polygon points="342,92 374,66 502,66 470,92" fill="#F1F5F9" stroke="#13202C" stroke-width="1.4"/>
+  <!-- Front face -->
+  <rect x="342" y="92" width="128" height="58" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Right end face (hollow tube) -->
+  <polygon points="470,92 502,66 502,124 470,150" fill="#E2E8F0" stroke="#13202C" stroke-width="1.4"/>
+  <polygon points="477,97 495,82 495,119 477,134" fill="#FFFFFF" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- Longitudinal chord bars (blue) -->
+  <line x1="342" y1="96" x2="470" y2="96" stroke="#1B4FD8" stroke-width="2.2"/>
+  <line x1="342" y1="146" x2="470" y2="146" stroke="#1B4FD8" stroke-width="2.2"/>
+  <line x1="374" y1="70" x2="502" y2="70" stroke="#1B4FD8" stroke-width="1.8"/>
+
+  <!-- Stirrup web members (teal) -->
+  <line x1="370" y1="92" x2="370" y2="150" stroke="#0F766E" stroke-width="2"/>
+  <line x1="370" y1="92" x2="402" y2="66" stroke="#0F766E" stroke-width="1.6"/>
+  <line x1="406" y1="92" x2="406" y2="150" stroke="#0F766E" stroke-width="2"/>
+  <line x1="406" y1="92" x2="438" y2="66" stroke="#0F766E" stroke-width="1.6"/>
+  <line x1="442" y1="92" x2="442" y2="150" stroke="#0F766E" stroke-width="2"/>
+  <line x1="442" y1="92" x2="474" y2="66" stroke="#0F766E" stroke-width="1.6"/>
+
+  <!-- 45-deg spiral concrete compression struts (orange) -->
+  <line x1="346" y1="145" x2="395" y2="96" stroke="#B85D19" stroke-width="2.4" stroke-dasharray="5 2"/>
+  <line x1="382" y1="145" x2="431" y2="96" stroke="#B85D19" stroke-width="2.4" stroke-dasharray="5 2"/>
+  <line x1="418" y1="145" x2="467" y2="96" stroke="#B85D19" stroke-width="2.4" stroke-dasharray="5 2"/>
+  <line x1="395" y1="92" x2="440" y2="68" stroke="#B85D19" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <line x1="431" y1="92" x2="476" y2="68" stroke="#B85D19" stroke-width="1.8" stroke-dasharray="4 2"/>
+
+  <!-- Angle alpha label -->
+  <path d="M 366 146 A 16 16 0 0 0 361 134" fill="none" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="373" y="142" font-size="8.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">α≈45°</text>
+
+  <!-- Torque arrow T at right end -->
+  <path d="M 484 58 C 516 56, 520 118, 496 138" fill="none" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-r)"/>
+  <text x="512" y="72" font-size="12" font-weight="bold" fill="#DC2626" font-family="sans-serif">T</text>
+
+  <!-- Truss legend on right side -->
+  <rect x="520" y="64" width="104" height="86" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="526" y1="78" x2="542" y2="78" stroke="#B85D19" stroke-width="2.4" stroke-dasharray="4 2"/>
+  <text x="546" y="81" font-size="8.6" font-weight="bold" fill="#B85D19" font-family="sans-serif">砼斜压杆(压)</text>
+  <line x1="526" y1="98" x2="542" y2="98" stroke="#1B4FD8" stroke-width="2.2"/>
+  <text x="546" y="101" font-size="8.6" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">纵筋弦杆(拉)</text>
+  <line x1="526" y1="118" x2="542" y2="118" stroke="#0F766E" stroke-width="2"/>
+  <text x="546" y="121" font-size="8.6" font-weight="bold" fill="#0F766E" font-family="sans-serif">箍筋腹杆(拉)</text>
+  <text x="526" y="140" font-size="7.8" fill="#475569" font-family="sans-serif">不计核心砼 · cotα=√ζ</text>
+
+  <!-- 4 Failure modes header -->
+  <rect x="318" y="162" width="306" height="19" rx="3" fill="#EFF6FF"/>
+  <text x="471" y="175" font-size="10" font-weight="bold" fill="#1B4FD8" text-anchor="middle" font-family="sans-serif">纯扭构件 4 种破坏形态（决定因素：配筋量与配筋强度比 ζ）</text>
+
+  <!-- 2x2 grid for 4 failure modes -->
+  <!-- 1. Under-reinforced -->
+  <rect x="318" y="186" width="150" height="39" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="324" y="200" font-size="9.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">1. 少筋破坏（脆性·严禁）</text>
+  <text x="324" y="212" font-size="8.2" fill="#13202C" font-family="sans-serif">一裂即坏；防: ρ_st≥0.28f_t/f_yv</text>
+  <text x="324" y="222" font-size="8.2" fill="#475569" font-family="sans-serif">且 ρ_tl ≥ 0.85 f_t / f_y</text>
+
+  <!-- 2. Balanced/Normal -->
+  <rect x="474" y="186" width="150" height="39" rx="4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="480" y="200" font-size="9.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">2. 适筋破坏（延性·设计依据）</text>
+  <text x="480" y="212" font-size="8.2" fill="#13202C" font-family="sans-serif">纵筋与箍筋先后屈服</text>
+  <text x="480" y="222" font-size="8.2" fill="#475569" font-family="sans-serif">最后压区混凝土压碎</text>
+
+  <!-- 3. Over-reinforced -->
+  <rect x="318" y="230" width="150" height="39" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="324" y="244" font-size="9.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">3. 超筋破坏（脆性·严禁）</text>
+  <text x="324" y="256" font-size="8.2" fill="#13202C" font-family="sans-serif">纵箍均未屈服，砼先压碎</text>
+  <text x="324" y="266" font-size="8.2" fill="#475569" font-family="sans-serif">防: T ≤ 0.25β_c f_c W_t (h_0/b≤4)</text>
+
+  <!-- 4. Partially over-reinforced -->
+  <rect x="474" y="230" width="150" height="39" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="480" y="244" font-size="9.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">4. 部分超筋（有一定延性）</text>
+  <text x="480" y="256" font-size="8.2" fill="#13202C" font-family="sans-serif">纵筋或箍筋仅一种屈服</text>
+  <text x="480" y="266" font-size="8.2" fill="#475569" font-family="sans-serif">原因：ζ 偏离合理区间</text>
+
+  <!-- Bottom zeta badge -->
+  <rect x="318" y="275" width="306" height="31" rx="4" fill="#FEEBC8" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="471" y="289" font-size="9.3" font-weight="bold" fill="#B85D19" text-anchor="middle" font-family="sans-serif">配筋强度比 ζ = (A_stl·s)/(A_st1·u_cor)·(f_y/f_yv)</text>
+  <text x="471" y="302" font-size="8.8" fill="#13202C" text-anchor="middle" font-family="sans-serif">规范范围：0.6 ≤ ζ ≤ 1.7（＞1.7 取 1.7；设计最佳值 ζ = 1.2）</text>
+</svg>

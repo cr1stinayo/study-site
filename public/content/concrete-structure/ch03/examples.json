@@ -1,0 +1,118 @@
+[
+  {
+    "id": "3-1",
+    "number": "3.1",
+    "title": "作业原题 3-1：单筋矩形截面梁配筋设计（单排转双排复算）",
+    "pages": "教材 P.82 习题 3-1（单筋设计经典题）",
+    "problem": "已知单筋矩形截面梁的截面尺寸 $b \\times h = 250\\text{ mm} \\times 500\\text{ mm}$，承受弯矩设计值 $M = 260\\text{ kN}\\cdot\\text{m}$，采用混凝土强度等级 C30，HRB400 钢筋，环境类别为一类。试求所需纵向受拉钢筋的截面面积并给出选配钢筋方案。",
+    "figures": [
+      {
+        "path": "img/examples/3-1-single-flow.webp",
+        "alt": "杨卫忠课件 3.4 单筋矩形截面设计计算公式及步骤流程图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：查材料常数并假定 $a_s$ 得 $h_0$ $\\rightarrow$ 算 $\\alpha_s \\le \\alpha_{s,\\max}$ 防超筋 $\\rightarrow$ 求 $\\xi$ 与 $A_s$ $\\rightarrow$ 验算 $A_s \\ge \\rho_{\\min} b h$ 防少筋 $\\rightarrow$ 选筋排不下时改按双排 $h_0$ 复算！\n\n1. **确定材料参数与初步有效高度 $h_0$**：\n   - C30 混凝土：$f_c = 14.3\\text{ N/mm}^2$，$f_t = 1.43\\text{ N/mm}^2$，$\\alpha_1 = 1.0$；\n   - HRB400 钢筋：$f_y = 360\\text{ N/mm}^2$，$\\xi_b = 0.518$，$\\alpha_{s,\\max} = 0.384$；\n   - 一类环境梁保护层 $c_{\\min} = 20\\text{ mm}$，先按单排纵筋估算 $a_s = 40\\text{ mm}$，得 $h_0 = 500 - 40 = 460\\text{ mm}$。\n2. **按单排试算 $\\alpha_s, \\xi, A_s$**：\n   $$\\alpha_s = \\frac{M}{\\alpha_1 f_c b h_0^2} = \\frac{260 \\times 10^6}{1.0 \\times 14.3 \\times 250 \\times 460^2} = 0.3437 \\le \\alpha_{s,\\max} = 0.384$$\n   $$\\xi = 1 - \\sqrt{1 - 2 \\times 0.3437} = 0.4409 \\le \\xi_b = 0.518, \\qquad x = 0.4409 \\times 460 = 202.81\\text{ mm}$$\n   $$A_s = \\frac{\\alpha_1 f_c b x}{f_y} = \\frac{1.0 \\times 14.3 \\times 250 \\times 202.81}{360} = \\mathbf{2014.0\\text{ mm}^2}$$\n3. **选筋排数校核与双排 $h_0$ 复算（最易失分点！）**：\n   - 若选用单一规格 $5\\text{C}25$（$A_s = 2454\\text{ mm}^2$），$b = 250\\text{ mm}$ 一排排不下，必须分两排布置（下排 3 根、上排 2 根），此时纵筋重心上移至 $a_s \\approx 60\\text{ mm}$，有效高度降为 **$h_0 = 500 - 60 = 440\\text{ mm}$**，必须复算：\n     $$\\alpha_s = \\frac{260 \\times 10^6}{14.3 \\times 250 \\times 440^2} = 0.3757 \\le 0.384, \\qquad \\xi = 1 - \\sqrt{1 - 2 \\times 0.3757} = 0.5013 \\le 0.518$$\n     $$x = 0.5013 \\times 440 = 220.58\\text{ mm}, \\qquad A_s = \\frac{14.3 \\times 250 \\times 220.58}{360} = \\mathbf{2190.5\\text{ mm}^2}$$\n   - 验算最小配筋率（按全截面 $bh$）：$\\rho_{\\min} = \\max(45 \\times 1.43 / 360,\\ 0.2)\\% = 0.20\\%$，$A_{s,\\min} = 0.20\\% \\times 250 \\times 500 = 250\\text{ mm}^2 < 2190.5\\text{ mm}^2$，满足。\n4. **最终选筋方案**：\n   - **双排方案**：选 **$5\\text{C}25$**（实配 $2454\\text{ mm}^2$，下 3 上 2；或 $4\\text{C}25 + 1\\text{C}20 = 2278\\text{ mm}^2$，满足实配误差 $\\pm 5\\%$ 更经济）；\n   - **单排方案**：选 **$2\\text{C}28 + 2\\text{C}25$**（$A_s = 1232 + 982 = 2214\\text{ mm}^2 > 2014.0\\text{ mm}^2$，设 $\\Phi 8$ 箍筋，水平净距 $(250 - 40 - 16 - 106)/3 = 29.3\\text{ mm} \\ge 28\\text{ mm}$ 且 $\\ge 25\\text{ mm}$，可单排布置）。"
+  },
+  {
+    "id": "3-2",
+    "number": "3.2",
+    "title": "作业原题 3-2：二类a环境单筋矩形简支梁设计（老师作业①）",
+    "pages": "教材 P.82 习题 3-2（作业黄框①）",
+    "problem": "已知单筋矩形截面简支梁，梁的截面尺寸 $b \\times h = 200\\text{ mm} \\times 450\\text{ mm}$，弯矩设计值 $M = 145\\text{ kN}\\cdot\\text{m}$，采用混凝土强度等级 C40，HRB400 钢筋，环境类别为二类 a。试求所需纵向受拉钢筋的截面面积。",
+    "figures": [
+      {
+        "path": "img/examples/3-1-single-flow.webp",
+        "alt": "杨卫忠课件 3.4 单筋矩形截面设计计算公式及步骤流程图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：看清二类a环境保护层 $c=25\\text{ mm}$ $\\rightarrow$ 单排取 $a_s=45\\text{ mm}$ 算 $A_s$ $\\rightarrow$ 窄梁 $b=200$ 核查单/双排净距（双排按 $a_s=65\\text{ mm}$ 复算）$\\rightarrow$ 验算全截面 $\\rho_{\\min}$。\n\n1. **确定材料常数与二类 a 环境有效高度 $h_0$**：\n   - C40 混凝土：$f_c = 19.1\\text{ N/mm}^2$，$f_t = 1.71\\text{ N/mm}^2$，$\\alpha_1 = 1.0$；\n   - HRB400 钢筋：$f_y = 360\\text{ N/mm}^2$，$\\xi_b = 0.518$，$\\alpha_{s,\\max} = 0.384$；\n   - **避坑重点**：二类 a 环境梁最小保护层 $c_{\\min} = 25\\text{ mm}$（比一类多 $5\\text{ mm}$！），按单排估算 $a_s = 45\\text{ mm}$，得 $h_0 = 450 - 45 = 405\\text{ mm}$。\n2. **按单排计算所需受拉钢筋面积 $A_s$**：\n   $$\\alpha_s = \\frac{M}{\\alpha_1 f_c b h_0^2} = \\frac{145 \\times 10^6}{1.0 \\times 19.1 \\times 200 \\times 405^2} = 0.2314 \\le \\alpha_{s,\\max} = 0.384$$\n   $$\\xi = 1 - \\sqrt{1 - 2 \\times 0.2314} = 0.2671 \\le \\xi_b = 0.518, \\qquad x = 0.2671 \\times 405 = 108.17\\text{ mm}$$\n   $$A_s = \\frac{\\alpha_1 f_c b x}{f_y} = \\frac{1.0 \\times 19.1 \\times 200 \\times 108.17}{360} = \\mathbf{1147.8\\text{ mm}^2}$$\n3. **验算最小配筋率与单/双排选筋对比**：\n   - 最小配筋率（注意 C40 此时 $45 f_t / f_y$ 超过 $0.20\\%$！）：\n     $$\\rho_{\\min} = \\max\\left(45 \\times \\frac{1.71}{360},\\ 0.2\\right)\\% = \\mathbf{0.214\\%}, \\qquad A_{s,\\min} = 0.214\\% \\times 200 \\times 450 = 192.4\\text{ mm}^2$$\n   - **方案 A（单排布置）**：选 $3\\text{C}22$（$1140\\text{ mm}^2$，误差 $-0.68\\%$ 在 $\\pm 5\\%$ 内且安全裕度紧）或稳妥选 $2\\text{C}22 + 1\\text{C}25$（$1251\\text{ mm}^2$）/$3\\text{C}25$（$1473\\text{ mm}^2$）；验算 $3\\text{C}25$ 单排净距（箍筋 $\\Phi 8$）：$(200 - 50 - 16 - 75)/2 = 29.5\\text{ mm} \\ge 25\\text{ mm}$，满足。\n   - **方案 B（双排布置）**：若配 $4\\text{C}20$（$1256\\text{ mm}^2$）须分两排，取 $a_s = 65\\text{ mm},\\; h_0 = 385\\text{ mm}$ 复算：\n     $$\\alpha_s = \\frac{145 \\times 10^6}{19.1 \\times 200 \\times 385^2} = 0.2561, \\qquad \\xi = 0.3016, \\qquad x = 116.10\\text{ mm}, \\qquad A_s = \\mathbf{1231.9\\text{ mm}^2} \\le 1256\\text{ mm}^2$$"
+  },
+  {
+    "id": "3-3",
+    "number": "3.3",
+    "title": "作业原题 3-3：二类b环境雨篷悬臂板负弯矩设计（老师红字改 M=18）",
+    "pages": "教材 P.82 习题 3-3（作业黄框①·红字改题）",
+    "problem": "已知雨篷悬臂板根部截面厚度 $h = 100\\text{ mm}$（按单位板宽 $b = 1000\\text{ mm}$ 计算），承受负弯矩设计值 $M = 18\\text{ kN}\\cdot\\text{m}$（【老师改题】原教材印 $30\\text{ kN}\\cdot\\text{m}$ 会超筋，杨老师作业黄框红字明确改为 $18\\text{ kN}\\cdot\\text{m}$），采用 C30 混凝土，HRB400 钢筋，环境类别为二类 b。试求所需纵向受拉钢筋并指明配筋位置。",
+    "figures": [
+      {
+        "path": "img/ch03-cantilever-slab.svg",
+        "alt": "雨篷悬臂板根部负弯矩上皮配筋与 1m 截面计算简图"
+      },
+      {
+        "path": "img/examples/3-1-single-flow.webp",
+        "alt": "杨卫忠课件 3.4 单筋矩形截面设计计算公式及步骤流程图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：板宽取 $b=1000\\text{ mm}$、二类b板 $c=25\\text{ mm} \\Rightarrow h_0=70\\text{ mm}$ $\\rightarrow$ 套单筋公式算每延米 $A_s$ $\\rightarrow$ 验算防少筋 $\\rightarrow$ 强调主筋**必须配在板上皮**！\n\n1. **确定材料常数与二类 b 环境板的有效高度 $h_0$**：\n   - C30：$f_c = 14.3\\text{ N/mm}^2$，$f_t = 1.43\\text{ N/mm}^2$，$\\alpha_1 = 1.0$；HRB400：$f_y = 360\\text{ N/mm}^2$，$\\xi_b = 0.518$，$\\alpha_{s,\\max} = 0.384$；\n   - **二类 b 环境板**最小保护层 $c_{\\min} = 25\\text{ mm}$，按课件 $h_0$ 速查表取 $a_s = 30\\text{ mm}$，得 $h_0 = 100 - 30 = \\mathbf{70\\text{ mm}}$。\n2. **按单位板宽 $b = 1000\\text{ mm}$ 计算受拉钢筋面积 $A_s$**：\n   $$\\alpha_s = \\frac{M}{\\alpha_1 f_c b h_0^2} = \\frac{18 \\times 10^6}{1.0 \\times 14.3 \\times 1000 \\times 70^2} = \\frac{18 \\times 10^6}{70.07 \\times 10^6} = 0.2569 \\le \\alpha_{s,\\max} = 0.384$$\n   $$\\xi = 1 - \\sqrt{1 - 2 \\times 0.2569} = 0.3027 \\le \\xi_b = 0.518, \\qquad x = 0.3027 \\times 70 = 21.19\\text{ mm}$$\n   $$A_s = \\frac{\\alpha_1 f_c b x}{f_y} = \\frac{1.0 \\times 14.3 \\times 1000 \\times 21.19}{360} = \\mathbf{841.7\\text{ mm}^2/\\text{m}}$$\n3. **验算防少筋与构造要求（悬臂板红线！）**：\n   - $\\rho_{\\min} = \\max(45 \\times 1.43 / 360,\\ 0.2)\\% = 0.20\\%$（注：即便用 500MPa 筋，悬臂板也不适用 $0.15\\%$ 下限），$A_{s,\\min} = 0.20\\% \\times 1000 \\times 100 = 200\\text{ mm}^2/\\text{m} < 841.7\\text{ mm}^2/\\text{m}$，满足。\n   - 构造要求：板厚 $100\\text{ mm} \\le 150\\text{ mm}$ 时钢筋间距应在 $70 \\sim 200\\text{ mm}$ 之间，且**板面钢筋直径宜 $\\ge 8\\text{ mm}$**。\n4. **最终选筋与【改题对照说明】**：\n   - 选配 **$\\text{C}12@130$**（实配 $870\\text{ mm}^2/\\text{m}$）或 **$\\text{C}14@180$**（实配 $855\\text{ mm}^2/\\text{m}$），**配置在雨篷悬臂板上部（受拉区）**；\n   - **【为何老师把 30 改为 18？】**：若代入原印 $M = 30\\text{ kN}\\cdot\\text{m}$，算得 $\\alpha_s = 0.4281 > 0.384$（$\\xi = 0.6209 > 0.518$），$100\\text{ mm}$ 厚单筋板直接超筋无解，改为 $18\\text{ kN}\\cdot\\text{m}$ 后落在合理适筋范围内。"
+  },
+  {
+    "id": "3-4",
+    "number": "3.4",
+    "title": "作业原题 3-4：单筋矩形截面梁承载力校核（老师作业①）",
+    "pages": "教材 P.82 习题 3-4（作业黄框①）",
+    "problem": "已知单筋矩形截面梁尺寸 $b \\times h = 200\\text{ mm} \\times 450\\text{ mm}$，混凝土强度等级 C30，配置 $4$ 根直径 $16\\text{ mm}$ 的 HRB400 纵向受拉钢筋（$A_s = 804\\text{ mm}^2$），环境类别为一类。若承受弯矩设计值 $M = 100\\text{ kN}\\cdot\\text{m}$，试验算此梁正截面受弯承载力是否安全。",
+    "figures": [
+      {
+        "path": "img/examples/3-4-check-flow.webp",
+        "alt": "杨卫忠课件 3.4 单筋矩形截面校核计算公式及步骤流程图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：先查净距定排数与 $h_0$ $\\rightarrow$ 双检防少筋 $\\rho \\ge \\rho_{\\min}$ 与防超筋 $\\xi \\le \\xi_b$ $\\rightarrow$ 代入适筋公式求 $M_u$ 并与 $M$ 比较。\n\n1. **确定材料常数、有效高度 $h_0$ 并验算防少筋**：\n   - C30：$f_c = 14.3\\text{ N/mm}^2$，$f_t = 1.43\\text{ N/mm}^2$，$\\alpha_1 = 1.0$；HRB400：$f_y = 360\\text{ N/mm}^2$，$\\xi_b = 0.518$；\n   - 一类环境 $c = 20\\text{ mm}$，设箍筋 $\\Phi 8$，核查 $4\\text{C}16$ 单排水平净距 $= (200 - 40 - 16 - 64)/3 = 26.7\\text{ mm} \\ge 25\\text{ mm}$，可单排放置。精确 $a_s = 20 + 8 + 16/2 = 36\\text{ mm} \\Rightarrow h_0 = 450 - 36 = \\mathbf{414\\text{ mm}}$（按估算 $a_s = 40\\text{ mm}$ 则 $h_0 = 410\\text{ mm}$）；\n   - **防少筋校核（全截面 $bh$）**：$\\rho = \\dfrac{804}{200 \\times 450} = 0.893\\% \\ge \\rho_{\\min} = \\max(45 \\times 1.43 / 360,\\ 0.2)\\% = 0.20\\%$，满足。\n2. **求等效受压区高度 $x$ 并验算防超筋**：\n   $$x = \\frac{f_y A_s}{\\alpha_1 f_c b} = \\frac{360 \\times 804}{1.0 \\times 14.3 \\times 200} = \\mathbf{101.20\\text{ mm}}$$\n   $$\\xi = \\frac{x}{h_0} = \\frac{101.20}{414} = 0.2445 \\le \\xi_b = 0.518$$\n   （若取 $h_0 = 410\\text{ mm}$，则 $\\xi = 0.2468 \\le 0.518$），故属于**适筋梁**。\n3. **计算受弯承载力 $M_u$ 并判定安全性**：\n   $$M_u = \\alpha_1 f_c b x \\left(h_0 - \\frac{x}{2}\\right) = 1.0 \\times 14.3 \\times 200 \\times 101.20 \\times \\left(414 - \\frac{101.20}{2}\\right) = \\mathbf{105.18\\text{ kN}\\cdot\\text{m}}$$\n   （若按常规估算 $a_s = 40\\text{ mm},\\; h_0 = 410\\text{ mm}$，得 $M_u = \\mathbf{104.02\\text{ kN}\\cdot\\text{m}}$。）\n   - **结论**：$M_u \\ge M = 100\\text{ kN}\\cdot\\text{m}$，且满足适筋与最小配筋率条件，**此梁正截面受弯承载力安全**。"
+  },
+  {
+    "id": "3-5",
+    "number": "3.5",
+    "title": "作业原题 3-5：双筋矩形截面梁设计（A_s' 与 A_s 均未知，老师作业②）",
+    "pages": "教材 P.83 习题 3-5（作业黄框②·对标例3-5）",
+    "problem": "已知双筋矩形截面梁，$b \\times h = 200\\text{ mm} \\times 500\\text{ mm}$，混凝土强度等级 C25，HRB400 钢筋，承受弯矩设计值 $M = 260\\text{ kN}\\cdot\\text{m}$，环境类别为一类。试求所需纵向受拉钢筋截面面积 $A_s$ 和纵向受压钢筋截面面积 $A_s'$。",
+    "figures": [
+      {
+        "path": "img/examples/3-5-double-flow.webp",
+        "alt": "杨卫忠课件 3.5 双筋矩形截面情况Ⅰ（A_s'未知）计算流程与截面分解图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：先验证单筋确实超筋 $\\rightarrow$ 令 $x = \\xi_b h_0$ 使总用钢量最省 $\\rightarrow$ 算出混凝土极限弯矩 $M_1$ 与 $A_{s1}$ $\\rightarrow$ 剩余弯矩 $M_2 = M - M_1$ 交纯钢筋偶算出 $A_s'$ 与 $A_{s2}$ $\\rightarrow$ 合成 $A_s = A_{s1} + A_{s2}$ 并确认 $x \\ge 2a_s'$。\n\n1. **确定参数并验证必须采用双筋截面**：\n   - C25 混凝土：$f_c = 11.9\\text{ N/mm}^2$，$f_t = 1.27\\text{ N/mm}^2$，$\\alpha_1 = 1.0$；HRB400：$f_y = f_y' = 360\\text{ N/mm}^2$，$\\xi_b = 0.518$，$\\alpha_{s,\\max} = \\xi_b(1 - 0.5\\xi_b) = 0.3838$（查表 3-6 取 $0.384$）；\n   - 一类环境，$b = 200\\text{ mm}$ 受拉筋需分两排，取 $a_s = 60\\text{ mm}$，$a_s' = 40\\text{ mm}$，则 $h_0 = 500 - 60 = 440\\text{ mm}$；\n   - 判别：$\\alpha_s = \\dfrac{260 \\times 10^6}{1.0 \\times 11.9 \\times 200 \\times 440^2} = 0.5643 > \\alpha_{s,\\max} = 0.384$，单筋超筋，必须设计为双筋截面。\n2. **令 $x = \\xi_b h_0$（受压钢筋最省）分解求解 $A_s'$ 与 $A_s$**：\n   - 受压区高度：$x = \\xi_b h_0 = 0.518 \\times 440 = 227.92\\text{ mm}$（显然满足 $x = 227.92\\text{ mm} \\ge 2a_s' = 80\\text{ mm}$！）；\n   - 单筋部分配筋：$A_{s1} = \\dfrac{\\alpha_1 f_c b x}{f_y} = \\dfrac{1.0 \\times 11.9 \\times 200 \\times 227.92}{360} = \\mathbf{1506.8\\text{ mm}^2}$；\n   - 单筋部分承担弯矩（两种精确度对照）：\n     - 按精确式 $M_1 = A_{s1} f_y (h_0 - 0.5x)$（对应 $\\alpha_{s,\\max} = 0.3838$）：$M_1 = \\mathbf{176.86\\text{ kN}\\cdot\\text{m}}$ $\\Rightarrow$ $M_2 = 260 - 176.86 = \\mathbf{83.14\\text{ kN}\\cdot\\text{m}}$；\n     - 按查表修约值 $\\alpha_{s,\\max} = 0.384$：$M_1 = 0.384 \\times 11.9 \\times 200 \\times 440^2 = \\mathbf{176.93\\text{ kN}\\cdot\\text{m}}$ $\\Rightarrow$ $M_2 = 260 - 176.93 = \\mathbf{83.07\\text{ kN}\\cdot\\text{m}}$。\n   - 所需受压纵筋 $A_s'$ 与附加受拉筋 $A_{s2}$：\n     - 按 $M_2 = 83.14\\text{ kN}\\cdot\\text{m}$：$A_s' = A_{s2} = \\dfrac{83.14 \\times 10^6}{360 \\times (440 - 40)} = \\mathbf{577.4\\text{ mm}^2}$，$A_s = 1506.8 + 577.4 = \\mathbf{2084.2\\text{ mm}^2}$；\n     - 按表值 $M_2 = 83.07\\text{ kN}\\cdot\\text{m}$：$A_s' = A_{s2} = \\mathbf{576.8\\text{ mm}^2}$，$A_s = 1506.8 + 576.8 = \\mathbf{2083.6\\text{ mm}^2}$（两者仅差 $0.6\\text{ mm}^2$，选筋完全一致！）。\n3. **选配钢筋与构造提醒**：\n   - **受压钢筋 $A_s'$**：选 **$3\\text{C}16$**（实配 $603\\text{ mm}^2$）或 $2\\text{C}20$（$628\\text{ mm}^2$），并须按规范配置封闭箍筋（间距 $s \\le 15d$ 且 $\\le 400\\text{ mm}$）；\n   - **受拉钢筋 $A_s$**：选 **$4\\text{C}25 + 1\\text{C}16$**（$2165\\text{ mm}^2$）或 **$5\\text{C}25$**（$2454\\text{ mm}^2$，下 3 上 2 分两排布置）。"
+  },
+  {
+    "id": "3-6",
+    "number": "3.6",
+    "title": "作业原题 3-6：第一类 T 形截面梁设计与 C40 vs C60 对比（老师作业②）",
+    "pages": "教材 P.83 习题 3-6（作业黄框②）",
+    "problem": "已知 T 形截面梁，$b_f' = 550\\text{ mm}$，$b = 250\\text{ mm}$，$h = 750\\text{ mm}$，$h_f' = 100\\text{ mm}$，承受弯矩设计值 $M = 500\\text{ kN}\\cdot\\text{m}$，选用 HRB400 钢筋，环境类别为二类 a。（1）当混凝土强度等级为 C40 时，求所需纵向受拉钢筋面积 $A_s$；（2）若将混凝土提高到 C60，钢筋同上，求 $A_s$ 并对比两种情况的省筋效果。",
+    "figures": [
+      {
+        "path": "img/examples/3-6-t-type1.webp",
+        "alt": "杨卫忠课件 3.6 第一类 T 形截面设计计算流程图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：二类a双排取 $a_s=65\\text{ mm} \\Rightarrow h_0=685\\text{ mm}$ $\\rightarrow$ 先算 $M_f'$ 判定属第一类 T 形 $\\rightarrow$ 按 $b_f' \\times h_0$ 单筋矩形算 $A_s$ $\\rightarrow$ C60 千万别忘改 $\\alpha_1 = 0.98$ $\\rightarrow$ 验算腹板防少筋并对比省筋率。\n\n1. **确定有效高度 $h_0$**：\n   - 二类 a 环境梁 $c_{\\min} = 25\\text{ mm}$，预计配两排受拉纵筋取 $a_s = 65\\text{ mm}$，得 $h_0 = 750 - 65 = 685\\text{ mm}$；HRB400 钢筋 $f_y = 360\\text{ N/mm}^2$。\n2. **（1）C40 混凝土情形**：\n   - C40 参数：$f_c = 19.1\\text{ N/mm}^2$，$f_t = 1.71\\text{ N/mm}^2$，$\\alpha_1 = 1.0$，$\\xi_b = 0.518$，$\\alpha_{s,\\max} = 0.384$；\n   - 判别 T 形类别：\n     $$M_f' = \\alpha_1 f_c b_f' h_f' \\left(h_0 - \\frac{h_f'}{2}\\right) = 1.0 \\times 19.1 \\times 550 \\times 100 \\times (685 - 50) = \\mathbf{667.07\\text{ kN}\\cdot\\text{m}} > M = 500\\text{ kN}\\cdot\\text{m}$$\n     属**第一类 T 形截面**（按 $b_f' \\times h_0 = 550 \\times 685$ 单筋矩形算）：\n     $$\\alpha_s = \\frac{500 \\times 10^6}{1.0 \\times 19.1 \\times 550 \\times 685^2} = 0.1014 \\le 0.384, \\qquad \\xi = 1 - \\sqrt{1 - 2 \\times 0.1014} = 0.1072 \\le 0.518$$\n     $$x = 0.1072 \\times 685 = 73.42\\text{ mm} \\le h_f' = 100\\text{ mm}, \\qquad A_{s,40} = \\frac{1.0 \\times 19.1 \\times 550 \\times 73.42}{360} = \\mathbf{2142.4\\text{ mm}^2}$$\n   - **第一类 T 形必查防少筋（按腹板 $b h$！）**：$\\rho_{\\min} = 0.214\\%$，$A_{s,\\min} = 0.214\\% \\times 250 \\times 750 = 400.8\\text{ mm}^2 < 2142.4\\text{ mm}^2$，满足。\n3. **（2）C60 混凝土情形与核心工程对比**：\n   - **🔴 C60 高强避坑**：$f_c = 27.5\\text{ N/mm}^2$，$f_t = 2.04\\text{ N/mm}^2$，**$\\alpha_1 = 0.98$，$\\beta_1 = 0.78$，$\\xi_b = 0.499$，$\\alpha_{s,\\max} = 0.375$**；\n   - 判别：$M_f' = 0.98 \\times 27.5 \\times 550 \\times 100 \\times 635 = \\mathbf{941.23\\text{ kN}\\cdot\\text{m}} > 500\\text{ kN}\\cdot\\text{m}$，仍属**第一类 T 形截面**：\n     $$\\alpha_s = \\frac{500 \\times 10^6}{0.98 \\times 27.5 \\times 550 \\times 685^2} = 0.0719 \\le 0.375, \\qquad \\xi = 1 - \\sqrt{1 - 2 \\times 0.0719} = 0.0747 \\le 0.499$$\n     $$x = 0.0747 \\times 685 = 51.15\\text{ mm}, \\qquad A_{s,60} = \\frac{0.98 \\times 27.5 \\times 550 \\times 51.15}{360} = \\mathbf{2106.2\\text{ mm}^2}$$\n   - **对比结论（必背！）**：混凝土从 C40 提高两档到 C60（$f_c$ 猛增 $44\\%$），但所需钢筋仅由 $2142.4$ 减至 $2106.2\\text{ mm}^2$（**仅省筋约 $1.7\\%$**）。可见对适筋受弯构件，**提高混凝土强度等级对省筋几乎不起作用**，增大截面有效高度 $h_0$ 才是王道！"
+  },
+  {
+    "id": "3-7",
+    "number": "3.7",
+    "title": "作业原题 3-7：第二类 T 形截面梁配筋设计（老师作业③）",
+    "pages": "教材 P.83 习题 3-7（作业黄框③）",
+    "problem": "已知 T 形截面梁尺寸 $b = 200\\text{ mm}$、$h = 500\\text{ mm}$、$b_f' = 400\\text{ mm}$、$h_f' = 80\\text{ mm}$，混凝土强度等级 C30，HRB400 钢筋，环境类别为一类，承受弯矩设计值 $M = 300\\text{ kN}\\cdot\\text{m}$。试求该截面所需的纵向受拉钢筋。",
+    "figures": [
+      {
+        "path": "img/examples/3-7-t-type2.webp",
+        "alt": "杨卫忠课件 3.6 第二类 T 形截面设计计算流程图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：算 $M_f' < M$ 判为第二类 T 形 $\\rightarrow$ 先扣悬出翼缘弯矩 $M_1$ $\\rightarrow$ 剩余 $M_2$ 按腹板宽 $b$ 算单筋得 $x$（必查 $\\xi \\le \\xi_b$）$\\rightarrow$ 把翼缘配筋与腹板配筋相加得总 $A_s$。\n\n1. **确定参数并判别 T 形截面类型**：\n   - C30：$f_c = 14.3\\text{ N/mm}^2$，$f_t = 1.43\\text{ N/mm}^2$，$\\alpha_1 = 1.0$；HRB400：$f_y = 360\\text{ N/mm}^2$，$\\xi_b = 0.518$，$\\alpha_{s,\\max} = 0.384$；\n   - 一类环境，预计两排纵筋取 $a_s = 60\\text{ mm}$，得 $h_0 = 500 - 60 = 440\\text{ mm}$；\n   - 判别界限弯矩：\n     $$M_f' = \\alpha_1 f_c b_f' h_f' \\left(h_0 - \\frac{h_f'}{2}\\right) = 1.0 \\times 14.3 \\times 400 \\times 80 \\times (440 - 40) = \\mathbf{183.04\\text{ kN}\\cdot\\text{m}} < M = 300\\text{ kN}\\cdot\\text{m}$$\n     故属**第二类 T 形截面**（中和轴进入腹板，$x > h_f'$）。\n2. **分解悬出翼缘弯矩 $M_1$ 与腹板弯矩 $M_2$，求腹板受压区高度 $x$**：\n   - 悬出翼缘承担弯矩：\n     $$M_1 = \\alpha_1 f_c (b_f' - b) h_f' \\left(h_0 - \\frac{h_f'}{2}\\right) = 1.0 \\times 14.3 \\times (400 - 200) \\times 80 \\times (440 - 40) = \\mathbf{91.52\\text{ kN}\\cdot\\text{m}}$$\n   - 腹板承担弯矩：$M_2 = M - M_1 = 300.0 - 91.52 = \\mathbf{208.48\\text{ kN}\\cdot\\text{m}}$；\n   - 按宽 $b = 200\\text{ mm}$ 腹板单筋矩形计算并**必查防超筋**：\n     $$\\alpha_s = \\frac{M_2}{\\alpha_1 f_c b h_0^2} = \\frac{208.48 \\times 10^6}{1.0 \\times 14.3 \\times 200 \\times 440^2} = 0.3765 \\le \\alpha_{s,\\max} = 0.384$$\n     $$\\xi = 1 - \\sqrt{1 - 2 \\times 0.3765} = 0.5031 \\le \\xi_b = 0.518, \\qquad x = 0.5031 \\times 440 = \\mathbf{221.35\\text{ mm}}$$\n3. **合成总受拉纵筋 $A_s$ 并选筋回代校核**：\n   - 悬出翼缘对应受拉筋 $A_{s1} = \\dfrac{14.3 \\times 200 \\times 80}{360} = 635.6\\text{ mm}^2$；腹板对应受拉筋 $A_{s2} = \\dfrac{14.3 \\times 200 \\times 221.35}{360} = 1758.5\\text{ mm}^2$；\n   - 总受拉纵筋面积：$A_s = 635.6 + 1758.5 = \\mathbf{2394.1\\text{ mm}^2}$（防少筋 $A_{s,\\min} = 0.20\\% \\times 200 \\times 500 = 200\\text{ mm}^2$，自动满足）；\n   - **选筋**：选下排 $3\\text{C}25$、上排 $3\\text{C}20$（实配 $A_s = 1473 + 942 = 2415\\text{ mm}^2$）；按 $h_0 = 440\\text{ mm}$ 回代得 $x = 223.99\\text{ mm} < \\xi_b h_0 = 227.92\\text{ mm}$，$M_u = 301.64\\text{ kN}\\cdot\\text{m} \\ge 300\\text{ kN}\\cdot\\text{m}$，安全合格！"
+  },
+  {
+    "id": "3-8",
+    "number": "3.8",
+    "title": "作业原题 3-8：第二类 T 形截面梁承载力校核（老师作业③）",
+    "pages": "教材 P.83 习题 3-8（作业黄框③）",
+    "problem": "已知 T 形截面梁截面尺寸 $h = 700\\text{ mm}$、$b = 300\\text{ mm}$、$h_f' = 120\\text{ mm}$、$b_f' = 600\\text{ mm}$，梁底配 HRB400 纵向受拉钢筋 $8\\text{C}22$（$A_s = 3041\\text{ mm}^2$），混凝土强度等级 C30，环境类别为一类，承受弯矩设计值 $M = 600\\text{ kN}\\cdot\\text{m}$。试复核此截面是否安全。",
+    "figures": [
+      {
+        "path": "img/examples/3-8-t-check.webp",
+        "alt": "杨卫忠课件 3.6 第二类 T 形截面校核计算流程图"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：先定双排 $h_0$ $\\rightarrow$ 校核题比较拉力 $f_y A_s$ 与翼缘压力 $C_f$ 判类别 $\\rightarrow$ 属第二类则算 $x$ 并双检 $\\xi \\le \\xi_b$ 与 $\\rho \\ge \\rho_{\\min}$ $\\rightarrow$ 代入第二类公式算 $M_u$ 并与 $M$ 比较。\n\n1. **确定有效高度 $h_0$ 并判别 T 形截面类型**：\n   - C30：$f_c = 14.3\\text{ N/mm}^2$，$f_t = 1.43\\text{ N/mm}^2$，$\\alpha_1 = 1.0$；HRB400：$f_y = 360\\text{ N/mm}^2$，$\\xi_b = 0.518$；\n   - $b = 300\\text{ mm}$ 梁底配 $8\\text{C}22$ 需分两排布置，一类环境按课件表取双排 $a_s = 65\\text{ mm}$，得 $h_0 = 700 - 65 = 635\\text{ mm}$；\n   - **校核题判别式（比较 $f_y A_s$ 与 $C_f$！）**：\n     $$f_y A_s = 360 \\times 3041 = \\mathbf{1094.76\\text{ kN}} > C_f = \\alpha_1 f_c b_f' h_f' = 1.0 \\times 14.3 \\times 600 \\times 120 = \\mathbf{1029.60\\text{ kN}}$$\n     故属于**第二类 T 形截面**（中和轴进入腹板）。\n2. **求受压区高度 $x$ 并双检适用条件**：\n   $$x = \\frac{f_y A_s - \\alpha_1 f_c (b_f' - b) h_f'}{\\alpha_1 f_c b} = \\frac{1094760 - 1.0 \\times 14.3 \\times (600 - 300) \\times 120}{1.0 \\times 14.3 \\times 300} = \\frac{579960}{4290} = \\mathbf{135.19\\text{ mm}}$$\n   - 防超筋：$\\xi = \\dfrac{x}{h_0} = \\dfrac{135.19}{635} = 0.2129 \\le \\xi_b = 0.518$，满足；\n   - 防少筋（按腹板 $bh$）：$\\rho = \\dfrac{3041}{300 \\times 700} = 1.45\\% \\ge \\rho_{\\min} = 0.20\\%$，满足。\n3. **计算正截面极限受弯承载力 $M_u$ 并判定安全性**：\n   $$M_u = \\alpha_1 f_c (b_f' - b) h_f' \\left(h_0 - \\frac{h_f'}{2}\\right) + \\alpha_1 f_c b x \\left(h_0 - \\frac{x}{2}\\right)$$\n   $$M_u = 14.3 \\times 300 \\times 120 \\times (635 - 60) + 14.3 \\times 300 \\times 135.19 \\times \\left(635 - \\frac{135.19}{2}\\right) = 296.01 + 329.07 = \\mathbf{625.08\\text{ kN}\\cdot\\text{m}}$$\n   - **结论**：$M_u = 625.08\\text{ kN}\\cdot\\text{m} \\ge M = 600\\text{ kN}\\cdot\\text{m}$，故**此 T 形截面正截面受弯承载力安全**。"
+  }
+]

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="16" y="22" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第4章 图解(2)：抵抗弯矩图 MR、弯起构造与支座锚固/截断/腰筋速查</text>
+  <line x1="16" y1="31" x2="624" y2="31" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: MR DIAGRAM & BENT-UP DETAILING ================= -->
+  <text x="16" y="48" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">一、抵抗弯矩图 MR 与纵筋弯起构造（保斜截面受弯）</text>
+
+  <!-- M and MR Diagram Container -->
+  <rect x="16" y="54" width="326" height="102" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Baseline (left half of simply-supported beam) -->
+  <line x1="30" y1="68" x2="328" y2="68" stroke="#475569" stroke-width="1.2"/>
+  <line x1="30" y1="63" x2="30" y2="148" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="322" y1="63" x2="322" y2="152" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="22" y="63" font-size="8.5" fill="#475569" font-family="sans-serif">支座</text>
+  <text x="304" y="63" font-size="8.5" fill="#475569" font-family="sans-serif">跨中</text>
+
+  <!-- Resisting Moment MR envelope (teal, outside M) -->
+  <polyline points="30,112 128,112 170,146 322,146" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+  <!-- Dashed extension of remaining bars capacity -->
+  <line x1="128" y1="112" x2="322" y2="112" stroke="#0F766E" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="242" y="107" font-size="8.5" fill="#0F766E" font-family="sans-serif">其余纵筋 MR,余</text>
+
+  <!-- Bending Moment M parabola (blue) -->
+  <path d="M 30 68 Q 160 140 322 142" fill="none" stroke="#1B4FD8" stroke-width="2"/>
+  <text x="56" y="95" font-size="9.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">外荷载 M 图</text>
+  <text x="234" y="154" font-size="8.8" font-weight="bold" fill="#0F766E" font-family="sans-serif">MR 图(必须全包 M)</text>
+
+  <!-- Vertical guides for key points -->
+  <line x1="170" y1="146" x2="170" y2="180" stroke="#B85D19" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <circle cx="206" cy="112" r="3.5" fill="#B85D19"/>
+  <line x1="206" y1="86" x2="206" y2="112" stroke="#B85D19" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="210" y="83" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">不需要点</text>
+
+  <circle cx="284" cy="140" r="3.5" fill="#1B4FD8"/>
+  <text x="246" y="133" font-size="8.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">充分利用点</text>
+
+  <circle cx="170" cy="146" r="3.5" fill="#0F766E"/>
+  <text x="122" y="151" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">弯起点</text>
+
+  <!-- s1 >= 0.5 h0 arrow between x=170 and x=206 -->
+  <line x1="170" y1="90" x2="170" y2="146" stroke="#B85D19" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="172" y1="94" x2="204" y2="94" stroke="#B85D19" stroke-width="1.4" marker-start="url(#arr-o2)" marker-end="url(#arr-o2)"/>
+  <text x="148" y="86" font-size="9.2" font-weight="bold" fill="#B85D19" font-family="sans-serif">s₁ ≥ 0.5h₀</text>
+
+  <!-- Anchorage label cleanly placed in band y=160..176 -->
+  <text x="22" y="168" font-size="8.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">弯终点锚固：受拉区 ≥ 20d ｜ 受压区 ≥ 10d</text>
+  <line x1="74" y1="174" x2="136" y2="174" stroke="#B85D19" stroke-width="1.2" marker-start="url(#arr-o2)" marker-end="url(#arr-o2)"/>
+
+  <!-- Beam Elevation Below MR -->
+  <rect x="30" y="180" width="292" height="46" fill="#FFFFFF" stroke="#13202C" stroke-width="1.4"/>
+  <polygon points="36,226 28,236 44,236" fill="#475569"/>
+  <!-- Top & bottom continuous bars -->
+  <line x1="34" y1="188" x2="318" y2="188" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="34" y1="219" x2="318" y2="219" stroke="#13202C" stroke-width="2"/>
+  <!-- Bent-up bar in orange -->
+  <polyline points="230,219 170,219 136,188 74,188" fill="none" stroke="#B85D19" stroke-width="2.4"/>
+  <!-- First row near support (dashed reference) -->
+  <polyline points="116,219 92,219 58,188 36,188" fill="none" stroke="#1B4FD8" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <!-- Spacing s <= smax -->
+  <text x="180" y="207" font-size="8.5" fill="#13202C" font-family="sans-serif">弯起角45°/60°；邻排距≤smax</text>
+  <text x="50" y="237" font-size="8.3" fill="#475569" font-family="sans-serif">首排弯终点距支座边 ≈ 50mm（光圆末端加弯钩）</text>
+
+  <!-- Left Bottom Red-Flag Box -->
+  <rect x="16" y="244" width="326" height="64" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="16" y="244" width="4" height="64" rx="2" fill="#DC2626"/>
+  <text x="26" y="259" font-size="9.8" font-weight="bold" fill="#DC2626" font-family="sans-serif">弯起构造三大考试红线（必考改错/简答）：</text>
+  <text x="26" y="274" font-size="9" fill="#13202C" font-family="sans-serif">• 外移 s₁ ≥ 0.5h₀ 是保「斜截面受弯」(课件p12误印受剪！)</text>
+  <text x="26" y="288" font-size="9" fill="#13202C" font-family="sans-serif">• 梁侧边钢筋不宜弯起，角部钢筋严禁弯起（防劈裂）</text>
+  <text x="26" y="302" font-size="9" fill="#13202C" font-family="sans-serif">• 严禁设「浮筋」(两端皆停在受拉区无锚固)；可设鸭筋/吊筋</text>
+
+  <!-- Vertical Divider -->
+  <line x1="350" y1="38" x2="350" y2="308" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= RIGHT PANEL: SUPPORT ANCHORAGE, CUTOFF & SIDE BARS ================= -->
+  <!-- Block A: Support Anchorage -->
+  <text x="358" y="48" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">二、简支支座下部纵筋锚固 las</text>
+  <rect x="358" y="54" width="268" height="84" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Support Wall + Beam Cutaway -->
+  <rect x="366" y="96" width="52" height="34" fill="#CBD5E1" stroke="#475569" stroke-width="1"/>
+  <text x="378" y="117" font-size="9" fill="#334155" font-family="sans-serif">支座</text>
+  <rect x="378" y="62" width="112" height="34" fill="#FFFFFF" stroke="#13202C" stroke-width="1.4"/>
+  <!-- Bottom rebar anchoring into support -->
+  <line x1="384" y1="89" x2="486" y2="89" stroke="#1B4FD8" stroke-width="2.4"/>
+  <line x1="418" y1="62" x2="418" y2="104" stroke="#B85D19" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="384" y1="89" x2="384" y2="104" stroke="#B85D19" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="385" y1="103" x2="417" y2="103" stroke="#B85D19" stroke-width="1.3" marker-start="url(#arr-o2)" marker-end="url(#arr-o2)"/>
+  <rect x="392" y="106" width="18" height="12" rx="2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="394" y="115" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">las</text>
+  <text x="430" y="79" font-size="8.5" fill="#475569" font-family="sans-serif">支座边缘</text>
+
+  <!-- Values Box Right of Cutaway -->
+  <rect x="496" y="60" width="124" height="52" rx="4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="502" y="74" font-size="8.8" font-weight="bold" fill="#0F766E" font-family="sans-serif">V ≤ 0.7ftbh₀：≥ 5d</text>
+  <text x="502" y="89" font-size="8.8" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">V &gt; 0.7 带肋：≥ 12d</text>
+  <text x="502" y="104" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">V &gt; 0.7 光圆：≥ 15d</text>
+  <text x="424" y="128" font-size="8.5" fill="#475569" font-family="sans-serif">板底筋伸入支座均 ≥ 5d；中支座受拉 ≥ la</text>
+
+  <!-- Block B: Negative Rebar Cutoff Table (Fig 4-37) -->
+  <text x="358" y="154" font-size="10.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">三、支座负筋截断速查（图4-37）</text>
+  <rect x="358" y="160" width="268" height="72" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Table Header -->
+  <rect x="358" y="160" width="268" height="18" rx="3" fill="#DBEAFE"/>
+  <text x="363" y="173" font-size="8.5" font-weight="bold" fill="#1E3A8A" font-family="sans-serif">剪力与截断点位置</text>
+  <text x="458" y="173" font-size="8.5" font-weight="bold" fill="#1E3A8A" font-family="sans-serif">伸出(充分点)</text>
+  <text x="539" y="173" font-size="8.5" font-weight="bold" fill="#1E3A8A" font-family="sans-serif">延伸(不需要点)</text>
+  <!-- Row 1 -->
+  <line x1="358" y1="178" x2="626" y2="178" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="363" y="191" font-size="8.3" fill="#13202C" font-family="sans-serif">V ≤ 0.7 ft b h₀</text>
+  <text x="458" y="191" font-size="8.3" font-weight="bold" fill="#0F766E" font-family="sans-serif">≥ 1.2 la</text>
+  <text x="539" y="191" font-size="8.3" fill="#13202C" font-family="sans-serif">≥ 20d</text>
+  <!-- Row 2 (highlight) -->
+  <rect x="359" y="196" width="266" height="18" fill="#FFF7ED"/>
+  <line x1="358" y1="196" x2="626" y2="196" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="363" y="209" font-size="8.3" font-weight="bold" fill="#B85D19" font-family="sans-serif">V &gt; 0.7 负弯受拉区</text>
+  <text x="458" y="209" font-size="8.3" font-weight="bold" fill="#B85D19" font-family="sans-serif">≥ 1.2la+1.7h₀</text>
+  <text x="539" y="209" font-size="8.3" font-weight="bold" fill="#B85D19" font-family="sans-serif">≥ 1.3h₀且≥20d</text>
+  <!-- Row 3 -->
+  <line x1="358" y1="214" x2="626" y2="214" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="363" y="227" font-size="8.3" fill="#13202C" font-family="sans-serif">V &gt; 0.7 负弯受压区</text>
+  <text x="458" y="227" font-size="8.3" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">≥ 1.2la+h₀</text>
+  <text x="539" y="227" font-size="8.3" fill="#13202C" font-family="sans-serif">≥ h₀且≥20d</text>
+  <!-- Column dividers -->
+  <line x1="454" y1="160" x2="454" y2="232" stroke="#CBD5E1" stroke-width="0.8"/>
+  <line x1="535" y1="160" x2="535" y2="232" stroke="#CBD5E1" stroke-width="0.8"/>
+
+  <!-- Block C: Side Bars (腰筋) & Other Detailing -->
+  <rect x="358" y="238" width="268" height="70" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Mini Beam Cross Section -->
+  <rect x="368" y="246" width="34" height="54" fill="#FFFFFF" stroke="#13202C" stroke-width="1.4"/>
+  <rect x="372" y="250" width="26" height="46" fill="none" stroke="#1B4FD8" stroke-width="1"/>
+  <!-- Top hanger bars -->
+  <circle cx="375" cy="253" r="2.2" fill="#0F766E"/>
+  <circle cx="395" cy="253" r="2.2" fill="#0F766E"/>
+  <!-- Side bars (腰筋) -->
+  <circle cx="375" cy="273" r="2.4" fill="#B85D19"/>
+  <circle cx="395" cy="273" r="2.4" fill="#B85D19"/>
+  <!-- Bottom main bars -->
+  <circle cx="375" cy="293" r="2.6" fill="#13202C"/>
+  <circle cx="385" cy="293" r="2.6" fill="#13202C"/>
+  <circle cx="395" cy="293" r="2.6" fill="#13202C"/>
+  <text x="405" y="276" font-size="8.2" font-weight="bold" fill="#B85D19" font-family="sans-serif">腰筋</text>
+
+  <!-- Right Detailing Bullets -->
+  <text x="430" y="253" font-size="9.2" font-weight="bold" fill="#B85D19" font-family="sans-serif">• 腰筋：腹板 hw ≥ 450mm 两侧必设</text>
+  <text x="430" y="268" font-size="8.8" fill="#13202C" font-family="sans-serif">• 架立筋：&lt;4m取8；4~6m取10；&gt;6m取12</text>
+  <text x="430" y="283" font-size="8.8" fill="#13202C" font-family="sans-serif">• 构造箍：h&gt;300全长；150~300两端l₀/4</text>
+  <text x="430" y="298" font-size="8.8" fill="#13202C" font-family="sans-serif">• 搭接长：受拉 ≥ 300mm；受压 ≥ 200mm</text>
+</svg>

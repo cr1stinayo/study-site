@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="sans-serif">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="tick" viewBox="0 0 6 10" refX="3" refY="5" markerWidth="4" markerHeight="7" orient="auto">
+      <line x1="1" y1="9" x2="5" y2="1" stroke="#475569" stroke-width="1.3"/>
+    </marker>
+  </defs>
+
+  <!-- Main Title -->
+  <text x="320" y="21" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#13202C">偏心受拉破坏形态与几何偏心距对比（偏拉不考虑附加偏心距 e<tspan dy="3" font-size="9.5">a</tspan><tspan dy="-3">）</tspan></text>
+
+  <!-- ==================== LEFT PANEL: SMALL ECCENTRIC TENSION ==================== -->
+  <rect x="12" y="31" width="302" height="233" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="18" y="37" width="290" height="22" rx="4" fill="#DBEAFE"/>
+  <text x="163" y="52" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">一、小偏心受拉：e<tspan dy="2.5" font-size="8.5">0</tspan><tspan dy="-2.5"> ≤ h/2 − a</tspan><tspan dy="2.5" font-size="8.5">s</tspan><tspan dy="-2.5">（N 在两筋之间）</tspan></text>
+
+  <!-- Extension lines (left panel) -->
+  <line x1="80" y1="81" x2="80" y2="134" stroke="#94A3B8" stroke-width="0.9"/>
+  <line x1="154" y1="98" x2="154" y2="134" stroke="#0F766E" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="228" y1="115" x2="228" y2="134" stroke="#94A3B8" stroke-width="0.9"/>
+
+  <!-- Dimension lines (left panel) -->
+  <!-- e' -->
+  <line x1="80" y1="87" x2="192" y2="87" stroke="#475569" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text x="136" y="83" text-anchor="middle" font-size="9.5" fill="#13202C">e' = h/2 + e<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> − a</tspan><tspan dy="2" font-size="7.5">s</tspan><tspan dy="-2">'</tspan></text>
+  <!-- e0 -->
+  <line x1="154" y1="104" x2="192" y2="104" stroke="#0F766E" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text x="173" y="100" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0F766E">e<tspan dy="2" font-size="7.5">0</tspan></text>
+  <!-- e -->
+  <line x1="192" y1="121" x2="228" y2="121" stroke="#B85D19" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text x="210" y="117" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19">e</text>
+
+  <!-- Applied N (upward, between As' and As) -->
+  <line x1="192" y1="134" x2="192" y2="75" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="202" y="83" font-size="12" font-weight="bold" fill="#DC2626">N</text>
+
+  <!-- Section (fully cracked concrete) -->
+  <rect x="56" y="134" width="196" height="34" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- Cracks -->
+  <polyline points="114,134 111,145 116,156 113,168" fill="none" stroke="#94A3B8" stroke-width="1"/>
+  <polyline points="196,134 199,145 194,156 197,168" fill="none" stroke="#94A3B8" stroke-width="1"/>
+  <text x="154" y="154" text-anchor="middle" font-size="9.5" fill="#475569">全截面开裂，砼退出工作</text>
+
+  <!-- Centerline below section -->
+  <line x1="154" y1="168" x2="154" y2="196" stroke="#0F766E" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="154" y="206" text-anchor="middle" font-size="9" fill="#0F766E">形心轴</text>
+
+  <!-- Rebars and downward tension forces -->
+  <circle cx="80" cy="151" r="3.6" fill="#1B4FD8"/>
+  <line x1="80" y1="155" x2="80" y2="192" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="80" y="206" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#1B4FD8">f<tspan dy="2" font-size="7.5">y</tspan><tspan dy="-2">A</tspan><tspan dy="2" font-size="7.5">s</tspan><tspan dy="-2">' (受拉!)</tspan></text>
+
+  <circle cx="228" cy="151" r="3.6" fill="#1B4FD8"/>
+  <line x1="228" y1="155" x2="228" y2="192" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="228" y="206" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#1B4FD8">f<tspan dy="2" font-size="7.5">y</tspan><tspan dy="-2">A</tspan><tspan dy="2" font-size="7.5">s</tspan><tspan dy="-2"> (受拉)</tspan></text>
+
+  <!-- Small edge labels as', as -->
+  <text x="66" y="178" text-anchor="middle" font-size="8.5" fill="#64748B">a<tspan dy="2" font-size="6.8">s</tspan><tspan dy="-2">'</tspan></text>
+  <text x="241" y="178" text-anchor="middle" font-size="8.5" fill="#64748B">a<tspan dy="2" font-size="6.8">s</tspan></text>
+
+  <!-- Left formula box -->
+  <rect x="18" y="212" width="290" height="47" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="163" y="226" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#1E3A8A">e = h/2 − e<tspan dy="2" font-size="7.2">0</tspan><tspan dy="-2"> − a</tspan><tspan dy="2" font-size="7.2">s</tspan><tspan dy="-2">   |   e' = h/2 + e</tspan><tspan dy="2" font-size="7.2">0</tspan><tspan dy="-2"> − a</tspan><tspan dy="2" font-size="7.2">s</tspan><tspan dy="-2">'</tspan></text>
+  <text x="163" y="241" text-anchor="middle" font-size="9.2" fill="#13202C">两侧均用 f<tspan dy="2" font-size="7">y</tspan><tspan dy="-2">：Ne' = f</tspan><tspan dy="2" font-size="7">y</tspan><tspan dy="-2">A</tspan><tspan dy="2" font-size="7">s</tspan><tspan dy="-2">(h</tspan><tspan dy="2" font-size="7">0</tspan><tspan dy="-2">−a</tspan><tspan dy="2" font-size="7">s</tspan><tspan dy="-2">')，Ne = f</tspan><tspan dy="2" font-size="7">y</tspan><tspan dy="-2">A</tspan><tspan dy="2" font-size="7">s</tspan><tspan dy="-2">'(h</tspan><tspan dy="2" font-size="7">0</tspan><tspan dy="-2">−a</tspan><tspan dy="2" font-size="7">s</tspan><tspan dy="-2">')</tspan></text>
+  <text x="163" y="254" text-anchor="middle" font-size="8.6" fill="#475569">特例 e<tspan dy="1.8" font-size="6.8">0</tspan><tspan dy="-1.8"> = 0 即轴心受拉：N ≤ f</tspan><tspan dy="1.8" font-size="6.8">y</tspan><tspan dy="-1.8">A</tspan><tspan dy="1.8" font-size="6.8">s</tspan><tspan dy="-1.8">（与混凝土强度无关）</tspan></text>
+
+  <!-- ==================== RIGHT PANEL: LARGE ECCENTRIC TENSION ==================== -->
+  <rect x="326" y="31" width="302" height="233" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="332" y="37" width="290" height="22" rx="4" fill="#FEEBC8"/>
+  <text x="477" y="52" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9A3412">二、大偏心受拉：e<tspan dy="2.5" font-size="8.5">0</tspan><tspan dy="-2.5"> &gt; h/2 − a</tspan><tspan dy="2.5" font-size="8.5">s</tspan><tspan dy="-2.5">（N 在两筋之外）</tspan></text>
+
+  <!-- Extension lines (right panel) -->
+  <line x1="364" y1="81" x2="364" y2="134" stroke="#94A3B8" stroke-width="0.9"/>
+  <line x1="436" y1="98" x2="436" y2="134" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="504" y1="115" x2="504" y2="134" stroke="#94A3B8" stroke-width="0.9"/>
+  <line x1="524" y1="134" x2="596" y2="134" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Dimension lines (right panel) -->
+  <!-- e' -->
+  <line x1="364" y1="87" x2="586" y2="87" stroke="#475569" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text x="475" y="83" text-anchor="middle" font-size="9.5" fill="#13202C">e' = e<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> + h/2 − a</tspan><tspan dy="2" font-size="7.5">s</tspan><tspan dy="-2">'</tspan></text>
+  <!-- e0 -->
+  <line x1="436" y1="104" x2="586" y2="104" stroke="#64748B" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text x="511" y="100" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">e<tspan dy="2" font-size="7.5">0</tspan></text>
+  <!-- e -->
+  <line x1="504" y1="121" x2="586" y2="121" stroke="#B85D19" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text x="545" y="117" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19">e</text>
+
+  <!-- Compression zone width x -->
+  <line x1="348" y1="124" x2="404" y2="124" stroke="#0F766E" stroke-width="1.1" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text x="376" y="120" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0F766E">x</text>
+
+  <!-- Applied N (upward, outside As) -->
+  <line x1="586" y1="134" x2="586" y2="75" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="598" y="83" font-size="12" font-weight="bold" fill="#DC2626">N</text>
+
+  <!-- Section (left compressed, right cracked/tension) -->
+  <rect x="348" y="134" width="176" height="34" fill="#FFFFFF" stroke="#13202C" stroke-width="1.2"/>
+  <rect x="348" y="134" width="56" height="34" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="386" y="154" text-anchor="middle" font-size="8.8" fill="#0F766E">受压</text>
+  <!-- Crack on right tension side -->
+  <polyline points="468,134 465,146 470,157 467,168" fill="none" stroke="#94A3B8" stroke-width="1"/>
+  <text x="454" y="154" text-anchor="middle" font-size="8.8" fill="#64748B">受拉区</text>
+
+  <!-- Concrete compression stress block below left zone -->
+  <rect x="348" y="168" width="56" height="17" fill="#99F6E4" stroke="#0F766E" stroke-width="1"/>
+  <text x="387" y="180" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#0F766E">α<tspan dy="1.8" font-size="6.8">1</tspan><tspan dy="-1.8">f</tspan><tspan dy="1.8" font-size="6.8">c</tspan></text>
+
+  <!-- Centerline below section -->
+  <line x1="436" y1="168" x2="436" y2="196" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="436" y="206" text-anchor="middle" font-size="9" fill="#64748B">形心轴</text>
+
+  <!-- Compression steel As' (upward arrow) -->
+  <circle cx="364" cy="151" r="3.6" fill="#0F766E"/>
+  <line x1="364" y1="194" x2="364" y2="159" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="368" y="206" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0F766E">f<tspan dy="2" font-size="7.5">y</tspan><tspan dy="-2">'A</tspan><tspan dy="2" font-size="7.5">s</tspan><tspan dy="-2">' (受压)</tspan></text>
+
+  <!-- Tension steel As (downward arrow) -->
+  <circle cx="504" cy="151" r="3.6" fill="#1B4FD8"/>
+  <line x1="504" y1="155" x2="504" y2="192" stroke="#1B4FD8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="504" y="206" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1B4FD8">f<tspan dy="2" font-size="7.5">y</tspan><tspan dy="-2">A</tspan><tspan dy="2" font-size="7.5">s</tspan><tspan dy="-2"> (受拉)</tspan></text>
+
+  <!-- Right formula box -->
+  <rect x="332" y="212" width="290" height="47" rx="4" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="477" y="226" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#9A3412">e = e<tspan dy="2" font-size="7.2">0</tspan><tspan dy="-2"> − h/2 + a</tspan><tspan dy="2" font-size="7.2">s</tspan><tspan dy="-2">   |   e' = e</tspan><tspan dy="2" font-size="7.2">0</tspan><tspan dy="-2"> + h/2 − a</tspan><tspan dy="2" font-size="7.2">s</tspan><tspan dy="-2">'</tspan></text>
+  <text x="477" y="241" text-anchor="middle" font-size="9.1" fill="#13202C">一侧压一侧拉（似大偏压反向），验算 2a<tspan dy="1.8" font-size="7">s</tspan><tspan dy="-1.8">' ≤ x ≤ ξ</tspan><tspan dy="1.8" font-size="7">b</tspan><tspan dy="-1.8">h</tspan><tspan dy="1.8" font-size="7">0</tspan></text>
+  <text x="477" y="254" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#1B4FD8">对称配筋 / x &lt; 2a<tspan dy="1.8" font-size="7">s</tspan><tspan dy="-1.8">' 直接对 A</tspan><tspan dy="1.8" font-size="7">s</tspan><tspan dy="-1.8">' 取矩：Ne' = f</tspan><tspan dy="1.8" font-size="7">y</tspan><tspan dy="-1.8">A</tspan><tspan dy="1.8" font-size="7">s</tspan><tspan dy="-1.8">(h</tspan><tspan dy="1.8" font-size="7">0</tspan><tspan dy="-1.8">−a</tspan><tspan dy="1.8" font-size="7">s</tspan><tspan dy="-1.8">')</tspan></text>
+
+  <!-- ==================== BOTTOM RED ALERT BANNER ==================== -->
+  <rect x="12" y="271" width="616" height="41" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="320" y="287" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#B91C1C">⚠ 考场红灯必背：① 偏心受拉不考虑附加偏心距 e<tspan dy="2" font-size="8">a</tspan><tspan dy="-2">（直接用 e</tspan><tspan dy="2" font-size="8">0</tspan><tspan dy="-2"> = M/N 判别）！② 大小偏拉的 e 正负号互反！</tspan></text>
+  <text x="320" y="304" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#991B1B">③ GB/T 50010 第 8.4.2 条：轴心受拉及小偏心受拉杆件的纵向受力钢筋不得采用绑扎搭接！</text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Title Bar -->
+  <text x="20" y="23" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第8章 正常使用极限状态核心：最大裂缝宽度 w_max 与挠度 f 速查</text>
+  <line x1="20" y1="32" x2="620" y2="32" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="320" y1="38" x2="320" y2="312" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- ==================== LEFT PANEL: CRACK WIDTH ==================== -->
+  <text x="20" y="50" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 裂缝宽度验算（RC用准永久组合 M_q/N_q）</text>
+
+  <!-- Sub-diagram 1A: Effective tension area A_te -->
+  <rect x="24" y="60" width="58" height="72" fill="#F8FAFC" stroke="#13202C" stroke-width="1.5"/>
+  <rect x="24" y="96" width="58" height="36" fill="#DBEAFE" stroke="#1B4FD8" stroke-width="1"/>
+  <line x1="20" y1="96" x2="86" y2="96" stroke="#64748B" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <circle cx="37" cy="121" r="3" fill="#1B4FD8"/>
+  <circle cx="53" cy="121" r="3" fill="#1B4FD8"/>
+  <circle cx="69" cy="121" r="3" fill="#1B4FD8"/>
+  <text x="53" y="81" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">受压区</text>
+  <text x="53" y="110" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">A_te=0.5bh</text>
+  <text x="89" y="99" font-size="8.5" fill="#475569" font-family="sans-serif">0.5h</text>
+  <line x1="87" y1="124" x2="87" y2="132" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="90" y="131" font-size="8.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">c_s</text>
+
+  <!-- Sub-diagram 1B: Crack spacing l_m and strain coefficient psi -->
+  <rect x="118" y="60" width="190" height="72" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="130" y="68" width="166" height="23" fill="#F1F5F9" stroke="#13202C" stroke-width="1.2"/>
+  <path d="M 162 91 L 164 76 L 167 91" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.2"/>
+  <path d="M 262 91 L 264 76 L 267 91" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.2"/>
+  <line x1="130" y1="85" x2="296" y2="85" stroke="#1B4FD8" stroke-width="1.6"/>
+  <line x1="165" y1="98" x2="263" y2="98" stroke="#475569" stroke-width="1" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+  <text x="214" y="107" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#13202C" font-family="sans-serif">平均间距 l_m (介于 l ~ 2l)</text>
+  <path d="M 164 114 Q 214 127 264 114" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+  <line x1="164" y1="114" x2="264" y2="114" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <text x="214" y="129" text-anchor="middle" font-size="8.5" fill="#0F766E" font-family="sans-serif">ε_sm = ψ·ε_sq（ψ∈[0.2,1.0] 砼受拉）</text>
+
+  <!-- Core Crack Formula Card -->
+  <rect x="20" y="139" width="288" height="72" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="20" y="139" width="4" height="72" rx="2" fill="#1B4FD8"/>
+  <text x="166" y="156" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#13202C" font-family="sans-serif">w_max = α_cr·ψ·(σ_sq/E_s)·(1.9c_s + 0.08d_eq/ρ_te)</text>
+  <rect x="30" y="164" width="88" height="17" rx="3" fill="#FEEBC8"/>
+  <text x="74" y="176" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">1.9c_s: 无滑移项</text>
+  <rect x="124" y="164" width="108" height="17" rx="3" fill="#DBEAFE"/>
+  <text x="178" y="176" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">0.08d_eq/ρ_te: 滑移项</text>
+  <rect x="238" y="164" width="62" height="17" rx="3" fill="#FEF2F2"/>
+  <text x="269" y="176" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">95%保证率</text>
+  <text x="166" y="199" text-anchor="middle" font-size="9.2" fill="#475569" font-family="sans-serif">ψ = 1.1 − 0.65 f_tk/(σ_sq·ρ_te)（重复荷载取 1.0）</text>
+
+  <!-- Crack Key Parameters & Traps Card -->
+  <rect x="20" y="218" width="288" height="92" rx="5" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="30" y="234" font-size="9.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">★ 参数红线与提分口诀（w_max ≤ w_lim）</text>
+  <text x="30" y="250" font-size="9.2" fill="#13202C" font-family="sans-serif">• α_cr：受弯/偏压 1.9 | 偏拉 2.4 | 轴拉 2.7</text>
+  <text x="30" y="266" font-size="9.2" fill="#13202C" font-family="sans-serif">• 截断：c_s∈[20,65]mm | ρ_te≥0.01 | ν_i: 1.0/0.7</text>
+  <text x="30" y="282" font-size="9.2" fill="#13202C" font-family="sans-serif">• 特例：偏压 e_0/h_0≤0.55 免算 | 表层网片 ×0.7</text>
+  <text x="30" y="298" font-size="9.2" font-weight="bold" fill="#0F766E" font-family="sans-serif">• 减裂最有效：增 A_s + 细而密带肋筋（提砼弱）</text>
+
+  <!-- ==================== RIGHT PANEL: DEFLECTION ==================== -->
+  <text x="332" y="50" font-size="11.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">② 刚度与挠度验算（最小刚度原则）</text>
+
+  <!-- Sub-diagram 2A: Minimum Stiffness Principle -->
+  <rect x="332" y="58" width="288" height="74" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="346" y1="73" x2="496" y2="73" stroke="#13202C" stroke-width="2"/>
+  <polygon points="346,73 340,82 352,82" fill="none" stroke="#13202C" stroke-width="1.2"/>
+  <polygon points="496,73 490,82 502,82" fill="none" stroke="#13202C" stroke-width="1.2"/>
+  <line x1="362" y1="62" x2="362" y2="70" stroke="#1B4FD8" stroke-width="1" marker-end="url(#arr-b)"/>
+  <line x1="392" y1="62" x2="392" y2="70" stroke="#1B4FD8" stroke-width="1" marker-end="url(#arr-b)"/>
+  <line x1="421" y1="62" x2="421" y2="70" stroke="#1B4FD8" stroke-width="1" marker-end="url(#arr-b)"/>
+  <line x1="450" y1="62" x2="450" y2="70" stroke="#1B4FD8" stroke-width="1" marker-end="url(#arr-b)"/>
+  <line x1="480" y1="62" x2="480" y2="70" stroke="#1B4FD8" stroke-width="1" marker-end="url(#arr-b)"/>
+  <path d="M 346 73 Q 421 100 496 73" fill="none" stroke="#B85D19" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <line x1="421" y1="73" x2="421" y2="85" stroke="#B85D19" stroke-width="1.2" marker-end="url(#arr-o)"/>
+  <text x="427" y="85" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">f_max</text>
+  <line x1="346" y1="110" x2="496" y2="110" stroke="#0F766E" stroke-width="2"/>
+  <text x="421" y="105" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">同号弯矩区全段取 B_min</text>
+  <text x="421" y="124" text-anchor="middle" font-size="8.3" fill="#475569" font-family="sans-serif">（未裂第Ⅰ阶段 B = 0.85 E_c I_0）</text>
+  <rect x="506" y="64" width="108" height="62" rx="4" fill="#ECFDF5" stroke="#0F766E" stroke-width="1"/>
+  <text x="560" y="79" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#0F766E" font-family="sans-serif">正负弯矩跨条件</text>
+  <text x="560" y="94" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#13202C" font-family="sans-serif">0.5B_1 ≤ B_2 ≤ 2B_1</text>
+  <text x="560" y="109" text-anchor="middle" font-size="8.4" fill="#475569" font-family="sans-serif">全跨取跨中刚度 B_1</text>
+  <text x="560" y="121" text-anchor="middle" font-size="8" fill="#475569" font-family="sans-serif">（简化弹性算挠度）</text>
+
+  <!-- Step 1: Short-term stiffness B_s -->
+  <rect x="332" y="139" width="288" height="50" rx="5" fill="#EFF6FF" stroke="#1B4FD8" stroke-width="1.2"/>
+  <text x="342" y="154" font-size="9.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 短期刚度 B_s（单位 N·mm²）</text>
+  <text x="476" y="169" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#13202C" font-family="sans-serif">B_s = E_s A_s h_0² / [1.15ψ + 0.2 + 6α_Eρ/(1+3.5γ_f')]</text>
+  <text x="342" y="183" font-size="8.8" font-weight="bold" fill="#DC2626" font-family="sans-serif">⚠ 避坑：此处用 ρ = A_s/(bh_0)，绝不是 ρ_te！</text>
+
+  <!-- Down arrow 1->2 -->
+  <line x1="476" y1="189" x2="476" y2="197" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arr-t)"/>
+
+  <!-- Step 2: Long-term stiffness B -->
+  <rect x="332" y="199" width="288" height="39" rx="5" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="342" y="214" font-size="9.8" font-weight="bold" fill="#13202C" font-family="sans-serif">② 长期刚度：B = B_s / θ， θ = 2.0 − 0.4(ρ'/ρ)</text>
+  <text x="342" y="230" font-size="8.8" fill="#0F766E" font-family="sans-serif">倒T受拉翼缘 θ 增大20%(×1.2)；预应力按标准组合 M_k</text>
+
+  <!-- Down arrow 2->3 -->
+  <line x1="476" y1="238" x2="476" y2="246" stroke="#B85D19" stroke-width="1.4" marker-end="url(#arr-o)"/>
+
+  <!-- Step 3: Deflection Check -->
+  <rect x="332" y="248" width="288" height="37" rx="5" fill="#FFF7ED" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="342" y="263" font-size="9.2" font-weight="bold" fill="#13202C" font-family="sans-serif">③ 挠度：f = S·M_q·l_0²/B ≤ f_lim（均布 S=5/48）</text>
+  <text x="342" y="278" font-size="8.8" fill="#B85D19" font-family="sans-serif">楼盖 l_0&lt;7m→l_0/200 | 悬臂 l_0 取实际悬挑长 2 倍！</text>
+
+  <!-- Bottom Tip Bar -->
+  <rect x="332" y="290" width="288" height="20" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="476" y="303" text-anchor="middle" font-size="9" font-weight="bold" fill="#13202C" font-family="sans-serif">减小挠度王牌：增大梁高 h 最有效(∝h_0²)，提砼作用小</text>
+</svg>

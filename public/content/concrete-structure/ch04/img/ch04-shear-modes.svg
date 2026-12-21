@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="16" y="22" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第4章 图解(1)：斜截面三种脆性破坏形态（λ 决定）与现行受剪公式速查</text>
+  <line x1="16" y1="31" x2="624" y2="31" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: 3 FAILURE MODES ================= -->
+  <text x="16" y="48" font-size="11" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">一、三种破坏形态对比（均属脆性！V斜压 &gt; V剪压 &gt; V斜拉）</text>
+
+  <!-- Card 1: Diagonal Compression -->
+  <rect x="16" y="55" width="308" height="70" rx="5" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="16" y="55" width="4" height="70" rx="2" fill="#DC2626"/>
+  <!-- Mini Beam 1 -->
+  <rect x="28" y="75" width="102" height="32" fill="#FFFFFF" stroke="#13202C" stroke-width="1.2"/>
+  <polygon points="34,107 29,115 39,115" fill="#475569"/>
+  <polygon points="124,107 119,115 129,115" fill="#475569"/>
+  <!-- Load very close to support (a small) -->
+  <line x1="52" y1="60" x2="52" y2="73" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <text x="56" y="69" font-size="8.5" fill="#DC2626" font-weight="bold" font-family="sans-serif">a短(λ&lt;1)</text>
+  <!-- Parallel diagonal cracks -->
+  <polygon points="36,105 49,77 56,77 43,105" fill="#FECACA" opacity="0.7"/>
+  <line x1="35" y1="106" x2="48" y2="76" stroke="#DC2626" stroke-width="1.3"/>
+  <line x1="41" y1="106" x2="54" y2="76" stroke="#DC2626" stroke-width="1.3"/>
+  <line x1="47" y1="106" x2="60" y2="78" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="72" y="95" font-size="8.5" fill="#991B1B" font-family="sans-serif">斜向柱压碎</text>
+  <!-- Card 1 Text -->
+  <text x="138" y="71" font-size="10.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">1. 斜压破坏（λ &lt; 1 或超配箍）</text>
+  <text x="138" y="86" font-size="9.2" fill="#13202C" font-family="sans-serif">现象：多条平行腹剪裂缝，斜柱压碎</text>
+  <text x="138" y="100" font-size="9.2" fill="#475569" font-family="sans-serif">特点：V斜压最大；有腹筋时箍筋未屈服</text>
+  <text x="138" y="116" font-size="9.2" font-weight="bold" fill="#B85D19" font-family="sans-serif">防策[上限]：V ≤ 0.25βc fc b h₀</text>
+
+  <!-- Card 2: Shear Compression -->
+  <rect x="16" y="131" width="308" height="70" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="16" y="131" width="4" height="70" rx="2" fill="#1B4FD8"/>
+  <!-- Mini Beam 2 -->
+  <rect x="28" y="151" width="102" height="32" fill="#FFFFFF" stroke="#13202C" stroke-width="1.2"/>
+  <polygon points="34,183 29,191 39,191" fill="#475569"/>
+  <polygon points="124,183 119,191 129,191" fill="#475569"/>
+  <!-- Medium a -->
+  <line x1="76" y1="136" x2="76" y2="149" stroke="#1B4FD8" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <text x="80" y="145" font-size="8.5" fill="#1B4FD8" font-weight="bold" font-family="sans-serif">1≤λ≤3</text>
+  <!-- Critical flexural-shear crack + crush block -->
+  <path d="M 48 183 L 52 173 Q 60 163 73 156" fill="none" stroke="#1B4FD8" stroke-width="1.8"/>
+  <rect x="70" y="151" width="10" height="7" fill="#B85D19" opacity="0.8"/>
+  <line x1="60" y1="183" x2="62" y2="173" stroke="#94A3B8" stroke-width="1"/>
+  <text x="84" y="172" font-size="8.5" fill="#1E40AF" font-family="sans-serif">剪压区压碎</text>
+  <!-- Card 2 Text -->
+  <text x="138" y="147" font-size="10.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">2. 剪压破坏（1 ≤ λ ≤ 3，计算基准）</text>
+  <text x="138" y="162" font-size="9.2" fill="#13202C" font-family="sans-serif">现象：临界斜裂缝发展 → 剪压区压碎</text>
+  <text x="138" y="176" font-size="9.2" fill="#475569" font-family="sans-serif">特点：V居中；有腹筋时箍筋先屈服</text>
+  <text x="138" y="192" font-size="9.2" font-weight="bold" fill="#0F766E" font-family="sans-serif">防策[计算]：按受剪承载力公式配箍</text>
+
+  <!-- Card 3: Diagonal Tension -->
+  <rect x="16" y="207" width="308" height="70" rx="5" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <rect x="16" y="207" width="4" height="70" rx="2" fill="#B85D19"/>
+  <!-- Mini Beam 3 -->
+  <rect x="28" y="227" width="102" height="32" fill="#FFFFFF" stroke="#13202C" stroke-width="1.2"/>
+  <polygon points="34,259 29,267 39,267" fill="#475569"/>
+  <polygon points="124,259 119,267 129,267" fill="#475569"/>
+  <!-- Large a -->
+  <line x1="100" y1="212" x2="100" y2="225" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <text x="104" y="221" font-size="8.5" fill="#B85D19" font-weight="bold" font-family="sans-serif">λ&gt;3</text>
+  <!-- Single through crack -->
+  <path d="M 60 259 L 74 242 L 94 227" fill="none" stroke="#B85D19" stroke-width="2"/>
+  <text x="32" y="242" font-size="8.5" fill="#92400E" font-family="sans-serif">一裂即断</text>
+  <!-- Card 3 Text -->
+  <text x="138" y="223" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">3. 斜拉破坏（λ &gt; 3 或配箍过少）</text>
+  <text x="138" y="238" font-size="9.2" fill="#13202C" font-family="sans-serif">现象：弯剪裂缝迅速贯通，一裂即坏</text>
+  <text x="138" y="252" font-size="9.2" fill="#475569" font-family="sans-serif">特点：V斜拉最小，脆性最剧烈！</text>
+  <text x="138" y="268" font-size="9.2" font-weight="bold" fill="#DC2626" font-family="sans-serif">防策[下限]：ρsv ≥ 0.24ft/fyv 且 s≤smax</text>
+
+  <!-- Left Bottom Note -->
+  <rect x="16" y="283" width="308" height="25" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="23" y="299" font-size="8.8" fill="#334155" font-family="sans-serif">λ = a/h₀ = M/(Vh₀) ｜ 弯剪:下宽上细(最常见) ｜ 腹剪:中宽两头细</text>
+
+  <!-- Vertical Divider -->
+  <line x1="331" y1="38" x2="331" y2="308" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= RIGHT PANEL: BEAM & FORMULAS ================= -->
+  <text x="339" y="48" font-size="11" font-weight="bold" fill="#0F766E" font-family="sans-serif">二、有腹筋梁受剪布置与现行公式对比</text>
+
+  <!-- Beam Reinforcement Schematic -->
+  <rect x="339" y="55" width="286" height="106" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Uniform load q -->
+  <line x1="358" y1="68" x2="606" y2="68" stroke="#64748B" stroke-width="1"/>
+  <line x1="370" y1="68" x2="370" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="396" y1="68" x2="396" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="422" y1="68" x2="422" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="474" y1="68" x2="474" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="504" y1="68" x2="504" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="534" y1="68" x2="534" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="564" y1="68" x2="564" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="594" y1="68" x2="594" y2="79" stroke="#64748B" stroke-width="1" marker-end="url(#arr-g)"/>
+  <text x="582" y="65" font-size="9.5" fill="#475569" font-style="italic" font-family="sans-serif">q</text>
+  <!-- Concentrated load F -->
+  <line x1="448" y1="58" x2="448" y2="79" stroke="#1B4FD8" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="454" y="66" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">F (剪跨 a)</text>
+
+  <!-- Beam Body -->
+  <rect x="356" y="82" width="252" height="50" fill="#FFFFFF" stroke="#13202C" stroke-width="1.5"/>
+  <!-- Supports -->
+  <polygon points="366,132 359,142 373,142" fill="#475569"/>
+  <polygon points="598,132 591,142 605,142" fill="#475569"/>
+  <!-- Top & Bottom Longitudinal Bars -->
+  <line x1="362" y1="90" x2="602" y2="90" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="362" y1="124" x2="602" y2="124" stroke="#13202C" stroke-width="2.2"/>
+  <!-- Vertical Stirrups -->
+  <g stroke="#1B4FD8" stroke-width="1.4">
+    <line x1="376" y1="88" x2="376" y2="126"/>
+    <line x1="394" y1="88" x2="394" y2="126"/>
+    <line x1="412" y1="88" x2="412" y2="126"/>
+    <line x1="430" y1="88" x2="430" y2="126"/>
+    <line x1="448" y1="88" x2="448" y2="126"/>
+    <line x1="472" y1="88" x2="472" y2="126"/>
+    <line x1="496" y1="88" x2="496" y2="126"/>
+    <line x1="520" y1="88" x2="520" y2="126"/>
+    <line x1="544" y1="88" x2="544" y2="126"/>
+    <line x1="568" y1="88" x2="568" y2="126"/>
+    <line x1="588" y1="88" x2="588" y2="126"/>
+  </g>
+  <!-- Bent-up bar -->
+  <polyline points="434,124 416,124 382,90 364,90" fill="none" stroke="#B85D19" stroke-width="2.2"/>
+  <!-- Diagonal Crack -->
+  <path d="M 378 132 Q 402 106 444 85" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <!-- Labels inside/below schematic -->
+  <text x="480" y="103" font-size="8.8" fill="#1B4FD8" font-weight="bold" font-family="sans-serif">箍筋 Asv/s (优先)</text>
+  <text x="480" y="116" font-size="8.8" fill="#B85D19" font-weight="bold" font-family="sans-serif">弯起筋 Asb (45°)</text>
+  <text x="346" y="155" font-size="9.3" font-weight="bold" fill="#13202C" font-family="sans-serif">斜截面抗剪组成：Vu = Vc(砼) + Vsv(箍筋) + Vsb(弯起筋)</text>
+
+  <!-- Formula Comparison Boxes -->
+  <rect x="339" y="166" width="286" height="41" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="346" y="180" font-size="9.3" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 一般受弯构件（均布 / VF/V &lt; 75% / 现浇楼盖梁）</text>
+  <text x="346" y="198" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">Vu = 0.7 ft b h₀ + 1.0·fyv(Asv/s)h₀ + 0.8 fy Asb sinαs</text>
+
+  <rect x="339" y="212" width="286" height="41" rx="4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="346" y="226" font-size="9.3" font-weight="bold" fill="#0F766E" font-family="sans-serif">② 集中荷载为主的独立梁（VF/V ≥ 75%）</text>
+  <text x="346" y="244" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">Vu = [1.75/(λ+1)] ft b h₀ + 1.0·fyv(Asv/s)h₀ (+Vsb)</text>
+
+  <!-- 2024 Code Red Alert Box -->
+  <rect x="339" y="258" width="286" height="50" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="346" y="272" font-size="9.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">⚠ GB/T 50010(2024) 高频避坑红线：</text>
+  <text x="346" y="287" font-size="9" fill="#13202C" font-family="sans-serif">• fyv = min(fy, 360) MPa（封顶360！）｜ λ 截断 [1.5, 3.0]</text>
+  <text x="346" y="301" font-size="9" fill="#13202C" font-family="sans-serif">• 现行箍筋系数 = 1.0（旧02版 1.25 已废）｜ 弯筋系数 = 0.8</text>
+</svg>

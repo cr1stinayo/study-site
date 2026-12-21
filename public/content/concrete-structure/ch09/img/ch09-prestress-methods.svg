@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="20" y="23" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第9章 图解：先张法 vs 后张法施工工艺、传递机理与损失分批对照</text>
+  <line x1="20" y1="32" x2="620" y2="32" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: PRE-TENSIONED ================= -->
+  <rect x="18" y="40" width="294" height="270" rx="8" fill="#F8FAFC" stroke="#1B4FD8" stroke-width="1.5"/>
+  <path d="M 18 48 Q 18 40 26 40 L 304 40 Q 312 40 312 48 L 312 66 L 18 66 Z" fill="#DBEAFE"/>
+  <text x="165" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">① 先张法（Pre-tensioned · 预制厂成批生产）</text>
+
+  <!-- 3-step workflow mini boxes -->
+  <rect x="28" y="74" width="80" height="36" rx="4" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="1"/>
+  <text x="68" y="89" text-anchor="middle" font-size="10" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">1. 张拉钢筋</text>
+  <text x="68" y="103" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">台座+临时夹具</text>
+
+  <line x1="110" y1="92" x2="122" y2="92" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+  <rect x="125" y="74" width="80" height="36" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+  <text x="165" y="89" text-anchor="middle" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">2. 浇筑养护</text>
+  <text x="165" y="103" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">达设计强度≥75%</text>
+
+  <line x1="207" y1="92" x2="219" y2="92" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+  <rect x="222" y="74" width="80" height="36" rx="4" fill="#FEEBC8" stroke="#B85D19" stroke-width="1"/>
+  <text x="262" y="89" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85D19" font-family="sans-serif">3. 切断放张</text>
+  <text x="262" y="103" text-anchor="middle" font-size="9" fill="#B85D19" font-family="sans-serif">回缩靠粘结压砼</text>
+
+  <!-- Transfer length schematic -->
+  <rect x="28" y="117" width="274" height="44" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Concrete member -->
+  <rect x="52" y="122" width="226" height="19" fill="#E2E8F0" stroke="#13202C" stroke-width="1.2"/>
+  <!-- Straight tendon -->
+  <line x1="40" y1="132" x2="290" y2="132" stroke="#1B4FD8" stroke-width="2.2"/>
+  <!-- Bond force arrows inside transfer zone -->
+  <line x1="56" y1="127" x2="88" y2="127" stroke="#B85D19" stroke-width="1.4" marker-end="url(#arr-o)"/>
+  <line x1="274" y1="127" x2="242" y2="127" stroke="#B85D19" stroke-width="1.4" marker-end="url(#arr-o)"/>
+  <!-- Transfer length dimension & clean label -->
+  <line x1="52" y1="149" x2="94" y2="149" stroke="#0F766E" stroke-width="1.2" marker-start="url(#arr-t)" marker-end="url(#arr-t)"/>
+  <text x="99" y="153" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">l_tr</text>
+  <text x="120" y="153" font-size="9" font-weight="bold" fill="#13202C" font-family="sans-serif">· 粘结应力传递（无永久锚具）</text>
+  <!-- Cut symbols at ends -->
+  <line x1="45" y1="127" x2="49" y2="137" stroke="#DC2626" stroke-width="1.5"/>
+  <line x1="281" y1="127" x2="285" y2="137" stroke="#DC2626" stroke-width="1.5"/>
+
+  <!-- Summary & loss card (Left) -->
+  <rect x="28" y="168" width="274" height="133" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="36" y="185" font-size="10.5" fill="#13202C" font-family="sans-serif">• 传力机理：<tspan font-weight="bold" fill="#1B4FD8">粘结力传递</tspan>（台座用<tspan font-weight="bold">临时夹具</tspan>）</text>
+  <text x="36" y="203" font-size="10.5" fill="#13202C" font-family="sans-serif">• 传递长度：<tspan font-weight="bold" fill="#0F766E">l_tr = α·(σ_pe / f'_tk)·d</tspan></text>
+  <text x="36" y="220" font-size="9.5" fill="#475569" font-family="sans-serif">  （台座&gt;100m可略σ_l1；加热养护有温差σ_l3）</text>
+  <line x1="36" y1="229" x2="294" y2="229" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="246" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">第一批 σ_lI：<tspan fill="#13202C">σ_l1 (+σ_l2) + σ_l3 + </tspan><tspan fill="#DC2626">σ_l4</tspan></text>
+  <text x="36" y="264" font-size="10.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">第二批 σ_lII：<tspan fill="#13202C">σ_l5</tspan><tspan font-weight="normal" font-size="9.5" fill="#64748B">（仅收缩徐变；直线筋无σ_l2）</tspan></text>
+  <rect x="36" y="273" width="258" height="21" rx="4" fill="#FEEBC8"/>
+  <text x="165" y="287" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">预应力总损失下限：σ_l ≥ 100 N/mm²</text>
+
+  <!-- ================= RIGHT PANEL: POST-TENSIONED ================= -->
+  <rect x="328" y="40" width="294" height="270" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.5"/>
+  <path d="M 328 48 Q 328 40 336 40 L 614 40 Q 622 40 622 48 L 622 66 L 328 66 Z" fill="#CCFBF1"/>
+  <text x="475" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F766E" font-family="sans-serif">② 后张法（Post-tensioned · 大跨/任意线形）</text>
+
+  <!-- 3-step workflow mini boxes -->
+  <rect x="338" y="74" width="80" height="36" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+  <text x="378" y="89" text-anchor="middle" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">1. 留孔穿筋</text>
+  <text x="378" y="103" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">先浇筑达≥75%</text>
+
+  <line x1="420" y1="92" x2="432" y2="92" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+  <rect x="435" y="74" width="80" height="36" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1"/>
+  <text x="475" y="89" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">2. 张拉锚固</text>
+  <text x="475" y="103" text-anchor="middle" font-size="9" fill="#475569" font-family="sans-serif">千斤顶顶砼张拉</text>
+
+  <line x1="517" y1="92" x2="529" y2="92" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+  <rect x="532" y="74" width="80" height="36" rx="4" fill="#ECFDF5" stroke="#0F766E" stroke-width="1"/>
+  <text x="572" y="89" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E" font-family="sans-serif">3. 锚固灌浆</text>
+  <text x="572" y="103" text-anchor="middle" font-size="9" fill="#0F766E" font-family="sans-serif">永久锚具+灌浆</text>
+
+  <!-- Post-tensioned curved duct & end anchorage schematic -->
+  <rect x="338" y="117" width="274" height="44" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Concrete beam -->
+  <rect x="366" y="124" width="218" height="24" fill="#E2E8F0" stroke="#13202C" stroke-width="1.2"/>
+  <!-- End local bearing stress highlight zones -->
+  <rect x="367" y="125" width="24" height="22" fill="#FEF2F2" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="559" y="125" width="24" height="22" fill="#FEF2F2" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <!-- Permanent anchors -->
+  <rect x="357" y="129" width="9" height="14" rx="1.5" fill="#B85D19"/>
+  <rect x="584" y="129" width="9" height="14" rx="1.5" fill="#B85D19"/>
+  <!-- Curved duct & tendon -->
+  <path d="M 366 136 Q 475 151 584 136" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+  <!-- Compression arrows from anchors -->
+  <line x1="346" y1="136" x2="355" y2="136" stroke="#B85D19" stroke-width="1.6" marker-end="url(#arr-o)"/>
+  <line x1="604" y1="136" x2="595" y2="136" stroke="#B85D19" stroke-width="1.6" marker-end="url(#arr-o)"/>
+  <text x="475" y="135" text-anchor="middle" font-size="9" font-weight="bold" fill="#0F766E" font-family="sans-serif">曲线孔道摩擦 σ_l2</text>
+  <text x="475" y="158" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">永久锚具传递 + 端部局压区(配间接筋≥4片/圈)</text>
+
+  <!-- Summary & loss card (Right) -->
+  <rect x="338" y="168" width="274" height="133" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="346" y="185" font-size="10.5" fill="#13202C" font-family="sans-serif">• 传力机理：<tspan font-weight="bold" fill="#0F766E">永久锚具传递</tspan>（锚具失效则预应力归零）</text>
+  <text x="346" y="203" font-size="10.5" fill="#13202C" font-family="sans-serif">• 独有考点：<tspan font-weight="bold" fill="#B85D19">孔道摩擦 σ_l2</tspan> + <tspan font-weight="bold" fill="#DC2626">端部局压验算</tspan></text>
+  <text x="346" y="220" font-size="9.5" fill="#475569" font-family="sans-serif">  （灌浆→有粘结，不灌浆→无粘结；无温差σ_l3）</text>
+  <line x1="346" y1="229" x2="604" y2="229" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="346" y="246" font-size="10.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">第一批 σ_lI：<tspan fill="#13202C">σ_l1 + σ_l2</tspan><tspan font-weight="normal" font-size="9.5" fill="#64748B">（锚具内缩+孔道摩擦）</tspan></text>
+  <text x="346" y="264" font-size="10.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">第二批 σ_lII：<tspan fill="#DC2626">σ_l4</tspan><tspan fill="#13202C"> + σ_l5 + σ_l6</tspan><tspan font-weight="normal" font-size="9.5" fill="#DC2626">（★松弛在这!）</tspan></text>
+  <rect x="346" y="273" width="258" height="21" rx="4" fill="#CCFBF1"/>
+  <text x="475" y="287" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">预应力总损失下限：σ_l ≥ 80 N/mm²</text>
+</svg>

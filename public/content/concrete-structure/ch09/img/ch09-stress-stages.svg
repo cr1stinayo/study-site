@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="20" y="23" font-size="14" font-weight="bold" fill="#13202C" font-family="sans-serif">第9章 图解：轴心受拉全阶段应力演进 &amp; 受弯构件保命要点卡</text>
+  <line x1="20" y1="32" x2="620" y2="32" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: AXIAL TENSION 5 STAGES ================= -->
+  <rect x="16" y="40" width="374" height="270" rx="8" fill="#F8FAFC" stroke="#1B4FD8" stroke-width="1.5"/>
+  <path d="M 16 48 Q 16 40 24 40 L 382 40 Q 390 40 390 48 L 390 64 L 16 64 Z" fill="#DBEAFE"/>
+  <text x="203" y="56" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">左：轴心受拉 5 阶段演进（先张用 A₀ vs 后张用 A_n）</text>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="70" width="358" height="42" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="28" y="75" width="46" height="32" rx="4" fill="#1B4FD8"/>
+  <text x="51" y="89" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">施工Ⅰ</text>
+  <text x="51" y="101" text-anchor="middle" font-size="8.5" fill="#DBEAFE" font-family="sans-serif">第一批σ_lI</text>
+  <text x="81" y="86" font-size="9.5" fill="#13202C" font-family="sans-serif"><tspan font-weight="bold" fill="#1B4FD8">先张(A₀·扣弹压)：</tspan>σ_pI = σ_con−σ_lI−α_Ep·σ_pcI</text>
+  <text x="81" y="103" font-size="9.5" fill="#13202C" font-family="sans-serif"><tspan font-weight="bold" fill="#0F766E">后张(A_n·无弹压)：</tspan>σ_pI = σ_con−σ_lI，σ_pcI 除以 A_n</text>
+
+  <!-- Stage 2 -->
+  <rect x="24" y="117" width="358" height="44" rx="5" fill="#EFF6FF" stroke="#1B4FD8" stroke-width="1.2"/>
+  <rect x="28" y="122" width="46" height="34" rx="4" fill="#B85D19"/>
+  <text x="51" y="137" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">施工Ⅱ</text>
+  <text x="51" y="149" text-anchor="middle" font-size="8.5" fill="#FEEBC8" font-family="sans-serif">全部损失</text>
+  <text x="81" y="135" font-size="9.8" fill="#13202C" font-family="sans-serif">先张 <tspan font-weight="bold" fill="#1B4FD8">σ_pc = N_p / A₀</tspan>  vs  后张 <tspan font-weight="bold" fill="#0F766E">σ_pc = N_p / A_n</tspan></text>
+  <text x="81" y="152" font-size="9.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">★ 因 A_n &lt; A₀ 且无弹压回缩 ⇒ 同条件后张 σ_pc 更高!</text>
+
+  <!-- Stage 3 -->
+  <rect x="24" y="166" width="358" height="40" rx="5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1"/>
+  <rect x="28" y="171" width="46" height="30" rx="4" fill="#0F766E"/>
+  <text x="51" y="185" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">使用Ⅰ</text>
+  <text x="51" y="196" text-anchor="middle" font-size="8.5" fill="#CCFBF1" font-family="sans-serif">消压σ_c=0</text>
+  <text x="81" y="183" font-size="9.8" fill="#13202C" font-family="sans-serif">消压轴力：<tspan font-weight="bold" fill="#0F766E">N_p0 = σ_pc · A₀</tspan>（灌浆后均用换算截面A₀）</text>
+  <text x="81" y="199" font-size="9.5" fill="#475569" font-family="sans-serif">一级抗裂（严格不裂）：<tspan font-weight="bold" fill="#13202C">σ_ck − σ_pc ≤ 0</tspan>（σ_ck = N_k/A₀）</text>
+
+  <!-- Stage 4 -->
+  <rect x="24" y="211" width="358" height="40" rx="5" fill="#ECFDF5" stroke="#0F766E" stroke-width="1"/>
+  <rect x="28" y="216" width="46" height="30" rx="4" fill="#0F766E"/>
+  <text x="51" y="230" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">使用Ⅱ</text>
+  <text x="51" y="241" text-anchor="middle" font-size="8.5" fill="#CCFBF1" font-family="sans-serif">开裂f_tk</text>
+  <text x="81" y="228" font-size="9.8" fill="#13202C" font-family="sans-serif">开裂轴力：<tspan font-weight="bold" fill="#0F766E">N_cr = N_p0 + f_tk·A₀ = (σ_pc + f_tk)A₀</tspan></text>
+  <text x="81" y="244" font-size="9.5" fill="#475569" font-family="sans-serif">二级抗裂：<tspan font-weight="bold" fill="#13202C">σ_ck − σ_pc ≤ f_tk</tspan>（二a环境三级加验准永久）</text>
+
+  <!-- Stage 5 -->
+  <rect x="24" y="256" width="358" height="46" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <rect x="28" y="261" width="46" height="36" rx="4" fill="#DC2626"/>
+  <text x="51" y="276" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">使用Ⅲ</text>
+  <text x="51" y="289" text-anchor="middle" font-size="8.5" fill="#FEF2F2" font-family="sans-serif">极限破坏</text>
+  <text x="81" y="275" font-size="10.2" font-weight="bold" fill="#13202C" font-family="sans-serif">极限轴力：<tspan fill="#DC2626">N_u = f_py · A_p + f_y · A_s</tspan></text>
+  <text x="81" y="293" font-size="9.8" font-weight="bold" fill="#DC2626" font-family="sans-serif">★ 先/后张相同，不因施加预应力提高极限承载力!</text>
+
+  <!-- ================= RIGHT PANEL: FLEXURAL CHEATSHEET ================= -->
+  <rect x="400" y="40" width="224" height="270" rx="8" fill="#F8FAFC" stroke="#B85D19" stroke-width="1.5"/>
+  <path d="M 400 48 Q 400 40 408 40 L 616 40 Q 624 40 624 48 L 624 64 L 400 64 Z" fill="#FEEBC8"/>
+  <text x="512" y="56" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B85D19" font-family="sans-serif">右：预应力受弯构件 4 大要点卡</text>
+
+  <!-- Card 1: 2024 Mu >= Mcr -->
+  <rect x="408" y="70" width="208" height="52" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="415" y="85" font-size="10.2" font-weight="bold" fill="#DC2626" font-family="sans-serif">① 2024版防开裂脆断红线</text>
+  <text x="415" y="101" font-size="10.5" font-weight="bold" fill="#13202C" font-family="sans-serif">M_u ≥ M_cr = (σ_pc + γ·f_tk)W₀</text>
+  <text x="415" y="115" font-size="9" fill="#475569" font-family="sans-serif">控制最小配筋量，防一裂即断</text>
+
+  <!-- Card 2: Shear Vp -->
+  <rect x="408" y="128" width="208" height="60" rx="5" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="1"/>
+  <text x="415" y="143" font-size="10.2" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">② 斜截面预压抗剪项 V_p</text>
+  <text x="415" y="158" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">V_p = 0.05 N_p0（N_p0≤0.3f_cA₀）</text>
+  <text x="415" y="172" font-size="9" fill="#DC2626" font-family="sans-serif">以下取 V_p = 0：连续梁 / 允许开裂</text>
+  <text x="415" y="183" font-size="9" fill="#DC2626" font-family="sans-serif">简支梁 / 预加弯矩与外弯矩同向</text>
+
+  <!-- Card 3: Construction stage -->
+  <rect x="408" y="194" width="208" height="50" rx="5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1"/>
+  <text x="415" y="209" font-size="10.2" font-weight="bold" fill="#0F766E" font-family="sans-serif">③ 施工阶段混凝土应力限值</text>
+  <text x="415" y="224" font-size="9.8" fill="#13202C" font-family="sans-serif">预压区压应力：<tspan font-weight="bold" fill="#0F766E">σ_cc ≤ 0.8 f'_ck</tspan></text>
+  <text x="415" y="238" font-size="9.8" fill="#13202C" font-family="sans-serif">预拉区拉应力：<tspan font-weight="bold" fill="#B85D19">σ_ct ≤ f'_tk</tspan><tspan font-size="8.8" fill="#64748B">(端1.2)</tspan></text>
+
+  <!-- Card 4: Deflection & camber -->
+  <rect x="408" y="250" width="208" height="52" rx="5" fill="#FFFBEB" stroke="#B85D19" stroke-width="1"/>
+  <text x="415" y="265" font-size="10.2" font-weight="bold" fill="#B85D19" font-family="sans-serif">④ 挠度扣反拱 &amp; 长期刚度</text>
+  <text x="415" y="281" font-size="10" font-weight="bold" fill="#13202C" font-family="sans-serif">f = f_1l − f_2l（反拱增大系数=2）</text>
+  <text x="415" y="295" font-size="9" fill="#475569" font-family="sans-serif">B = [M_k/(M_q+M_k)]B_s · 预拉裂B_s降10%</text>
+</svg>

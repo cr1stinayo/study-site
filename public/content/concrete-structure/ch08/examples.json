@@ -1,0 +1,34 @@
+[
+  {
+    "id": "8-1",
+    "number": "8.1",
+    "title": "简支矩形截面楼盖梁的挠度验算（AI仿真母题·对标教材例8-1）",
+    "pages": "课件 8.1 节（AI仿真母题·对标教材 P.225 例8-1）",
+    "problem": "某一般要求的一类环境钢筋混凝土简支矩形楼盖梁，计算跨度 $l_0 = 6.0\\text{ m}$，截面尺寸 $b \\times h = 250\\text{ mm} \\times 500\\text{ mm}$，采用 C30 混凝土（$f_{tk} = 2.01\\text{ N/mm}^2,\\; E_c = 3.0 \\times 10^4\\text{ N/mm}^2$），纵向受拉钢筋配置单排 HRB400 级带肋钢筋 $4\\text{C}20$（$A_s = 1256.6\\text{ mm}^2,\\; E_s = 2.0 \\times 10^5\\text{ N/mm}^2$），取 $a_s = 40\\text{ mm}$（$h_0 = 460\\text{ mm}$），不考虑受压钢筋（$A_s' = 0$）。梁承受均布荷载作用，跨中按荷载**准永久组合**计算的弯矩 $M_q = 95\\text{ kN}\\cdot\\text{m}$。试验算该梁的挠度是否满足 GB/T 50010 规范要求。",
+    "figures": [
+      {
+        "path": "img/examples/8-1-deflection-lim.webp",
+        "alt": "附表4-1：受弯构件的挠度限值"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：算准永久钢筋应力 $\\sigma_{sq}$ 与有效配筋率 $\\rho_{te}$ $\\rightarrow$ 求应变不均匀系数 $\\psi$ $\\rightarrow$ 用普通配筋率 $\\rho$ 算短期刚度 $B_s$ $\\rightarrow$ 除以 $\\theta$ 得长期刚度 $B$ $\\rightarrow$ 按最小刚度原则算 $f_{\\max} \\le f_{\\lim}$。\n\n1. **计算裂缝截面钢筋应力 $\\sigma_{sq}$、有效配筋率 $\\rho_{te}$ 与应变不均匀系数 $\\psi$**：\n   - 按准永久组合弯矩 $M_q = 95\\text{ kN}\\cdot\\text{m} = 95 \\times 10^6\\text{ N}\\cdot\\text{mm}$ 算钢筋应力：\n     $$\\sigma_{sq} = \\frac{M_q}{0.87 A_s h_0} = \\frac{95 \\times 10^6}{0.87 \\times 1256.6 \\times 460} = \\mathbf{188.91\\text{ N/mm}^2}$$\n   - 矩形截面有效受拉混凝土面积 $A_{te}$ 与有效配筋率 $\\rho_{te}$：\n     $$A_{te} = 0.5 b h = 0.5 \\times 250 \\times 500 = 62500\\text{ mm}^2$$\n     $$\\rho_{te} = \\frac{A_s}{A_{te}} = \\frac{1256.6}{62500} = \\mathbf{0.02011}$$\n   - 代入混凝土抗拉强度**标准值** $f_{tk} = 2.01\\text{ N/mm}^2$ 求 $\\psi$：\n     $$\\psi = 1.1 - \\frac{0.65 f_{tk}}{\\sigma_{sq} \\rho_{te}} = 1.1 - \\frac{0.65 \\times 2.01}{188.91 \\times 0.02011} = 1.1 - 0.344 = \\mathbf{0.756}$$\n     满足 $0.2 \\le \\psi = 0.756 \\le 1.0$，直接取 $\\psi = 0.756$。\n2. **计算短期截面弯曲刚度 $B_s$（避坑：此处用 $\\rho$，不是 $\\rho_{te}$！）**：\n   - 弹模比与纵向受拉钢筋配筋率（矩形截面无受压翼缘，$\\gamma_f' = 0$）：\n     $$\\alpha_E = \\frac{E_s}{E_c} = \\frac{2.0 \\times 10^5}{3.0 \\times 10^4} = 6.6667, \\qquad \\rho = \\frac{A_s}{b h_0} = \\frac{1256.6}{250 \\times 460} = \\mathbf{0.01093}$$\n   - 代入短期刚度解析公式 (8-15)：\n     $$B_s = \\frac{E_s A_s h_0^2}{1.15\\psi + 0.2 + 6\\alpha_E\\rho} = \\frac{2.0 \\times 10^5 \\times 1256.6 \\times 460^2}{1.15 \\times 0.756 + 0.2 + 6 \\times 6.6667 \\times 0.01093} = \\frac{5.318 \\times 10^{13}}{1.5065} = \\mathbf{3.53 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2}$$\n3. **计算长期截面弯曲刚度 $B$**：\n   - 因未计受压钢筋（$\\rho' = 0$），且非倒 T 形受拉翼缘截面，长期挠度增大系数：\n     $$\\theta = 2.0 - 0.4\\frac{\\rho'}{\\rho} = 2.0$$\n   - 长期刚度：\n     $$B = \\frac{B_s}{\\theta} = \\frac{3.53 \\times 10^{13}}{2.0} = \\mathbf{1.765 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2}$$\n4. **按最小刚度原则计算跨中最大挠度并对照附表 4-1 验算**：\n   - 简支梁全跨均为正弯矩（同号弯矩区段），全跨取跨中最小刚度 $B = 1.765 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$；均布荷载挠度系数 $S = \\dfrac{5}{48}$，$l_0 = 6000\\text{ mm}$：\n     $$f_{\\max} = \\frac{5}{48} \\frac{M_q l_0^2}{B} = \\frac{5}{48} \\times \\frac{95 \\times 10^6 \\times 6000^2}{1.765 \\times 10^{13}} = \\mathbf{20.18\\text{ mm}}$$\n   - 查**附表 4-1**：楼盖构件当 $l_0 = 6.0\\text{ m} < 7\\text{ m}$ 时，一般要求挠度限值为：\n     $$f_{\\lim} = \\frac{l_0}{200} = \\frac{6000}{200} = \\mathbf{30.0\\text{ mm}}$$\n   - 结论：$f_{\\max} = 20.18\\text{ mm} \\le f_{\\lim} = 30.0\\text{ mm}$（即使按较高要求 $l_0/250 = 24.0\\text{ mm}$ 亦满足），**挠度验算满足要求**。"
+  },
+  {
+    "id": "8-2",
+    "number": "8.2",
+    "title": "简支矩形截面楼盖梁的最大裂缝宽度验算（AI仿真母题·对标教材例8-4）",
+    "pages": "课件 8.2 节（AI仿真母题·对标教材 P.235 例8-4）",
+    "problem": "接例 8.1：一类环境矩形截面楼盖简支梁，$b \\times h = 250\\text{ mm} \\times 500\\text{ mm}$，$a_s = 40\\text{ mm}$（$h_0 = 460\\text{ mm}$），C30 混凝土（$f_{tk} = 2.01\\text{ N/mm}^2$），纵向受拉钢筋为单排 HRB400 级带肋钢筋 $4\\text{C}20$（$d = 20\\text{ mm},\\; A_s = 1256.6\\text{ mm}^2,\\; \\nu_i = 1.0,\\; E_s = 2.0 \\times 10^5\\text{ N/mm}^2$）。已知一类环境梁最小混凝土保护层厚度 $c = 20\\text{ mm}$，箍筋直径 $d_{sv} = 8\\text{ mm}$（故最外层受拉纵筋外边缘至受拉底边距离 $c_s = c + d_{sv} = 28\\text{ mm}$），跨中荷载**准永久组合**弯矩 $M_q = 95\\text{ kN}\\cdot\\text{m}$。试验算该梁正截面最大裂缝宽度是否满足规范要求。",
+    "figures": [
+      {
+        "path": "img/examples/8-2-crack-box.webp",
+        "alt": "GB/T 50010最大裂缝宽度公式(8-38)各项物理意义框图"
+      },
+      {
+        "path": "img/examples/8-2-crack-lim.webp",
+        "alt": "附表4-2：结构构件的裂缝控制等级及最大裂缝宽度限值"
+      }
+    ],
+    "solution": "> **🧭 一句话解题链条**：算 $\\sigma_{sq}, \\rho_{te}, \\psi$ $\\rightarrow$ 定系数 $\\alpha_{cr}$、核对 $c_s$ 与 $d_{eq}$ $\\rightarrow$ 代入式 (8-38) 求 95% 保证率 $w_{\\max}$ $\\rightarrow$ 对照附表 4-2 判 $w_{\\max} \\le w_{\\lim}$。\n\n1. **求准永久组合钢筋应力 $\\sigma_{sq}$、有效配筋率 $\\rho_{te}$ 与应变不均匀系数 $\\psi$**：\n   - 同例 8.1：\n     $$\\sigma_{sq} = \\frac{M_q}{0.87 A_s h_0} = \\frac{95 \\times 10^6}{0.87 \\times 1256.6 \\times 460} = \\mathbf{188.91\\text{ N/mm}^2}$$\n     $$A_{te} = 0.5 b h = 0.5 \\times 250 \\times 500 = 62500\\text{ mm}^2, \\qquad \\rho_{te} = \\frac{1256.6}{62500} = \\mathbf{0.02011} \\ge 0.01$$\n     （注意规范底线：若算得 $\\rho_{te} < 0.01$ 须取 $0.01$；此处 $0.02011 \\ge 0.01$，直接取用。）\n   - 纵筋应变不均匀系数：\n     $$\\psi = 1.1 - \\frac{0.65 f_{tk}}{\\sigma_{sq} \\rho_{te}} = 1.1 - \\frac{0.65 \\times 2.01}{188.91 \\times 0.02011} = \\mathbf{0.756} \\in [0.2, 1.0]$$\n2. **确定构件受力特征系数 $\\alpha_{cr}$、$c_s$ 及等效直径 $d_{eq}$**：\n   - 受弯构件受力特征系数：$\\alpha_{cr} = \\mathbf{1.9}$；\n   - 最外层纵筋外边缘至受拉区底边距离：$c_s = 28\\text{ mm}$，满足 $20\\text{ mm} \\le c_s \\le 65\\text{ mm}$，直接取 $c_s = 28\\text{ mm}$；\n   - 纵向受拉钢筋为 $4\\text{C}20$ 带肋钢筋（$\\nu_i = 1.0$），等效直径：\n     $$d_{eq} = \\frac{\\sum n_i d_i^2}{\\sum n_i \\nu_i d_i} = \\frac{4 \\times 20^2}{4 \\times 1.0 \\times 20} = \\mathbf{20\\text{ mm}}$$\n3. **代入 GB/T 50010 公式 (8-38) 计算最大裂缝宽度 $w_{\\max}$**：\n   - 先算括号内平均裂缝间距项 $l_m$（体现“无滑移项 $1.9 c_s$ + 粘结滑移项 $0.08 d_{eq}/\\rho_{te}$”）：\n     $$l_m = 1.9 c_s + 0.08\\frac{d_{eq}}{\\rho_{te}} = 1.9 \\times 28 + 0.08 \\times \\frac{20}{0.02011} = 53.20 + 79.58 = \\mathbf{132.78\\text{ mm}}$$\n   - 长期荷载作用下 95% 保证率最大裂缝宽度：\n     $$w_{\\max} = \\alpha_{cr} \\psi \\frac{\\sigma_{sq}}{E_s} \\left(1.9 c_s + 0.08\\frac{d_{eq}}{\\rho_{te}}\\right) = 1.9 \\times 0.756 \\times \\frac{188.91}{2.0 \\times 10^5} \\times 132.78 = \\mathbf{0.18\\text{ mm}}$$\n4. **对照附表 4-2 裂缝宽度限值作出判定**：\n   - 一类环境普通钢筋混凝土结构属**三级裂缝控制**，查**附表 4-2** 得最大裂缝宽度限值 $w_{\\lim} = \\mathbf{0.30\\text{ mm}}$（干燥地区可放宽至 $0.40\\text{ mm}$）；\n   - 判定：$w_{\\max} = 0.18\\text{ mm} \\le w_{\\lim} = 0.30\\text{ mm}$（即使处于二类环境 $0.20\\text{ mm}$ 亦能满足），**裂缝宽度验算满足要求**。\n   - *考场拓展*：若将来遇到算得 $w_{\\max}$ 略超限的梁，既可改为“同面积更细带肋筋”（如把 $4\\text{C}20$ 换细筋降低 $d_{eq}$），也可按构造加设**表层钢筋网片**将 $w_{\\max}$ 乘以折减系数 **$0.7$**！"
+  }
+]

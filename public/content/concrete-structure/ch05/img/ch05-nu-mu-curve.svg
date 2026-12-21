@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13202C"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4FD8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B85D19"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="16" y="23" font-size="13.5" font-weight="bold" fill="#13202C" font-family="sans-serif">第5章 全景图②：N_u-M_u 相关曲线规律 ＆ P-δ 二阶效应判定流程</text>
+  <line x1="16" y1="33" x2="624" y2="33" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: Nu-Mu INTERACTION CURVE ================= -->
+  <rect x="14" y="40" width="308" height="270" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="24" y="56" font-size="11.5" font-weight="bold" fill="#13202C" font-family="sans-serif">左：对称配筋 N_u-M_u 相关曲线（5.9 节高频）</text>
+
+  <!-- Plot canvas -->
+  <rect x="22" y="63" width="292" height="196" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Axes: origin (52, 238), N_u up to y=74, M_u right to x=298 -->
+  <line x1="52" y1="238" x2="52" y2="74" stroke="#13202C" stroke-width="1.4" marker-end="url(#arr-k)"/>
+  <line x1="52" y1="238" x2="298" y2="238" stroke="#13202C" stroke-width="1.4" marker-end="url(#arr-k)"/>
+  <text x="38" y="80" font-size="10.5" font-weight="bold" fill="#13202C" font-family="sans-serif">N_u</text>
+  <text x="282" y="252" font-size="10.5" font-weight="bold" fill="#13202C" font-family="sans-serif">M_u</text>
+  <text x="41" y="248" font-size="9.5" fill="#475569" font-family="sans-serif">0</text>
+
+  <!-- Safe zone shaded under outer curve -->
+  <path d="M 52 92 Q 160 112 248 164 Q 204 208 134 238 L 52 238 Z" fill="#ECFDF5" opacity="0.65"/>
+
+  <!-- Inner curve (less reinforcement) passing through B1 at y=164 -->
+  <path d="M 52 118 Q 130 132 190 164 Q 158 205 98 238" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="128" y="220" font-size="8.5" fill="#64748B" font-family="sans-serif">配筋少</text>
+
+  <!-- Outer curve (more reinforcement) passing through A(52,92), B(248,164), C(134,238) -->
+  <path d="M 52 92 Q 160 112 248 164 Q 204 208 134 238" fill="none" stroke="#1B4FD8" stroke-width="2.2"/>
+  <text x="206" y="114" font-size="8.8" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">配筋多</text>
+
+  <!-- Horizontal red dashed balanced line y=164 -->
+  <line x1="52" y1="164" x2="296" y2="164" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="56" y="160" font-size="8.8" font-weight="bold" fill="#DC2626" font-family="sans-serif">界限破坏水平线 N_ub = α₁f_c bx_b（与配筋量无关!）</text>
+
+  <!-- Key points A, B1, B, C -->
+  <circle cx="52" cy="92" r="3.5" fill="#13202C"/>
+  <text x="58" y="90" font-size="9.5" font-weight="bold" fill="#13202C" font-family="sans-serif">A 纯轴压(N_u最大)</text>
+
+  <circle cx="190" cy="164" r="3" fill="#DC2626"/>
+  <circle cx="248" cy="164" r="4" fill="#DC2626"/>
+  <text x="253" y="176" font-size="9.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">B(M_u最大)</text>
+
+  <circle cx="134" cy="238" r="3.5" fill="#0F766E"/>
+  <text x="140" y="251" font-size="9.2" font-weight="bold" fill="#0F766E" font-family="sans-serif">C 纯弯(N=0)</text>
+
+  <!-- Segment labels -->
+  <rect x="136" y="95" width="98" height="28" rx="3" fill="#FFF7ED" stroke="#FDBA74" stroke-width="0.8"/>
+  <text x="185" y="107" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">AB段：小偏压</text>
+  <text x="185" y="119" text-anchor="middle" font-size="8.8" fill="#B85D19" font-family="sans-serif">N↑ ⇒ M_u↓</text>
+
+  <rect x="200" y="195" width="106" height="28" rx="3" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.8"/>
+  <text x="253" y="207" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">BC段：大偏压</text>
+  <text x="253" y="219" text-anchor="middle" font-size="8.8" fill="#1B4FD8" font-family="sans-serif">N↑ ⇒ M_u↑(轴压有利)</text>
+
+  <!-- Safe / Fail tags -->
+  <text x="86" y="192" font-size="9.5" font-weight="bold" fill="#0F766E" font-family="sans-serif">内侧：安全</text>
+  <text x="250" y="94" font-size="9.2" font-weight="bold" fill="#DC2626" font-family="sans-serif">外侧：破坏</text>
+
+  <!-- Bottom Mnemonic Callout -->
+  <rect x="22" y="264" width="292" height="40" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="168" y="279" text-anchor="middle" font-size="10" font-weight="bold" fill="#B91C1C" font-family="sans-serif">最不利内力组合口诀（必考单选/应用！）</text>
+  <text x="168" y="296" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#13202C" font-family="sans-serif">N 相同时选大 M；M 相同时：大偏选小 N，小偏选大 N！</text>
+
+  <!-- ================= RIGHT PANEL: P-delta SECOND ORDER EFFECT ================= -->
+  <rect x="330" y="40" width="296" height="270" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="340" y="56" font-size="11.5" font-weight="bold" fill="#13202C" font-family="sans-serif">右：P-δ 二阶效应与计算流程（5.4 节）</text>
+
+  <!-- Top Box: Single vs Double Curvature -->
+  <rect x="336" y="63" width="284" height="100" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Single curvature (left sub-diagram) -->
+  <text x="412" y="77" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#DC2626" font-family="sans-serif">单曲率(同号, M₁/M₂&gt;0)</text>
+  <!-- Original straight column dashed -->
+  <line x1="362" y1="86" x2="362" y2="148" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Deflected curve bowing right -->
+  <path d="M 362 86 Q 384 117 362 148" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+  <!-- Mid-height delta arrow -->
+  <line x1="362" y1="117" x2="373" y2="117" stroke="#B85D19" stroke-width="1.3"/>
+  <text x="376" y="120" font-size="8.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">δ</text>
+  <!-- End moments -->
+  <text x="342" y="92" font-size="8.8" fill="#13202C" font-family="sans-serif">M₂</text>
+  <text x="342" y="147" font-size="8.8" fill="#13202C" font-family="sans-serif">M₁</text>
+  <!-- Caption beside -->
+  <text x="390" y="102" font-size="8.6" fill="#475569" font-family="sans-serif">附加弯矩 N·δ 同向叠加</text>
+  <text x="390" y="116" font-size="8.6" font-weight="bold" fill="#DC2626" font-family="sans-serif">⇒ 控制截面移向柱中</text>
+  <text x="390" y="131" font-size="8.6" fill="#475569" font-family="sans-serif">满足3条件之一须放大</text>
+  <text x="390" y="147" font-size="8.3" fill="#64748B" font-family="sans-serif">(注: P-Δ侧移在内力中计)</text>
+
+  <!-- Vertical divider -->
+  <line x1="488" y1="70" x2="488" y2="156" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Double curvature (right sub-diagram) -->
+  <text x="554" y="77" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#0F766E" font-family="sans-serif">双曲率(异号, M₁/M₂&lt;0)</text>
+  <line x1="518" y1="86" x2="518" y2="148" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+  <path d="M 518 86 C 534 102 502 132 518 148" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+  <circle cx="518" cy="117" r="2.2" fill="#0F766E"/>
+  <text x="498" y="92" font-size="8.8" fill="#13202C" font-family="sans-serif">M₂</text>
+  <text x="498" y="147" font-size="8.8" fill="#13202C" font-family="sans-serif">M₁</text>
+  <text x="538" y="106" font-size="8.6" fill="#475569" font-family="sans-serif">反弯点在柱中</text>
+  <text x="538" y="121" font-size="8.6" font-weight="bold" fill="#0F766E" font-family="sans-serif">一般不转移</text>
+  <text x="538" y="136" font-size="8.6" fill="#475569" font-family="sans-serif">杆端仍控制</text>
+  <text x="538" y="150" font-size="8.4" fill="#64748B" font-family="sans-serif">M₁/M₂ 取负值</text>
+
+  <!-- Middle Box: 3 Trigger Conditions -->
+  <rect x="336" y="169" width="284" height="52" rx="5" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="344" y="183" font-size="9.8" font-weight="bold" fill="#B85D19" font-family="sans-serif">Step 1：判断是否考虑 P-δ（满足任一即触发）</text>
+  <rect x="342" y="189" width="80" height="25" rx="3" fill="#FFFFFF" stroke="#FDBA74" stroke-width="0.9"/>
+  <text x="382" y="205" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#13202C" font-family="sans-serif">① M₁/M₂ &gt; 0.9</text>
+  <rect x="427" y="189" width="84" height="25" rx="3" fill="#FFFFFF" stroke="#FDBA74" stroke-width="0.9"/>
+  <text x="469" y="205" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#13202C" font-family="sans-serif">② N/(f_cA) &gt; 0.9</text>
+  <rect x="516" y="189" width="98" height="25" rx="3" fill="#FFFFFF" stroke="#FDBA74" stroke-width="0.9"/>
+  <text x="565" y="205" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#DC2626" font-family="sans-serif">③ l_c/i &gt; 34-12M₁/M₂</text>
+
+  <!-- Arrow down from Step 1 to Step 2 -->
+  <line x1="478" y1="221" x2="478" y2="232" stroke="#1B4FD8" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+  <!-- Bottom Flowchart Box: M = Cm * eta_ns * M2 -->
+  <rect x="336" y="234" width="284" height="70" rx="5" fill="#EFF6FF" stroke="#1B4FD8" stroke-width="1"/>
+  <text x="344" y="248" font-size="9.8" font-weight="bold" fill="#1B4FD8" font-family="sans-serif">Step 2：控制截面弯矩放大（排架柱除外）</text>
+
+  <!-- Formula pills -->
+  <text x="344" y="264" font-size="9" fill="#13202C" font-family="sans-serif">• C_m = 0.7 + 0.3(M₁/M₂) ≥ 0.7</text>
+  <text x="502" y="264" font-size="9" fill="#13202C" font-family="sans-serif">• ζ_c = 0.5f_c A/N ≤ 1.0</text>
+  <text x="344" y="279" font-size="9" fill="#13202C" font-family="sans-serif">• η_ns = 1 + (l_c/h)²ζ_c / [1300(M₂/N + e_a)/h₀]</text>
+
+  <rect x="344" y="284" width="268" height="16" rx="3" fill="#1B4FD8"/>
+  <text x="478" y="295.5" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#FFFFFF" font-family="sans-serif">M = C_m η_ns M₂ （C_m η_ns &lt; 1 取 1；大偏压取 ζ_c = 1.0）</text>
+</svg>

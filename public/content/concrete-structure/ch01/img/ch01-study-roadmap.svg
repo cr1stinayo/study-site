@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="sans-serif">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="320" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#13202C">混凝土结构原理 · 零基础懒人 4 天稳过 85 分通关路线图</text>
+  <text x="320" y="40" text-anchor="middle" font-size="10.5" fill="#4E6072">对标杨卫忠教授 9 章课件 · GB/T 50010-2010(2024年版) &amp; GB 55008-2021</text>
+
+  <!-- Tier 1: Blue -->
+  <rect x="14" y="50" width="612" height="72" rx="8" fill="#EFF6FF" stroke="#1B4FD8" stroke-width="1.5"/>
+  <rect x="20" y="56" width="126" height="60" rx="6" fill="#1B4FD8"/>
+  <text x="83" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">第一梯队</text>
+  <text x="83" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#DBEAFE">第 1～2 天</text>
+  <text x="83" y="108" text-anchor="middle" font-size="10" fill="#EFF6FF">抢稳 65 分及格线</text>
+
+  <!-- Tier 1 Pills -->
+  <rect x="154" y="58" width="110" height="56" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="209" y="78" text-anchor="middle" font-size="11" font-weight="bold" fill="#13202C">第2章 材料锚固</text>
+  <text x="209" y="94" text-anchor="middle" font-size="9.5" fill="#475569">C50换算 · 徐变</text>
+  <text x="209" y="107" text-anchor="middle" font-size="9.5" fill="#1B4FD8">锚固长度 l_ab</text>
+
+  <rect x="270" y="58" width="120" height="56" rx="6" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="1.4"/>
+  <text x="330" y="78" text-anchor="middle" font-size="11" font-weight="bold" fill="#1B4FD8">第3章 正截面 ★</text>
+  <text x="330" y="94" text-anchor="middle" font-size="9.5" fill="#475569">单筋/双筋/T形</text>
+  <text x="330" y="107" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#B85D19">作业 3-1～3-8</text>
+
+  <rect x="396" y="58" width="120" height="56" rx="6" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="1.4"/>
+  <text x="456" y="78" text-anchor="middle" font-size="11" font-weight="bold" fill="#1B4FD8">第4章 斜截面 ★</text>
+  <text x="456" y="94" text-anchor="middle" font-size="9.5" fill="#475569">剪跨比 · 箍筋公式</text>
+  <text x="456" y="107" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#B85D19">作业 4-4/4-6/4-8</text>
+
+  <rect x="522" y="58" width="96" height="56" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="570" y="78" text-anchor="middle" font-size="11" font-weight="bold" fill="#13202C">第6章 受拉</text>
+  <text x="570" y="94" text-anchor="middle" font-size="9.5" fill="#0F766E">极短送分章</text>
+  <text x="570" y="107" text-anchor="middle" font-size="9.5" fill="#475569">选作 6-1</text>
+
+  <!-- Down Arrow 1->2 -->
+  <line x1="320" y1="122" x2="320" y2="132" stroke="#64748B" stroke-width="1.5"/>
+  <polygon points="320,134 316,128 324,128" fill="#64748B"/>
+
+  <!-- Tier 2: Orange -->
+  <rect x="14" y="135" width="612" height="68" rx="8" fill="#FFF7ED" stroke="#B85D19" stroke-width="1.5"/>
+  <rect x="20" y="141" width="126" height="56" rx="6" fill="#B85D19"/>
+  <text x="83" y="159" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">第二梯队</text>
+  <text x="83" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#FEEBC8">第 3 天</text>
+  <text x="83" y="190" text-anchor="middle" font-size="10" fill="#FFF7ED">冲 80+ 稳过容错</text>
+
+  <!-- Tier 2 Pills -->
+  <rect x="154" y="143" width="260" height="52" rx="6" fill="#FFFFFF" stroke="#B85D19" stroke-width="1.4"/>
+  <text x="284" y="162" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B85D19">第5章 受压柱（4次作业最重!）</text>
+  <text x="284" y="177" text-anchor="middle" font-size="9.5" fill="#475569">轴压 φ · 大小偏压判别 · 对称/非对称配筋</text>
+  <text x="284" y="190" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#13202C">黄框作业：5-2 | 5-3·5-5 | 5-6·5-7 | 5-8</text>
+
+  <rect x="424" y="143" width="194" height="52" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="521" y="162" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#13202C">第7章 弯剪扭 8 步法</text>
+  <text x="521" y="177" text-anchor="middle" font-size="9.5" fill="#475569">纯扭公式 · 相关性系数 β_t</text>
+  <text x="521" y="190" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#B85D19">黄框作业：7-1 / 7-2</text>
+
+  <!-- Down Arrow 2->3 -->
+  <line x1="320" y1="203" x2="320" y2="213" stroke="#64748B" stroke-width="1.5"/>
+  <polygon points="320,215 316,209 324,209" fill="#64748B"/>
+
+  <!-- Tier 3: Teal -->
+  <rect x="14" y="216" width="612" height="60" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <rect x="20" y="222" width="126" height="48" rx="6" fill="#0F766E"/>
+  <text x="83" y="238" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">第三梯队</text>
+  <text x="83" y="253" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#CCFBF1">第 4 天 · 保底扫盲</text>
+  <text x="83" y="265" text-anchor="middle" font-size="9.5" fill="#ECFDF5">捡稳高频概念与公式</text>
+
+  <!-- Tier 3 Pills -->
+  <rect x="154" y="223" width="160" height="46" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="234" y="241" text-anchor="middle" font-size="11" font-weight="bold" fill="#13202C">第8章 裂缝与挠度</text>
+  <text x="234" y="257" text-anchor="middle" font-size="9.5" fill="#475569">ψ · B_s · w_max (选作8-2)</text>
+
+  <rect x="322" y="223" width="166" height="46" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="405" y="241" text-anchor="middle" font-size="11" font-weight="bold" fill="#13202C">第9章 预应力损失组合</text>
+  <text x="405" y="257" text-anchor="middle" font-size="9.5" fill="#475569">先/后张法 · 6项损失 (选作9-2)</text>
+
+  <rect x="496" y="223" width="122" height="46" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="557" y="241" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">第1章 绪论速览</text>
+  <text x="557" y="257" text-anchor="middle" font-size="9.5" fill="#475569">10分钟背表+常数</text>
+
+  <!-- Bottom Study Loop Bar -->
+  <rect x="14" y="284" width="612" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="320" y="302" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#13202C">每章 4 步闭环：① 看「知识点」人话速通 → ② 抄「例题」固定链条 → ③ 「刷题」计算+单选 → ④ 睡前过「闪卡」</text>
+</svg>

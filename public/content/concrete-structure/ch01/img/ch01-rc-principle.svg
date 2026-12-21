@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="sans-serif">
+  <rect width="640" height="320" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="320" y="22" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#13202C">为什么必须配筋？素砼 vs 钢筋砼对比 与 共同工作三大基石</text>
+  <text x="320" y="36" text-anchor="middle" font-size="10" fill="#64748B">依据杨卫忠课件第1章 案例1 &amp; 案例2（简支梁 200×300 mm，跨度 4 m，C20 混凝土）</text>
+
+  <!-- LEFT PANEL: Case 1 vs Case 2 -->
+  <!-- Case 1: Plain Concrete Beam -->
+  <rect x="14" y="46" width="332" height="122" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="24" y="64" font-size="11.5" font-weight="bold" fill="#DC2626">案例1：素混凝土梁（无钢筋）</text>
+  <text x="244" y="64" font-size="10" fill="#475569">C20 · 200×300</text>
+
+  <!-- Beam 1 Elevation -->
+  <rect x="28" y="88" width="180" height="28" fill="#E2E8F0" stroke="#13202C" stroke-width="1.3"/>
+  <!-- Load arrow F -->
+  <line x1="118" y1="68" x2="118" y2="85" stroke="#DC2626" stroke-width="2"/>
+  <polygon points="118,88 114,81 122,81" fill="#DC2626"/>
+  <text x="126" y="79" font-size="11" font-weight="bold" fill="#DC2626">F</text>
+  <!-- Sudden full-depth jagged crack -->
+  <polyline points="118,116 115,108 121,100 116,93 119,88" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <!-- Supports -->
+  <polygon points="34,116 28,125 40,125" fill="#475569"/>
+  <polygon points="202,116 196,125 208,125" fill="#475569"/>
+  <text x="118" y="134" text-anchor="middle" font-size="9.5" fill="#475569">l = 2000 + 2000 = 4000 mm</text>
+
+  <!-- Cross-section 1 -->
+  <rect x="256" y="74" width="38" height="52" fill="#E2E8F0" stroke="#13202C" stroke-width="1.3"/>
+  <text x="275" y="103" text-anchor="middle" font-size="9.5" fill="#64748B">无筋</text>
+  <text x="275" y="137" text-anchor="middle" font-size="9" fill="#475569">200×300</text>
+
+  <!-- Case 1 Result Strip -->
+  <rect x="24" y="142" width="312" height="20" rx="4" fill="#FEE2E2"/>
+  <text x="180" y="156" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B91C1C">F_cr ≈ F_u = 9 kN  ⇒  一裂即断（脆性破坏）</text>
+
+  <!-- Case 2: RC Beam -->
+  <rect x="14" y="176" width="332" height="134" rx="8" fill="#EFF6FF" stroke="#1B4FD8" stroke-width="1.4"/>
+  <text x="24" y="194" font-size="11.5" font-weight="bold" fill="#1B4FD8">案例2：钢筋混凝土梁（底部配拉筋）</text>
+  <text x="236" y="194" font-size="10" fill="#475569">C20 + HPB300</text>
+
+  <!-- Beam 2 Elevation -->
+  <rect x="28" y="216" width="180" height="30" fill="#E2E8F0" stroke="#13202C" stroke-width="1.3"/>
+  <!-- Top & bottom bars + stirrups -->
+  <line x1="32" y1="221" x2="204" y2="221" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="32" y1="241" x2="204" y2="241" stroke="#1B4FD8" stroke-width="2.6"/>
+  <line x1="52" y1="221" x2="52" y2="241" stroke="#64748B" stroke-width="1"/>
+  <line x1="80" y1="221" x2="80" y2="241" stroke="#64748B" stroke-width="1"/>
+  <line x1="118" y1="221" x2="118" y2="241" stroke="#64748B" stroke-width="1"/>
+  <line x1="156" y1="221" x2="156" y2="241" stroke="#64748B" stroke-width="1"/>
+  <line x1="184" y1="221" x2="184" y2="241" stroke="#64748B" stroke-width="1"/>
+  <!-- Load arrow F -->
+  <line x1="118" y1="198" x2="118" y2="213" stroke="#1B4FD8" stroke-width="2"/>
+  <polygon points="118,216 114,209 122,209" fill="#1B4FD8"/>
+  <text x="126" y="209" font-size="11" font-weight="bold" fill="#1B4FD8">F</text>
+  <!-- Controlled bottom hairline cracks -->
+  <line x1="94" y1="246" x2="96" y2="233" stroke="#B85D19" stroke-width="1.4"/>
+  <line x1="118" y1="246" x2="117" y2="230" stroke="#B85D19" stroke-width="1.5"/>
+  <line x1="142" y1="246" x2="140" y2="233" stroke="#B85D19" stroke-width="1.4"/>
+  <!-- Supports -->
+  <polygon points="34,246 28,255 40,255" fill="#475569"/>
+  <polygon points="202,246 196,255 208,255" fill="#475569"/>
+  <text x="118" y="264" text-anchor="middle" font-size="9.5" fill="#1B4FD8">压区砼抗压 + 底筋 3Φ16 扛拉力</text>
+
+  <!-- Cross-section 2 -->
+  <rect x="256" y="204" width="38" height="52" fill="#E2E8F0" stroke="#13202C" stroke-width="1.3"/>
+  <rect x="260" y="208" width="30" height="44" fill="none" stroke="#64748B" stroke-width="1"/>
+  <!-- 2Φ10 top -->
+  <circle cx="263" cy="211" r="2.2" fill="#475569"/>
+  <circle cx="287" cy="211" r="2.2" fill="#475569"/>
+  <!-- 3Φ16 bottom -->
+  <circle cx="264" cy="249" r="3" fill="#1B4FD8"/>
+  <circle cx="275" cy="249" r="3" fill="#1B4FD8"/>
+  <circle cx="286" cy="249" r="3" fill="#1B4FD8"/>
+  <text x="315" y="214" text-anchor="middle" font-size="9.5" fill="#475569">2Φ10</text>
+  <text x="315" y="252" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1B4FD8">3Φ16</text>
+
+  <!-- Case 2 Result Strip -->
+  <rect x="24" y="271" width="312" height="32" rx="4" fill="#DBEAFE"/>
+  <text x="180" y="285" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1B4FD8">F_cr = 9 kN  →  F_u = 38 kN（承载力涨 4 倍+）</text>
+  <text x="180" y="298" text-anchor="middle" font-size="9.5" fill="#13202C">效果：①提承载力  ②脆变延（有预兆）  ③带裂缝安全工作</text>
+
+  <!-- RIGHT PANEL: 3 Co-working Conditions -->
+  <rect x="358" y="46" width="268" height="264" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="492" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#13202C">钢筋与混凝土共同工作的三大基石</text>
+
+  <!-- Condition 1 -->
+  <rect x="368" y="76" width="248" height="70" rx="6" fill="#FFFFFF" stroke="#1B4FD8" stroke-width="1.3"/>
+  <rect x="368" y="76" width="6" height="70" rx="2" fill="#1B4FD8"/>
+  <text x="384" y="95" font-size="11.5" font-weight="bold" fill="#1B4FD8">① 存在可靠的粘结力</text>
+  <text x="384" y="113" font-size="10" fill="#13202C">砼硬化后紧握钢筋（肋咬合+摩阻+胶结）</text>
+  <text x="384" y="129" font-size="10" fill="#475569">⇒ 像一种材料协同变形、共同传递内力</text>
+
+  <!-- Condition 2 -->
+  <rect x="368" y="154" width="248" height="74" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
+  <rect x="368" y="154" width="6" height="74" rx="2" fill="#0F766E"/>
+  <text x="384" y="173" font-size="11.5" font-weight="bold" fill="#0F766E">② 线膨胀系数非常相近</text>
+  <text x="384" y="191" font-size="10" font-weight="bold" fill="#13202C">砼 α_c = (1.0～1.5)×10⁻⁵ /°C</text>
+  <text x="384" y="206" font-size="10" font-weight="bold" fill="#13202C">钢 α_s = 1.2×10⁻⁵ /°C</text>
+  <text x="384" y="221" font-size="9.5" fill="#475569">⇒ 温度升降同步胀缩，不因温差脱粘开裂</text>
+
+  <!-- Condition 3 -->
+  <rect x="368" y="236" width="248" height="66" rx="6" fill="#FFFFFF" stroke="#B85D19" stroke-width="1.3"/>
+  <rect x="368" y="236" width="6" height="66" rx="2" fill="#B85D19"/>
+  <text x="384" y="255" font-size="11.5" font-weight="bold" fill="#B85D19">③ 碱性钝化保护层防锈</text>
+  <text x="384" y="273" font-size="10" fill="#13202C">水泥高碱 Ca(OH)₂ 使钢筋表面生成钝化膜</text>
+  <text x="384" y="289" font-size="10" fill="#475569">⇒ 保护层 c 隔绝水汽氧气，兼顾耐火防锈</text>
+</svg>
